@@ -2050,11 +2050,11 @@ window.SITE_CONTENT = {
    "type": "article",
    "instructor": "",
    "title": "CSCA 오리엔테이션 강의 — 구성 안내",
-   "desc": "공통 과목 강의가 어떤 순서로 올라오는지 미리 보는 안내입니다. 영상은 준비되는 대로 이 탭에 추가됩니다.",
+   "desc": "공통 과목 강의가 어떤 순서로 올라오는지 미리 보는 안내입니다. 영상은 준비되는 대로 이 과목에 추가됩니다.",
    "meta": "강의 안내",
    "url": "",
    "thumb": "",
-   "html": "<p>이 탭에는 원어민 강사(中文)와 Test Daily 강사(한국어 해설)의 공통 강의 영상이 올라옵니다. 같은 주제를 두 강사의 강의로 바꿔 들을 수 있습니다.</p>\n<h3>강의 순서</h3>\n<table><thead><tr><th>회</th><th>주제</th><th>단원</th></tr></thead><tbody>\n<tr><td>1</td><td>CSCA는 어떤 시험인가 — 도입 배경과 과목 구성</td><td>시험 개요</td></tr>\n<tr><td>2</td><td>내가 볼 과목 정하기 — 수업언어·계열·면제 기준</td><td>응시 과목·면제</td></tr>\n<tr><td>3</td><td>csca.cn 접수 따라 하기 — 회원가입부터 결제까지</td><td>접수·일정</td></tr>\n<tr><td>4</td><td>60분 48문항, 시간 배분 전략</td><td>시험 준비·당일</td></tr>\n<tr><td>5</td><td>성적 확인과 대학 제출</td><td>성적·제출</td></tr>\n</tbody></table>\n<p>영상이 올라오기 전에는 같은 내용을 Key Notes와 Class Notes 자료로 먼저 확인할 수 있습니다.</p>",
+   "html": "<p>이 과목에는 원어민 강사(中文)와 Test Daily 강사(한국어 해설)의 공통 강의 영상이 올라옵니다. 같은 주제를 두 강사의 강의로 바꿔 들을 수 있습니다.</p>\n<h3>강의 순서</h3>\n<table><thead><tr><th>회</th><th>주제</th><th>단원</th></tr></thead><tbody>\n<tr><td>1</td><td>CSCA는 어떤 시험인가 — 도입 배경과 과목 구성</td><td>시험 개요</td></tr>\n<tr><td>2</td><td>내가 볼 과목 정하기 — 수업언어·계열·면제 기준</td><td>응시 과목·면제</td></tr>\n<tr><td>3</td><td>csca.cn 접수 따라 하기 — 회원가입부터 결제까지</td><td>접수·일정</td></tr>\n<tr><td>4</td><td>60분 48문항, 시간 배분 전략</td><td>시험 준비·당일</td></tr>\n<tr><td>5</td><td>성적 확인과 대학 제출</td><td>성적·제출</td></tr>\n</tbody></table>\n<p>영상이 올라오기 전에는 같은 내용을 왼쪽 목차의 다른 자료로 먼저 확인할 수 있습니다.</p>",
    "date": "2026-12-04"
   },
   {
@@ -2207,7 +2207,7 @@ window.SITE_CONTENT = {
    "meta": "기출 분석",
    "url": "",
    "thumb": "",
-   "html": "<p>CSCA는 <strong>2025년 12월</strong>에 첫 시험이 치러졌고, 2026년부터 매년 1·3·4·6·12월에 시행됩니다. 이 탭에서는 회차마다 과목별 출제 경향을 아래 틀로 정리해 올립니다.</p>\n<h3>회차별 분석 현황</h3>\n<table><thead><tr><th>회차</th><th>수학</th><th>전문 중국어</th><th>물리</th><th>화학</th></tr></thead><tbody>\n<tr><td>2025년 12월 (첫 시험)</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 1월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 3월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 4월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 6월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 12월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n</tbody></table>\n<h3>과목별 분석 항목</h3>\n<ul><li><strong>단원별 출제 비중</strong> — 단원마다 몇 문항이 나왔는지</li>\n<li><strong>난이도 분포</strong> — 기본 · 중간 · 고난도 문항 수</li>\n<li><strong>새로 나온 유형</strong> — 이전 회차·공식 모의 문제에 없던 유형</li>\n<li><strong>시간이 많이 드는 문항</strong> — 75초 안에 풀기 어려운 유형과 대처법</li></ul>\n<p>공식 시험 대강(考试大纲)과 모의 문제는 csca.cn에서 받을 수 있습니다. 기출 분석이 올라오기 전에는 공식 모의 문제를 실제 시간에 맞춰 풀어 보세요.</p>",
+   "html": "<p>CSCA는 <strong>2025년 12월</strong>에 첫 시험이 치러졌고, 2026년부터 매년 1·3·4·6·12월에 시행됩니다. 여기에는 회차마다 과목별 출제 경향을 아래 틀로 정리해 올립니다.</p>\n<h3>회차별 분석 현황</h3>\n<table><thead><tr><th>회차</th><th>수학</th><th>전문 중국어</th><th>물리</th><th>화학</th></tr></thead><tbody>\n<tr><td>2025년 12월 (첫 시험)</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 1월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 3월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 4월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 6월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n<tr><td>2026년 12월</td><td>준비 중</td><td>준비 중</td><td>준비 중</td><td>준비 중</td></tr>\n</tbody></table>\n<h3>과목별 분석 항목</h3>\n<ul><li><strong>단원별 출제 비중</strong> — 단원마다 몇 문항이 나왔는지</li>\n<li><strong>난이도 분포</strong> — 기본 · 중간 · 고난도 문항 수</li>\n<li><strong>새로 나온 유형</strong> — 이전 회차·공식 모의 문제에 없던 유형</li>\n<li><strong>시간이 많이 드는 문항</strong> — 75초 안에 풀기 어려운 유형과 대처법</li></ul>\n<p>공식 시험 대강(考试大纲)과 모의 문제는 csca.cn에서 받을 수 있습니다. 기출 분석이 올라오기 전에는 공식 모의 문제를 실제 시간에 맞춰 풀어 보세요.</p>",
    "date": "2026-12-04"
   },
   {

@@ -3460,6 +3460,23 @@ function scoreRecalc() {
 .lc-side-links { margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
 .lc-side-links .study-link { display: flex; margin-bottom: 6px; }
 .lc-main { flex: 1; min-width: 0; }
+/* 안내형 과목(시험 안내·공통) : 탭·카드 없이 목차 + 본문 */
+.lc-toc-unit { font-size: 13px; font-weight: 800; color: #1f2937; padding: 12px 10px 4px; display: flex; gap: 8px; align-items: center; }
+.lc-toc-unit:first-of-type { padding-top: 0; }
+.lc-toc-unit .lc-unit-no { width: 20px; height: 20px; font-size: 11px; }
+.lc-doc { display: block; margin-left: 18px; padding: 7px 10px; border-left: 2px solid #eef2f5; font-size: 13px; color: #4b5563; cursor: pointer; line-height: 1.45; }
+.lc-doc small { display: block; font-size: 11px; color: #9ca3af; font-weight: 600; }
+.lc-doc:hover { color: #00838f; background: #f8fafc; }
+.lc-doc.on { color: #006d7a; font-weight: 700; background: #f0fdff; border-left-color: #00a5bb; }
+.lc-doc-view { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
+.lc-doc-head { padding: 22px 26px 16px; border-bottom: 1px solid #f1f5f9; }
+.lc-doc-cat { font-size: 12px; font-weight: 700; color: #00838f; }
+.lc-doc-title { font-size: 22px; font-weight: 800; color: #111827; margin-top: 4px; line-height: 1.35; }
+.lc-doc-desc { font-size: 14px; color: #6b7280; margin-top: 6px; line-height: 1.6; }
+.lc-doc-view .sv-body { padding: 18px 26px; }
+.lc-doc-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 26px 22px; border-top: 1px solid #f1f5f9; }
+.lc-doc-nav { margin-left: auto; display: flex; gap: 8px; }
+.lc-doc-empty { padding: 50px 20px; text-align: center; color: #9ca3af; }
 .study-list-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 12px; }
 .study-list-h small { font-size: 13px; font-weight: 500; color: #6b7280; }
 .lc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -3761,6 +3778,7 @@ function scoreRecalc() {
         <div class="study-list-h" id="studyListHead"></div>
         <div class="lc-filters" id="studyFilters"></div>
         <div class="study-grid" id="studyGrid"></div>
+        <article class="lc-doc-view" id="studyDoc" style="display:none;"></article>
       </div>
     </div>
   </div>
@@ -3933,6 +3951,11 @@ function renderStudyCourse() {
   const exam = STUDY_EXAMS[c.exam] || { name: '', icon: 'fa-book' };
   document.getElementById('studyCTitle').innerHTML = `<span>${esc(c.emoji || '📘')}</span>${esc(studyCourseLabel(c))}`;
   document.getElementById('studyCDesc').textContent = c.desc || exam.blurb || '';
+  const guide = studyIsGuide(c);
+  document.getElementById('studyTabs').style.display = guide ? 'none' : '';
+  ['studyListHead', 'studyFilters', 'studyGrid'].forEach(id => { document.getElementById(id).style.display = guide ? 'none' : ''; });
+  document.getElementById('studyDoc').style.display = guide ? '' : 'none';
+  if (guide) { renderStudyGuide(); return; }
   const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x));
   document.getElementById('studyTabs').innerHTML = STUDY_PARTS.map(([k]) => {
     const p = studyPart(k);
@@ -3956,9 +3979,57 @@ function renderStudyCourse() {
   document.getElementById('studyUnits').innerHTML = side;
   renderStudyList();
 }
+/* ---------- 안내형 과목 (시험 안내·공통) : 탭·카드 없이 왼쪽 목차 + 오른쪽 본문 ---------- */
+const studyIsGuide = c => !!c && (c.layout === 'guide' || /:all$/.test(c.id));
+function studyGuideItems(c) {
+  const order = k => { const i = STUDY_PARTS.findIndex(p => p[0] === k); return i < 0 ? 99 : i; };
+  return studyItems().filter(x => x.cat === c.id && !studyIsLink(x))
+    .sort((a, b) => studyUnitOf(a) - studyUnitOf(b) || order(studyPartOf(a)) - order(studyPartOf(b)) || (!!b.pinned - !!a.pinned) || a._i - b._i);
+}
+function renderStudyGuide() {
+  const st = STUDY_STATE, c = studyCourse(st.course);
+  const all = studyGuideItems(c), list = all.filter(studyMatch);
+  if (!all.some(x => x._i === st.doc)) st.doc = all.length ? all[0]._i : null;
+  // 왼쪽 목차 : 단원 → 자료
+  const units = studyUnits(c);
+  const groups = [{ n: 0, title: '과목 공통' }].concat(units);
+  let side = `<div class="lc-units-h">목차</div>`;
+  groups.forEach(u => {
+    const docs = list.filter(x => studyUnitOf(x) === u.n);
+    if (!docs.length) return;
+    side += `<div class="lc-toc-unit"><span class="lc-unit-no">${u.n || '·'}</span>${esc(u.title)}</div>`
+      + docs.map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}</small>${esc(x.title)}</div>`).join('');
+  });
+  if (!list.length) side += `<div class="lc-doc-empty" style="padding:20px 10px;">검색 결과가 없습니다.</div>`;
+  const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
+  if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
+  document.getElementById('studyUnits').innerHTML = side;
+  // 오른쪽 본문
+  const box = document.getElementById('studyDoc');
+  const x = all.find(y => y._i === st.doc);
+  if (!x) { box.innerHTML = `<div class="lc-doc-empty">아직 올라온 자료가 없습니다. 곧 업데이트됩니다.</div>`; return; }
+  const k = all.indexOf(x), prev = all[k - 1], next = all[k + 1];
+  const type = studyType(x.type || studyPart(studyPartOf(x)).type);
+  const inline = type[0] === 'article';
+  const navBtn = (y, label) => y ? `<button class="study-btn" data-doc-pick="${y._i}" title="${esc(y.title)}">${label}</button>` : '';
+  box.innerHTML = `<div class="lc-doc-head"><div class="lc-doc-cat">${esc([studyItemPlace(x), studyPart(studyPartOf(x)).title, x.meta].filter(Boolean).join(' · '))}</div>`
+    + `<div class="lc-doc-title">${esc(x.title)}</div>${x.desc ? `<div class="lc-doc-desc">${esc(x.desc)}</div>` : ''}</div>`
+    + (inline ? `<div class="sv-body">${x.html || ''}</div>` : '')
+    + `<div class="lc-doc-foot">`
+    + (!inline ? `<button class="study-btn solid" data-study="${x._i}"><i class="fas ${type[2]}"></i> ${esc(type[3])}</button>` : '')
+    + (studyAiOn() ? `<button class="study-btn${inline ? ' solid' : ''}" data-ai-item="${x._i}"><i class="fas fa-robot"></i> 이 자료로 AI 튜터에게 질문하기</button>` : '')
+    + `<div class="lc-doc-nav">${navBtn(prev, '<i class="fas fa-arrow-left"></i> 이전')}${navBtn(next, '다음 <i class="fas fa-arrow-right"></i>')}</div></div>`;
+}
+function studyPickDoc(i) {
+  STUDY_STATE.doc = i;
+  renderStudyGuide();
+  const box = document.getElementById('studyDoc');
+  if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function renderStudyList() {
   const st = STUDY_STATE, c = studyCourse(st.course);
   if (!c) return;
+  if (studyIsGuide(c)) { renderStudyGuide(); return; }
   const p = studyPart(st.part);
   let list = studyItems().filter(x => x.cat === c.id && studyPartOf(x) === st.part && !studyIsLink(x)
     && (st.unit === null || studyUnitOf(x) === st.unit) && (!st.topic || x.topic === st.topic));
@@ -4374,6 +4445,8 @@ document.addEventListener('click', e => {
     openAiTutor(ai.dataset.aiOpen === 'course' ? studyAiCourseContext() : undefined);
     return;
   }
+  const doc = e.target.closest('[data-doc-pick]');
+  if (doc) { studyPickDoc(+doc.dataset.docPick); return; }
   const card = e.target.closest('[data-study]');
   if (card) { openStudyItem(+card.dataset.study); return; }
   const pick = e.target.closest('[data-part-pick], [data-course-pick]');
@@ -4393,6 +4466,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
   if (e.key === 'Enter' && e.target.matches) {
     if (e.target.matches('.st-card[data-study]')) openStudyItem(+e.target.dataset.study);
+    else if (e.target.matches('.lc-doc[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
     else if (e.target.matches('[data-part-pick], [data-course-pick]')) studyPick(e.target);
   }
 });
