@@ -1,7 +1,7 @@
 /* 사이트 콘텐츠 데이터 — '메뉴편집'(CMS)에서 편집·게시하면 이 파일이 갱신됩니다. 직접 수정 시 JSON 형식을 유지하세요. */
 window.SITE_CONTENT = {
  "version": 1,
- "updatedAt": "2026-09-29T10:30:31.424Z",
+ "updatedAt": "2026-12-04T01:45:52.000Z",
  "settings": {
   "logoMain": "중국대학",
   "logoSub": "One Stop",
@@ -1552,69 +1552,124 @@ window.SITE_CONTENT = {
  "navItems": [
   {
    "enabled": true,
-   "label": "대학정보",
+   "label": "대학 찾기",
+   "desc": "대학·학과·모집요강",
    "icon": "fa-university",
-   "link": "page:univOverlay"
+   "link": "page:univOverlay",
+   "children": [
+    {
+     "text": "대학정보 · 모집요강",
+     "link": "page:univOverlay"
+    },
+    {
+     "text": "학과정보",
+     "link": "page:deptOverlay"
+    },
+    {
+     "text": "전형정보",
+     "link": "page:admOverlay"
+    },
+    {
+     "text": "명문대 전형 비교",
+     "link": "page:admGuideOverlay#ag-top"
+    }
+   ]
   },
   {
    "enabled": true,
-   "label": "학과정보",
-   "icon": "fa-book-open",
-   "link": "page:deptOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "전형정보",
-   "icon": "fa-file-alt",
-   "link": "page:admOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "CSCA 시험",
+   "label": "시험 준비",
+   "desc": "CSCA · HSK",
    "icon": "fa-pen-alt",
-   "link": "page:cscaOverlay"
+   "link": "page:cscaOverlay",
+   "children": [
+    {
+     "text": "CSCA 시험 안내",
+     "link": "page:cscaOverlay"
+    },
+    {
+     "text": "내 CSCA 응시과목 찾기",
+     "link": "modal:csca#4"
+    },
+    {
+     "text": "HSK 준비 가이드",
+     "link": "modal:hsk"
+    },
+    {
+     "text": "HSK 기준 안내",
+     "link": "modal:hsk#2"
+    }
+   ]
   },
   {
    "enabled": true,
-   "label": "입시가이드",
+   "label": "입시 가이드",
+   "desc": "일정·자격·서류",
    "icon": "fa-compass",
-   "link": "page:admGuideOverlay"
+   "link": "page:admGuideOverlay",
+   "children": [
+    {
+     "text": "처음이라면? 초보자 가이드",
+     "link": "modal:novice"
+    },
+    {
+     "text": "입시 핵심가이드",
+     "link": "page:admGuideOverlay"
+    },
+    {
+     "text": "전형일정",
+     "link": "page:admGuideOverlay#ag-schedule"
+    },
+    {
+     "text": "자격요건 확인",
+     "link": "modal:guide"
+    },
+    {
+     "text": "서류준비 가이드",
+     "link": "modal:docs"
+    },
+    {
+     "text": "장학금 안내",
+     "link": "page:admGuideOverlay#ag-scholar"
+    },
+    {
+     "text": "유학자료실",
+     "link": "page:dataOverlay"
+    }
+   ]
   },
   {
    "enabled": true,
-   "label": "합격분석",
+   "label": "합격 진단",
+   "desc": "성적 입력 → 분석",
    "icon": "fa-chart-pie",
-   "link": "page:univGradeOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "성적입력",
-   "icon": "fa-chart-bar",
-   "link": "page:gradeOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "유학자료실",
-   "icon": "fa-database",
-   "link": "page:dataOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "서류·면접상담",
-   "icon": "fa-comments",
-   "link": "page:compOverlay"
+   "link": "page:gradeOverlay",
+   "children": [
+    {
+     "text": "성적 입력",
+     "link": "page:gradeOverlay"
+    },
+    {
+     "text": "대학별 합격분석",
+     "link": "page:univGradeOverlay"
+    }
+   ]
   },
   {
    "enabled": true,
    "label": "유학상담",
-   "icon": "fa-clipboard-list",
-   "link": "page:consultOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "전형일정",
-   "icon": "fa-calendar-alt",
-   "link": "page:admGuideOverlay#ag-schedule"
+   "desc": "온라인·서류·면접",
+   "icon": "fa-comments",
+   "link": "page:consultOverlay",
+   "children": [
+    {
+     "text": "온라인 유학상담",
+     "link": "page:consultOverlay"
+    },
+    {
+     "text": "서류·면접 상담",
+     "link": "page:compOverlay"
+    }
+   ]
   }
  ],
  "sideWidgets": [

@@ -69,7 +69,6 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   align-items: center;
   gap: 0;
   border-bottom: 1px solid #eee;
-  overflow-x: auto;
 }
 .nav-hamburger {
   width: 56px;
@@ -86,14 +85,16 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   margin-right: 8px;
 }
 .icon-nav-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  min-width: 90px;
+  min-width: 110px;
   padding: 5px 10px;
   cursor: pointer;
   flex-shrink: 0;
+  outline: none;
 }
 .icon-nav-item:hover .icon-circle { background: #e8f7f5; border-color: #2db4a8; }
 .icon-circle {
@@ -110,11 +111,20 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   transition: all 0.2s;
 }
 .icon-nav-item .nav-label {
-  font-size: 12px;
-  color: #555;
+  font-size: 14px;
+  color: #333;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 700;
 }
+.icon-nav-item:hover .nav-label, .icon-nav-item:focus-within .nav-label { color: #2db4a8; }
+.icon-nav-item .nav-desc { font-size: 11px; color: #999; white-space: nowrap; margin-top: -5px; }
+/* 마우스를 올리면 펼쳐지는 하위 메뉴 */
+.nav-sub { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 6px; z-index: 300; }
+.icon-nav-item.has-sub:hover .nav-sub, .icon-nav-item.has-sub:focus-within .nav-sub { display: block; }
+.icon-nav-item.sub-closed .nav-sub { display: none !important; }
+.nav-sub-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; min-width: 200px; display: flex; flex-direction: column; }
+.nav-sub-box a { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #444; white-space: nowrap; text-align: left; }
+.nav-sub-box a:hover { background: #e8f7f5; color: #00796b; }
 .nav-util {
   display: flex;
   gap: 8px;
@@ -1224,6 +1234,8 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
     <a href="#">회원가입</a>
     <span>|</span>
     <a href="#">사이트맵</a>
+    <span>|</span>
+    <a href="#" onclick="openCms();return false;" title="사이트 콘텐츠 관리(CMS)"><i class="fas fa-cog"></i> 메뉴편집</a>
   </div>
 </header>
 
@@ -1233,10 +1245,6 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
     <i class="fas fa-bars"></i>
   </div>
   <div id="navItems" class="nav-items"></div>
-  <div class="icon-nav-item" onclick="openCms()" style="cursor:pointer;" title="사이트 콘텐츠 관리(CMS)">
-    <div class="icon-circle"><i class="fas fa-cogs"></i></div>
-    <span class="nav-label">메뉴편집</span>
-  </div>
   <div class="nav-util">
     <div class="icon-circle"><i class="fas fa-bell"></i></div>
     <div class="icon-circle"><i class="fas fa-user"></i></div>
@@ -3362,7 +3370,8 @@ function scoreRecalc() {
 .custom-page-body ul, .custom-page-body ol { padding-left: 22px; margin-bottom: 10px; }
 .custom-page-body img { max-width: 100%; border-radius: 8px; }
 .custom-page-body a { color: #00796b; text-decoration: underline; }
-.nav-items, .footer-link-list { display: contents; }
+.nav-items { display: flex; flex: 1; justify-content: center; gap: 28px; }
+.footer-link-list { display: contents; }
 .menu-links .menu-link-off { color: #aaa; cursor: default; }
 .cms-hidden { display: none !important; }
 </style>
@@ -5441,8 +5450,26 @@ function renderOfficialSites() {
 /* ====== 아이콘 메뉴 · 오른쪽 위젯 · 전체메뉴 · 푸터 ====== */
 function linkAttr(link) { return link ? ` data-link="${esc(link)}"` : ''; }
 function renderNavItems() {
-  document.getElementById('navItems').innerHTML = siteList('navItems').filter(n => n.enabled !== false).map(n =>
-    `<div class="icon-nav-item"${linkAttr(n.link)} style="cursor:pointer;"><div class="icon-circle"><i class="${esc(iconClass(n.icon))}"></i></div><span class="nav-label">${esc(n.label)}</span></div>`).join('');
+  const box = document.getElementById('navItems');
+  box.innerHTML = siteList('navItems').filter(n => n.enabled !== false).map(n => {
+    const subs = (n.children || []).filter(c => c && c.text);
+    return `<div class="icon-nav-item${subs.length ? ' has-sub' : ''}"${linkAttr(n.link)} tabindex="0">`
+      + `<div class="icon-circle"><i class="${esc(iconClass(n.icon))}"></i></div><span class="nav-label">${esc(n.label)}</span>`
+      + (n.desc ? `<span class="nav-desc">${esc(n.desc)}</span>` : '')
+      + (subs.length ? '<div class="nav-sub"><div class="nav-sub-box">' + subs.map(c => c.link
+          ? `<a href="#" data-link="${esc(c.link)}">${esc(c.text)}</a>`
+          : `<a class="menu-link-off">${esc(c.text)}</a>`).join('') + '</div></div>' : '')
+      + '</div>';
+  }).join('');
+  // 메뉴를 누르면 하위 메뉴를 닫고, 마우스가 떠나면 다시 열 수 있게
+  box.querySelectorAll('.icon-nav-item').forEach(it => it.addEventListener('mouseleave', () => it.classList.remove('sub-closed')));
+  if (!box.dataset.bound) {
+    box.dataset.bound = '1';
+    box.addEventListener('click', e => {
+      const it = e.target.closest('.icon-nav-item');
+      if (it) { it.classList.add('sub-closed'); if (document.activeElement && it.contains(document.activeElement)) document.activeElement.blur(); }
+    });
+  }
 }
 function renderSideWidgets() {
   document.getElementById('sideFloating').innerHTML = siteList('sideWidgets').filter(w => w.enabled !== false).map(w =>

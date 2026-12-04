@@ -265,14 +265,18 @@
   const shown = x => (x.enabled === false ? '숨김 · ' : '');
   SECTIONS.push(
     { id: 'navItems', key: 'navItems', type: 'list', label: '아이콘 메뉴', icon: 'fa-th',
-      help: '상단 아이콘 메뉴입니다. 순서는 ▲▼, 잠시 빼려면 "표시"를 끄고, 필요 없으면 삭제하세요. 맨 끝의 "메뉴편집"(이 화면)은 항상 고정됩니다.',
-      title: n => n.label, sub: n => shown(n) + (n.link || '링크 없음'),
-      create: () => ({ enabled: true, label: '새 메뉴', icon: 'fa-star', link: '' }),
+      help: '상단 아이콘 메뉴입니다. 5개 안팎으로 묶어 두고, 세부 메뉴는 "하위 메뉴"에 넣으면 마우스를 올렸을 때 펼쳐집니다. 순서는 ▲▼, 잠시 빼려면 "표시"를 끄세요. "메뉴편집"(이 화면)은 맨 위 로그인 옆 링크에 고정되어 있습니다.',
+      title: n => n.label, sub: n => shown(n) + (n.link || '링크 없음') + ((n.children || []).length ? ` · 하위 ${(n.children || []).length}개` : ''),
+      create: () => ({ enabled: true, label: '새 메뉴', desc: '', icon: 'fa-star', link: '', children: [] }),
       fields: [
         { path: 'enabled', label: '표시', type: 'checkbox' },
         { path: 'label', label: '메뉴 이름', type: 'text' },
+        { path: 'desc', label: '설명 (이름 아래 작은 글씨)', type: 'text', hint: '예: 대학·학과·모집요강' },
         { path: 'icon', label: '아이콘', type: 'text', hint: 'Font Awesome 이름 (예: fa-star, fa-university)' },
         { path: 'link', label: '누르면 이동', type: 'link' },
+        { path: 'children', label: '하위 메뉴 (마우스를 올리면 펼쳐짐)', type: 'sublist', addLabel: '하위 메뉴 추가',
+          create: () => ({ text: '', link: '' }),
+          sub: [{ key: 'text', ph: '메뉴 이름' }, { key: 'link', type: 'link', ph: '링크' }] },
       ] },
     { id: 'sideWidgets', key: 'sideWidgets', type: 'list', label: '오른쪽 위젯 버튼', icon: 'fa-grip-vertical',
       help: '화면 오른쪽에 붙어 있는 가이드 버튼입니다. 버튼이 여는 창(CSCA·자격요건·초보자·HSK·서류준비 가이드)의 내용은 "페이지 문구"에서 고칩니다.',
