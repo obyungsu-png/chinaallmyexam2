@@ -3499,23 +3499,25 @@ function scoreRecalc() {
 .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .st-card { position: relative; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
 .st-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
-.st-thumb { position: relative; height: 124px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: rgba(255,255,255,0.92); background: #26a69a center / cover no-repeat; }
-.st-thumb.p-notes { background-color: #00897b; }
-.st-thumb.p-lecture { background-color: #263238; }
-.st-thumb.p-class { background-color: #5c6bc0; }
-.st-thumb.p-questions { background-color: #ef6c00; }
-.st-thumb.p-past { background-color: #6d4c41; }
-.st-thumb.p-links { background-color: #0288d1; }
+/* 표지 색은 학습센터 상단(남색→청록)과 같은 계열로 맞춤 */
+.st-thumb { position: relative; height: 124px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #7ee8f5; background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77) center / cover no-repeat; }
+.st-thumb.p-notes { background-image: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); }
+.st-thumb.p-lecture { background-image: linear-gradient(135deg, #172033, #1e3a5f 60%, #24577a); }
+.st-thumb.p-class { background-image: linear-gradient(135deg, #1c2737, #25405a 55%, #2f6070); }
+.st-thumb.p-questions { background-image: linear-gradient(135deg, #1b2a3a, #145660 55%, #0b7f86); }
+.st-thumb.p-past { background-image: linear-gradient(135deg, #20283a, #2c3e50 55%, #3b5b6b); }
+.st-thumb.p-links { background-image: linear-gradient(135deg, #1c2737, #19506a 55%, #0f7a99); }
+.st-thumb.has-img { color: #fff; }
 .st-thumb.has-img i { background: rgba(0,0,0,0.45); border-radius: 50%; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.st-type { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.95); color: #263238; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
-.st-pin { position: absolute; right: 10px; top: 10px; background: #ffd54f; color: #5d4037; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+.st-type { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+.st-pin { position: absolute; right: 10px; top: 10px; background: #7ee8f5; color: #0f172a; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
 .st-ins { position: absolute; left: 10px; bottom: 10px; background: rgba(15,23,42,0.75); color: #7ee8f5; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
 .st-body { padding: 14px 16px 6px; flex: 1; }
-.st-cat { font-size: 11px; font-weight: 700; color: #00897b; margin-bottom: 4px; }
-.st-title { font-size: 15px; font-weight: 800; color: #263238; line-height: 1.4; }
-.st-desc { font-size: 12px; color: #78909c; line-height: 1.6; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.st-meta { font-size: 11px; color: #b0bec5; margin-top: 6px; }
-.st-foot { padding: 10px 16px 14px; font-size: 13px; font-weight: 700; color: #00796b; display: flex; align-items: center; gap: 6px; }
+.st-cat { font-size: 11px; font-weight: 700; color: #00838f; margin-bottom: 4px; }
+.st-title { font-size: 15px; font-weight: 800; color: #1f2937; line-height: 1.4; }
+.st-desc { font-size: 12px; color: #6b7280; line-height: 1.6; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-meta { font-size: 11px; color: #9ca3af; margin-top: 6px; }
+.st-foot { padding: 10px 16px 14px; font-size: 13px; font-weight: 700; color: #00838f; display: flex; align-items: center; gap: 6px; }
 .study-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #90a4ae; font-size: 14px; background: #fafafa; border: 1px dashed #cfd8dc; border-radius: 14px; line-height: 1.8; }
 .study-empty i { font-size: 30px; color: #cfd8dc; display: block; margin-bottom: 8px; }
 
@@ -3549,6 +3551,14 @@ function scoreRecalc() {
 .sv-body th { background: #f0faf9; color: #00695c; }
 .sv-body img { max-width: 100%; border-radius: 8px; }
 .sv-body a { color: #00796b; text-decoration: underline; }
+/* 연습 문제 : 문항 상자 + 접어 둔 정답 */
+.sv-body .sv-q { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.sv-body .sv-q p { margin-bottom: 4px; }
+.sv-body .sv-ko { color: #6b7280; font-size: 13px; }
+.sv-body .sv-q details { margin-top: 6px; }
+.sv-body .sv-q summary { cursor: pointer; color: #00838f; font-weight: 700; font-size: 13px; }
+.sv-body .sv-q details p { background: #f0fbfc; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+.sv-body .sv-tip { background: #f5f7fa; border-left: 3px solid #7ee8f5; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #4b5563; }
 .sv-desc { font-size: 13px; color: #607d8b; padding: 14px 22px 0; }
 .sv-desc:empty { display: none; }
 .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 20px; }
@@ -4265,7 +4275,6 @@ const AI_ERRORS = {
   default: 'AI 튜터가 지금 답하지 못했습니다. 잠시 후 다시 시도해 주세요.',
 };
 const studyAiOn = () => studySetting('aiEnabled') !== false;
-aiSyncFab();
 const aiEndpoint = () => String(studySetting('aiEndpoint') || '').trim() || '/api/ai';
 function aiFormat(t) {
   return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
@@ -6333,6 +6342,7 @@ function loadSiteContent() {
 }
 let SITE = loadSiteContent();
 function siteList(key) { return Array.isArray(SITE[key]) ? SITE[key] : []; }
+aiSyncFab();   // 설정(AI 켜짐/꺼짐)을 읽은 뒤 떠 있는 로봇 표시 여부 결정
 function univList() { return siteList('univs'); }
 function deptList() { return siteList('depts'); }
 
@@ -6636,6 +6646,7 @@ function renderSite() {
 function setSiteContent(content) {
   SITE = content || {};
   renderSite();
+  aiSyncFab();
 }
 
 /* ====== 링크 실행 : page:ID#섹션 · modal:이름 · univ:대학中文명 · URL ====== */
