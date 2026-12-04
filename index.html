@@ -3383,10 +3383,10 @@ function scoreRecalc() {
 #studyOverlay { background: #fff; }
 .lc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 /* 첫 화면 */
-.lc-hero { background: linear-gradient(135deg, #0f172a, #13314a 55%, #0e5f6b); color: #fff; }
+.lc-hero { background: linear-gradient(135deg, #1e293b, #1d4b64 55%, #0f7280); color: #fff; }
 .lc-hero .lc-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
 .lc-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7ee8f5; }
-.lc-title { font-size: 46px; font-weight: 800; line-height: 1.15; margin-top: 10px; }
+.lc-title { font-size: clamp(21px, 3.2vw, 46px); font-weight: 800; line-height: 1.15; margin-top: 10px; white-space: nowrap; }
 .lc-ins-h { margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.6); }
 .lc-ins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; max-width: 680px; }
 .lc-ins div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 12px 16px; }
@@ -3398,6 +3398,7 @@ function scoreRecalc() {
 .lc-ai-row { display: flex; gap: 12px; align-items: flex-start; }
 .lc-bot { width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px; background: linear-gradient(135deg, #7ee8f5, #00a5bb); color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 28px; }
 .lc-bubble { background: #fff; color: #1f2937; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
+.lc-math { white-space: nowrap; }
 .lc-ai p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 12px; line-height: 1.6; }
 .lc-ai .study-btn { margin-top: 12px; background: #7ee8f5; border-color: #7ee8f5; color: #0f172a; }
 .lc-sec { padding-top: 36px; }
@@ -3602,7 +3603,7 @@ function scoreRecalc() {
         <div>
           <div data-cms-block="hero-studyOverlay" data-cms-label="학습센터 · 첫 화면 제목">
             <p class="lc-kicker">CSCA · HSK — 단원별로</p>
-            <h1 class="lc-title">배우고, 풀고,<br>합격까지.</h1>
+            <h1 class="lc-title">배우고, 풀고, 합격까지.</h1>
           </div>
           <div class="lc-ins-h">같은 단원을 두 강사의 강의로</div>
           <div class="lc-ins" id="studyInstructors"></div>
@@ -3610,8 +3611,7 @@ function scoreRecalc() {
         </div>
         <div class="lc-ai" id="studyAiPreview">
           <div class="lc-ai-row"><span class="lc-bot"><i class="fas fa-robot"></i></span>
-            <div class="lc-bubble">이차함수 y = x² − 4x + 3 은 <b>(x − 2)² − 1</b> 로 바꾸면 꼭짓점이 <b>(2, −1)</b>인 게 바로 보여요.</div></div>
-          <p>Key Notes와 문제 해설을 보다가 막히면 AI 튜터에게 물어보세요. 한국어 · 中文</p>
+            <div class="lc-bubble">이차함수 <span class="lc-math">y = x² − 4x + 3</span>은 <b class="lc-math">(x − 2)² − 1</b>로 바꾸면 꼭짓점이 <b class="lc-math">(2, −1)</b>인 게 바로 보여요.</div></div>
           <button class="study-btn" data-ai-open="1"><i class="fas fa-comments"></i> AI 튜터에게 물어보기</button>
         </div>
       </div>

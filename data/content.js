@@ -1990,7 +1990,7 @@ window.SITE_CONTENT = {
    "link": "page:studyOverlay",
    "menu": "CSCA·HSK 준비",
    "highlight": true,
-   "badge": "강의·자료"
+   "badge": "강의"
   },
   {
    "enabled": true,
@@ -2077,13 +2077,13 @@ window.SITE_CONTENT = {
      "wide": false
     },
     {
-     "text": "HSK 강의·자료",
-     "link": "page:studyOverlay#hsk",
+     "text": "CSCA 시험 안내·과목 찾기",
+     "link": "page:cscaOverlay",
      "wide": false
     },
     {
-     "text": "CSCA 시험 안내·과목 찾기",
-     "link": "page:cscaOverlay",
+     "text": "HSK 강의·자료",
+     "link": "page:studyOverlay#hsk",
      "wide": false
     },
     {
