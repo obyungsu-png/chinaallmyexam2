@@ -102,9 +102,11 @@
   function linkOptions() {
     const univs = (draft.content.univs || []).map(u => `<option value="univ:${esc(u.cn)}">${esc(u.ko)} 모집요강</option>`).join('');
     const pages = (draft.content.pages || []).filter(pg => pg.slug).map(pg => `<option value="custom:${esc(pg.slug)}">${esc(pg.title || pg.slug)}</option>`).join('');
+    const courses = (draft.content.courses || []).filter(c => c.id).map(c => `<option value="page:studyOverlay#${esc(c.id)}">학습센터 · ${esc((EXAM_NAME[c.exam] || '') + ' ' + c.name)}</option>`).join('');
     const opt = ([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`;
     return `<option value="">사이트 안 페이지 선택…</option><optgroup label="페이지">${PAGE_LINKS.map(opt).join('')}</optgroup>`
       + `<optgroup label="오른쪽 위젯 창">${WIDGET_LINKS.map(opt).join('')}</optgroup>`
+      + (courses ? `<optgroup label="학습센터 과목">${courses}</optgroup>` : '')
       + (pages ? `<optgroup label="추가 페이지">${pages}</optgroup>` : '')
       + `<optgroup label="대학 모집요강 창">${univs}</optgroup>`;
   }
@@ -236,21 +238,42 @@
         { path: 'link', label: '카드 클릭 시 이동', type: 'link' },
         { path: 'meta', label: '작성자 · 날짜', type: 'text' },
       ] },
+    { id: 'courses', key: 'courses', type: 'list', label: '과목 · 단원', icon: 'fa-layer-group',
+      help: '학습센터 "과목 찾기"에 나오는 과목과, 과목 화면 왼쪽의 단원·주제입니다.<br>'
+        + '· <b>공개 상태</b>: "자동"이면 강의·자료가 하나라도 올라간 과목만 "지금 볼 수 있어요"로 열리고, 나머지는 "준비 중"으로 보입니다.<br>'
+        + '· <b>단원</b>: 순서대로 1단원, 2단원…이 됩니다. <b>주제</b>는 쉼표로 나눠 적으면 단원 아래에 목록으로 나옵니다 (예: 함수의 뜻, 일차함수, 이차함수).<br>'
+        + '· <b>과목 코드</b>는 강의·자료가 이 과목에 연결되는 값이라, 이미 자료가 있으면 바꾸지 마세요.',
+      title: c => `${c.emoji || ''} ${c.name}`, sub: c => `${(c.exam || '').toUpperCase()} · ${{ open: '공개', soon: '준비 중' }[c.status] || '자동'} · 단원 ${(c.units || []).length}개`,
+      create: () => ({ id: 'csca:new-' + Date.now().toString(36), exam: 'csca', name: '새 과목', emoji: '📘', desc: '', status: '', units: [] }),
+      fields: [
+        { path: 'exam', label: '시험', type: 'select', options: [['csca', 'CSCA'], ['hsk', 'HSK']] },
+        { path: 'name', label: '과목 이름', type: 'text' },
+        { path: 'emoji', label: '아이콘 (이모지)', type: 'text', hint: '예: 📐 🧲 📘' },
+        { path: 'desc', label: '설명', type: 'textarea', rows: 2 },
+        { path: 'status', label: '공개 상태', type: 'select', options: [['', '자동 (자료가 있으면 공개)'], ['open', '공개'], ['soon', '준비 중']] },
+        { path: 'id', label: '과목 코드', type: 'text', hint: '영문 (예: csca:math) — 자료 연결용, 바꾸지 않기' },
+        { path: 'units', label: '단원 (위에서부터 1단원, 2단원…)', type: 'sublist', addLabel: '단원 추가',
+          create: () => ({ title: '', weight: '', topics: '' }),
+          sub: [{ key: 'title', ph: '단원 이름 (예: 함수)' }, { key: 'weight', ph: '비중 (선택)' }, { key: 'topics', ph: '주제 — 쉼표로 구분' }] },
+      ] },
     { id: 'study', key: 'study', type: 'list', label: '강의 · 자료 · 링크', icon: 'fa-chalkboard-teacher',
-      help: 'CSCA·HSK 학습센터에 올라가는 콘텐츠입니다. <b>단원</b>(왼쪽 목록)과 <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)을 고르고, <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요.<br>'
+      help: 'CSCA·HSK 학습센터에 올라가는 콘텐츠입니다. <b>과목 → 단원 → 주제</b>를 고르고, <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)과 <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요. 강의는 <b>강사</b>를 고르면 학생이 두 강사를 바꿔 들을 수 있습니다.<br>'
         + '· <b>강의 영상</b>: 유튜브 주소를 붙여 넣으세요 (유튜브 "일부 공개"로 올리면 링크가 있는 사람만 봅니다). 비메오 주소, mp4 파일도 됩니다. 영상 파일 직접 업로드는 20MB까지라 유튜브를 권장합니다.<br>'
         + '· <b>파일</b>: PDF·한글·이미지 파일을 [업로드]하세요. 수업 자료·문제지·기출 분석에 씁니다.<br>'
         + '· <b>링크</b>: https:// 인터넷 주소, 또는 오른쪽 목록에서 사이트 안 페이지를 고르세요.<br>'
         + '· <b>글</b>: 아래 "본문"에 내용을 쓰세요 (핵심 요약·해설). 강의 영상에도 본문을 쓰면 영상 아래 설명으로 나옵니다.<br>'
         + '"추천"을 켜면 그 단원 목록 맨 앞에 보입니다. 다섯 가지 구성의 이름·설명은 "기본 설정"에서 바꿀 수 있습니다.',
-      title: x => x.title, sub: x => shown(x) + (x.pinned ? '추천 · ' : '') + studyCat(x.cat) + ' · ' + studyPartName(x.part) + ' · ' + studyTypeName(x.type),
-      create: () => ({ enabled: true, pinned: false, cat: 'csca:math', part: 'lecture', type: 'video', title: '새 강의', desc: '', meta: '', url: '', thumb: '', html: '', date: new Date().toISOString().slice(0, 10) }),
+      title: x => x.title, sub: x => shown(x) + (x.pinned ? '추천 · ' : '') + studyCat(x.cat) + (Number(x.unit) ? ` ${x.unit}단원` : '') + ' · ' + studyPartName(x.part) + ' · ' + studyTypeName(x.type),
+      create: () => ({ enabled: true, pinned: false, cat: 'csca:math', unit: 0, topic: '', part: 'lecture', type: 'video', instructor: '', title: '새 강의', desc: '', meta: '', url: '', thumb: '', html: '', date: new Date().toISOString().slice(0, 10) }),
       fields: [
         { path: 'enabled', label: '공개', type: 'checkbox' },
-        { path: 'pinned', label: '추천 (그 단원 목록 맨 앞에 고정)', type: 'checkbox' },
-        { path: 'cat', label: '단원 (왼쪽 목록)', type: 'select', options: () => STUDY_CAT_OPTS() },
+        { path: 'pinned', label: '추천 (목록 맨 앞에 고정)', type: 'checkbox' },
+        { path: 'cat', label: '과목', type: 'select', options: () => STUDY_CAT_OPTS(), rerender: true },
+        { path: 'unit', label: '단원', type: 'select', options: x => studyUnitOpts(x), rerender: true },
+        { path: 'topic', label: '주제 (선택)', type: 'select', options: x => studyTopicOpts(x) },
         { path: 'part', label: '구성', type: 'select', options: () => STUDY_PART_OPTS() },
         { path: 'type', label: '형식 (누르면 여는 방식)', type: 'select', options: () => STUDY_TYPE_OPTS() },
+        { path: 'instructor', label: '강사 (강의일 때)', type: 'select', options: () => studyInsOpts() },
         { path: 'title', label: '제목', type: 'text' },
         { path: 'desc', label: '한 줄 소개', type: 'textarea', rows: 2 },
         { path: 'meta', label: '부가 정보 (선택)', type: 'text', hint: '예: 1강 · 32분 · 강사 홍길동' },
@@ -277,11 +300,20 @@
         { path: 'guideBasis', label: '모집요강 기준 문구', type: 'text' },
         { path: 'guideNotice', label: '모집요강 주의 문구', type: 'textarea', rows: 2 },
         { heading: '학습센터 다섯 가지 구성 (비우면 기본 이름)' },
-        ...[['notes', 'Key Notes', '핵심 요약 + 개념 설명'], ['lecture', 'Lectures', '강의 영상'], ['class', 'Class Notes', '수업 자료'],
-          ['questions', 'Exam Questions', '난이도별 문제 + 해설'], ['past', 'Past Papers', '기출 분석']].flatMap(([k, t, sub]) => [
+        ...[['notes', 'Key Notes', '핵심 요약 + AI 설명'], ['lecture', 'Lectures', '원어민 · Test Daily 강의'], ['class', 'Class Notes', '수업 자료'],
+          ['questions', 'Exam Questions', '난이도별 문제 + AI 해설'], ['past', 'Past Papers', '기출 분석']].flatMap(([k, t, sub]) => [
           { path: `studyParts.${k}.title`, label: `${t} · 이름`, type: 'text', hint: `기본: ${t}` },
           { path: `studyParts.${k}.sub`, label: `${t} · 설명`, type: 'text', hint: `기본: ${sub}` },
         ]),
+        { heading: '학습센터 두 강사 (비우면 기본 이름)' },
+        ...[['a', '원어민 강사', '中文', '원어민 강사가 중국어로 진행하는 개념 강의'], ['b', 'Test Daily 강사', '한국어 해설', 'Test Daily 강사가 한국어로 풀어 주는 해설 강의']].flatMap(([k, l, lang, d]) => [
+          { path: `studyInstructors.${k}.label`, label: `강사 ${k.toUpperCase()} · 이름`, type: 'text', hint: `기본: ${l}` },
+          { path: `studyInstructors.${k}.language`, label: `강사 ${k.toUpperCase()} · 강의 언어`, type: 'text', hint: `기본: ${lang}` },
+          { path: `studyInstructors.${k}.desc`, label: `강사 ${k.toUpperCase()} · 소개`, type: 'text', hint: `기본: ${d}` },
+        ]),
+        { heading: 'AI 튜터' },
+        { path: 'aiEnabled', label: 'AI 튜터 보이기 (학습센터의 AI 버튼·대화창)', type: 'checkbox' },
+        { path: 'aiEndpoint', label: 'AI 연결 주소', type: 'text', hint: '기본: /api/ai — 이 사이트의 서버 함수. 키는 Vercel 환경변수 ANTHROPIC_API_KEY 에 등록' },
         { heading: '푸터' },
         { path: 'footerOrgName', label: '기관명', type: 'text' },
         { path: 'footerAbout', label: '소개', type: 'textarea', rows: 3 },
@@ -292,8 +324,21 @@
     { id: 'media', label: '파일 업로드', icon: 'fa-cloud-upload-alt' },
     { id: 'github', label: '게시 설정', icon: 'fa-key' },
   ];
-  /* 학습센터 분류 · 종류 (사이트의 STUDY_CATS · STUDY_TYPES 와 같은 목록) */
-  const STUDY_CAT_OPTS = () => (typeof STUDY_CATS !== 'undefined' ? STUDY_CATS : []).map(([v, l]) => [v, l]);
+  /* 학습센터 과목 · 단원 · 주제 · 구성 · 형식 (사이트의 STUDY_PARTS · STUDY_TYPES 와 같은 목록) */
+  const EXAM_NAME = { csca: 'CSCA', hsk: 'HSK' };
+  const STUDY_CAT_OPTS = () => (draft.content.courses || []).filter(c => c.id).map(c => [c.id, `${EXAM_NAME[c.exam] || ''} · ${c.name}`]);
+  const courseOf = x => (draft.content.courses || []).find(c => c.id === x.cat);
+  const unitsOf = c => ((c && c.units) || []).filter(u => u && u.title);
+  const studyUnitOpts = x => [['0', '과목 공통 (단원 없음)'], ...unitsOf(courseOf(x)).map((u, i) => [String(i + 1), `${i + 1}단원 ${u.title}`])];
+  function studyTopicOpts(x) {
+    const u = unitsOf(courseOf(x))[(Number(x.unit) || 0) - 1];
+    return [['', '단원 전체'], ...String((u && u.topics) || '').split(/[,，\n]/).map(t => t.trim()).filter(Boolean).map(t => [t, t])];
+  }
+  function studyInsOpts() {
+    const def = typeof STUDY_INSTRUCTORS !== 'undefined' ? STUDY_INSTRUCTORS : {};
+    const set = (draft.content.settings || {}).studyInstructors || {};
+    return [['', '강사 구분 없음'], ...Object.keys(def).map(k => [k, ((set[k] || {}).label || def[k].label) + ' · ' + ((set[k] || {}).language || def[k].language)])];
+  }
   const STUDY_TYPE_OPTS = () => (typeof STUDY_TYPES !== 'undefined' ? STUDY_TYPES : []).map(([v, l]) => [v, l]);
   const STUDY_PART_OPTS = () => (typeof STUDY_PARTS !== 'undefined' ? [...STUDY_PARTS, STUDY_LINK_PART] : []).map(([v, t, sub]) => [v, `${t} · ${sub}`]);
   const studyPartName = k => (STUDY_PART_OPTS().find(x => x[0] === k) || ['', k || '구성 없음'])[1].split(' · ')[0];
@@ -360,7 +405,7 @@
   );
   const GROUPS = [
     ['', ['dashboard']],
-    ['CSCA·HSK 학습센터', ['study']],
+    ['CSCA·HSK 학습센터', ['courses', 'study']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],
     ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'resources']],
@@ -504,9 +549,9 @@
   /* ---------- 입력 필드 ---------- */
   let fieldSeq = 0;
   function formHtml(fields, obj) {
-    return fields.map(f => f.heading ? `<div class="cms-heading">${f.heading}</div>` : fieldHtml(f, getPath(obj, f.path))).join('');
+    return fields.map(f => f.heading ? `<div class="cms-heading">${f.heading}</div>` : fieldHtml(f, getPath(obj, f.path), obj)).join('');
   }
-  function fieldHtml(f, v) {
+  function fieldHtml(f, v, obj) {
     const id = 'cmsf' + (++fieldSeq);
     const val = v == null ? '' : v;
     const hint = f.hint ? `<span class="cms-hint">${f.hint}</span>` : '';
@@ -520,7 +565,7 @@
       case 'html':
         return `<div class="cms-field">${label.replace('</label>', '<span class="cms-hint">HTML 사용 가능</span></label>')}<textarea class="cms-input cms-code" rows="${f.rows || 3}" ${attrs}>${esc(val)}</textarea></div>`;
       case 'select': {
-        const opts = typeof f.options === 'function' ? f.options() : f.options;
+        const opts = typeof f.options === 'function' ? f.options(obj || {}) : f.options;
         if (val !== '' && !opts.some(([ov]) => String(val) === ov)) opts.push([String(val), `${val} (목록에 없음)`]);
         return `<div class="cms-field">${label}<select class="cms-input" ${attrs}>${opts.map(([ov, ol]) => `<option value="${esc(ov)}"${String(val) === ov ? ' selected' : ''}>${esc(ol)}</option>`).join('')}</select></div>`;
       }
@@ -583,6 +628,10 @@
     const target = currentTarget();
     if (!path || !target) return;
     const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (currentSection().id === 'study' && (path === 'cat' || path === 'unit')) {   // 과목·단원을 바꾸면 아래 단계는 처음부터
+      if (path === 'cat') setPath(target, 'unit', 0);
+      setPath(target, 'topic', '');
+    }
     if (currentSection().id === 'fullMenu' && path === 'title') {
       const old = getPath(target, 'title');
       (draft.content.navItems || []).forEach(n => { if (old && n.menu === old) n.menu = v; });
@@ -594,6 +643,8 @@
     });
     refreshListTitles();
     commit();
+    const fdef = (currentSection().fields || []).find(x => x.path === path);
+    if (fdef && fdef.rerender && e.type === 'change') render();
   }
 
   /* ---------- 클릭 동작 ---------- */
@@ -981,6 +1032,8 @@
     });
     (content.admissions || []).forEach(a => { if (!cns.has(a.univ)) problems.push(`전형정보 "${a.univ || '(대학 미선택)'} · ${a.course}"의 대학을 찾을 수 없습니다.`); });
     (content.depts || []).forEach(d => { if (!cns.has(d.univ)) problems.push(`학과정보 "${d.ko}"의 대학을 찾을 수 없습니다.`); });
+    const courseIds = new Set((content.courses || []).map(c => c.id));
+    (content.study || []).forEach(x => { if (x.title && !courseIds.has(x.cat)) problems.push(`학습센터 자료 "${x.title}"의 과목(${x.cat || '없음'})을 찾을 수 없습니다.`); });
     const slugs = new Set();
     (content.pages || []).forEach(pg => {
       if (!/^[a-z0-9-]+$/.test(pg.slug || '')) problems.push(`추가 페이지 "${pg.title}"의 주소는 영문 소문자·숫자·하이픈만 쓸 수 있습니다.`);

@@ -1,7 +1,7 @@
 /* 사이트 콘텐츠 데이터 — '메뉴편집'(CMS)에서 편집·게시하면 이 파일이 갱신됩니다. 직접 수정 시 JSON 형식을 유지하세요. */
 window.SITE_CONTENT = {
  "version": 1,
- "updatedAt": "2026-12-04T03:00:00.000Z",
+ "updatedAt": "2026-12-04T05:00:00.000Z",
  "settings": {
   "logoMain": "중국대학",
   "logoSub": "One Stop",
@@ -17,7 +17,9 @@ window.SITE_CONTENT = {
   "footerNotice": "본 사이트의 입시 정보는 참고용입니다.\n모집요강·CSCA·어학 기준·일정은 매년 바뀔 수 있으므로 지원 전 반드시\n각 대학의 공식 모집요강(招生简章)과 csca.cn 공지를 확인하세요.",
   "officialNote": "※ 대학별 CSCA 과목·마감일·자체 시험 여부는 각 대학 유학생 입학처에서 확인하세요.",
   "guideBasis": "2026년 9월 입학(2026학년도) 모집요강 기준 · 2026년 9월 확인",
-  "guideNotice": "2027년 9월 입학 모집요강은 보통 2026년 10~12월에 발표됩니다. 지원 전 반드시 각 대학의 최신 모집요강 원문을 확인하세요."
+  "guideNotice": "2027년 9월 입학 모집요강은 보통 2026년 10~12월에 발표됩니다. 지원 전 반드시 각 대학의 최신 모집요강 원문을 확인하세요.",
+  "aiEnabled": true,
+  "aiEndpoint": "/api/ai"
  },
  "banners": [
   {
@@ -1548,13 +1550,326 @@ window.SITE_CONTENT = {
    "meta": "유학지원팀 · 2026-07-05"
   }
  ],
+ "courses": [
+  {
+   "id": "csca:all",
+   "exam": "csca",
+   "name": "시험 안내·공통",
+   "emoji": "📋",
+   "desc": "CSCA 시험 구성 · 응시료 · 일정 · 공통 학습 자료",
+   "status": "",
+   "units": []
+  },
+  {
+   "id": "csca:math",
+   "exam": "csca",
+   "name": "수학",
+   "emoji": "📐",
+   "desc": "모든 지원자 · 60분 48문항 · 중문/영문 · 함수·삼각함수·수열·기하·확률통계 등 고교 수학 전반",
+   "status": "",
+   "units": [
+    {
+     "title": "함수",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "삼각함수",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "수열",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "기하",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "확률·통계",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "csca:chn",
+   "exam": "csca",
+   "name": "전문 중국어",
+   "emoji": "🀄",
+   "desc": "중국어 授课 지원자 · 90분 80문항 · 문과/이과 선택 · 한자·어휘·문장·독해 (HSK 5급 수준)",
+   "status": "",
+   "units": [
+    {
+     "title": "한자·어휘",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "문장",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "독해",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "csca:phys",
+   "exam": "csca",
+   "name": "물리",
+   "emoji": "🧲",
+   "desc": "이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 역학·전자기·열·광학 등",
+   "status": "",
+   "units": [
+    {
+     "title": "역학",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "전자기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "열",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "광학",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "csca:chem",
+   "exam": "csca",
+   "name": "화학",
+   "emoji": "⚗️",
+   "desc": "이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 물질 구조·반응·유기화학 등",
+   "status": "",
+   "units": [
+    {
+     "title": "물질 구조",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "화학 반응",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "유기화학",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:all",
+   "exam": "hsk",
+   "name": "시험 안내·공통",
+   "emoji": "📋",
+   "desc": "급수별 시험 구성 · 대학 목표 점수 · 접수 안내",
+   "status": "",
+   "units": []
+  },
+  {
+   "id": "hsk:1-3",
+   "exam": "hsk",
+   "name": "HSK 1~3급",
+   "emoji": "🌱",
+   "desc": "기초 어휘·문법 · 1~2급 200점 만점(120점 합격) · 3급 300점 만점(180점 합격)",
+   "status": "",
+   "units": [
+    {
+     "title": "어휘·문법",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "듣기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "독해",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "쓰기 (3급)",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:4",
+   "exam": "hsk",
+   "name": "HSK 4급",
+   "emoji": "📗",
+   "desc": "어휘 1,200 · 약 105분 · 300점 만점 180점 합격",
+   "status": "",
+   "units": [
+    {
+     "title": "어휘·문법",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "듣기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "독해",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "쓰기",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:5",
+   "exam": "hsk",
+   "name": "HSK 5급",
+   "emoji": "📘",
+   "desc": "어휘 2,500 · 약 125분 · 명문대 기본 기준 (보통 180~210점 이상)",
+   "status": "",
+   "units": [
+    {
+     "title": "어휘·문법",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "듣기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "독해",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "쓰기",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:6",
+   "exam": "hsk",
+   "name": "HSK 6급",
+   "emoji": "📕",
+   "desc": "어휘 5,000 이상 · 약 140분 · 일부 명문대·학과가 요구",
+   "status": "",
+   "units": [
+    {
+     "title": "어휘·문법",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "듣기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "독해",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "쓰기",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:3.0",
+   "exam": "hsk",
+   "name": "HSK 3.0",
+   "emoji": "🆕",
+   "desc": "2026년 12월 13일 시행 · 3단계 9급 · 3급부터 말하기 포함",
+   "status": "",
+   "units": [
+    {
+     "title": "듣기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "읽기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "쓰기",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "말하기",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  },
+  {
+   "id": "hsk:hskk",
+   "exam": "hsk",
+   "name": "HSKK 말하기",
+   "emoji": "🎤",
+   "desc": "초급·중급·고급 · 중국어 면접 대비 말하기",
+   "status": "",
+   "units": [
+    {
+     "title": "초급",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "중급",
+     "weight": "",
+     "topics": ""
+    },
+    {
+     "title": "고급",
+     "weight": "",
+     "topics": ""
+    }
+   ]
+  }
+ ],
  "study": [
   {
    "enabled": true,
    "pinned": true,
    "cat": "csca:all",
+   "unit": 0,
+   "topic": "",
    "part": "notes",
    "type": "article",
+   "instructor": "",
    "title": "CSCA 한눈에 보기 — 과목·시간·응시료",
    "desc": "수학·전문 중국어·물리·화학의 응시 대상, 시험 시간, 출제 범위와 준비 순서를 정리했습니다.",
    "meta": "학습 가이드",
@@ -1567,8 +1882,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": true,
    "cat": "hsk:all",
+   "unit": 0,
+   "topic": "",
    "part": "notes",
    "type": "article",
+   "instructor": "",
    "title": "HSK 급수별 시험 구성과 대학 목표 점수",
    "desc": "1~6급 시험 시간·합격 점수·어휘량과 명문대가 요구하는 점수대를 정리했습니다.",
    "meta": "학습 가이드",
@@ -1581,8 +1899,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": false,
    "cat": "hsk:3.0",
+   "unit": 0,
+   "topic": "",
    "part": "notes",
    "type": "article",
+   "instructor": "",
    "title": "HSK 3.0, 무엇이 바뀌나",
    "desc": "2026년 12월 13일부터 바뀌는 9급 체계·말하기·어휘 기준과 2027년 입시생 대응법.",
    "meta": "학습 가이드",
@@ -1595,8 +1916,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": false,
    "cat": "csca:all",
+   "unit": 0,
+   "topic": "",
    "part": "links",
    "type": "link",
+   "instructor": "",
    "title": "CSCA 공식 사이트 (csca.cn)",
    "desc": "시험 접수·성적 조회·회차별 공지를 확인하는 공식 사이트입니다.",
    "meta": "공식 사이트",
@@ -1609,8 +1933,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": false,
    "cat": "hsk:all",
+   "unit": 0,
+   "topic": "",
    "part": "links",
    "type": "link",
+   "instructor": "",
    "title": "HSK 공식 사이트 (chinesetest.cn)",
    "desc": "HSK·HSKK 접수와 성적 조회를 하는 공식 사이트입니다.",
    "meta": "공식 사이트",
@@ -1623,8 +1950,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": false,
    "cat": "csca:all",
+   "unit": 0,
+   "topic": "",
    "part": "links",
    "type": "link",
+   "instructor": "",
    "title": "내 CSCA 응시과목 찾기",
    "desc": "수업언어·계열을 고르면 봐야 할 CSCA 과목과 응시료를 알려 드립니다.",
    "meta": "사이트 도구",
@@ -1637,8 +1967,11 @@ window.SITE_CONTENT = {
    "enabled": true,
    "pinned": false,
    "cat": "hsk:all",
+   "unit": 0,
+   "topic": "",
    "part": "links",
    "type": "link",
+   "instructor": "",
    "title": "대학별 HSK 요구 기준",
    "desc": "주요 대학이 요구하는 HSK 급수·점수·쓰기 기준을 한 표로 봅니다.",
    "meta": "사이트 도구",

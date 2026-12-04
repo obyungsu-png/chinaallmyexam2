@@ -3378,29 +3378,97 @@ function scoreRecalc() {
 </div>
 
 
-<!-- ===== CSCA·HSK 학습센터 : 왼쪽 시험·단원 목록 + 단원별 다섯 가지 구성 ===== -->
+<!-- ===== CSCA·HSK 학습센터 : 첫 화면(다섯 가지 구성 · 과목 찾기) + 과목 화면(단원·주제 · 다섯 가지 탭) + AI 튜터 ===== -->
 <style>
-.study-wrap { max-width: 1300px; margin: 0 auto; padding: 24px 40px 40px; display: flex; gap: 24px; align-items: flex-start; }
-.study-side { width: 230px; flex-shrink: 0; position: sticky; top: 16px; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 12px; }
-.study-side-all { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 800; color: #263238; cursor: pointer; }
-.study-exam-h { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 15px; font-weight: 800; color: #263238; cursor: pointer; border-top: 1px solid #f0f0f0; }
-.study-exam-h i { color: #2db4a8; width: 18px; text-align: center; }
-.study-exam-h small { font-size: 11px; color: #90a4ae; font-weight: 500; }
-.study-unit { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 38px; border-radius: 8px; font-size: 13px; color: #455a64; cursor: pointer; }
-.study-side-all:hover, .study-exam-h:hover, .study-unit:hover { background: #f0faf9; color: #00796b; }
-.study-side-all.on, .study-exam-h.on, .study-unit.on { background: #2db4a8; color: #fff; }
-.study-exam-h.on i, .study-exam-h.on small { color: #fff; }
-.study-n { font-size: 11px; font-weight: 700; color: #90a4ae; }
-.on > .study-n { color: #e0f2f1; }
-.study-main { flex: 1; min-width: 0; }
-.study-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-.study-kicker { font-size: 12px; font-weight: 800; color: #2db4a8; letter-spacing: 0.5px; }
-.study-title { font-size: 24px; font-weight: 800; color: #222; margin-top: 2px; }
-.study-desc { font-size: 13px; color: #78909c; margin-top: 4px; line-height: 1.6; }
+#studyOverlay { background: #fff; }
+.lc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+/* 첫 화면 */
+.lc-hero { background: linear-gradient(135deg, #0f172a, #13314a 55%, #0e5f6b); color: #fff; }
+.lc-hero .lc-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
+.lc-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7ee8f5; }
+.lc-title { font-size: 46px; font-weight: 800; line-height: 1.15; margin-top: 10px; }
+.lc-ins-h { margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.6); }
+.lc-ins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; max-width: 680px; }
+.lc-ins div { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 12px 16px; }
+.lc-ins b { display: block; font-size: 11px; letter-spacing: 0.08em; color: #7ee8f5; }
+.lc-ins strong { display: block; font-size: 17px; margin-top: 2px; }
+.lc-ins span { display: block; font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+.lc-ins-note { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+.lc-ai { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 18px; }
+.lc-ai-row { display: flex; gap: 12px; align-items: flex-start; }
+.lc-bot { width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px; background: linear-gradient(135deg, #7ee8f5, #00a5bb); color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.lc-bubble { background: #fff; color: #1f2937; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
+.lc-ai p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 12px; line-height: 1.6; }
+.lc-ai .study-btn { margin-top: 12px; background: #7ee8f5; border-color: #7ee8f5; color: #0f172a; }
+.lc-sec { padding-top: 36px; }
+.lc-sec h2 { font-size: 24px; font-weight: 800; color: #1f2937; margin-bottom: 14px; }
+.lc-exam-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.lc-exam-tab { border: none; border-radius: 22px; padding: 9px 22px; font-size: 15px; font-weight: 700; background: #f1f5f9; color: #374151; cursor: pointer; font-family: inherit; }
+.lc-exam-tab:hover { background: #e2e8f0; }
+.lc-exam-tab.on { background: #0f172a; color: #fff; }
+.lc-blurb { font-size: 14px; color: #6b7280; margin: 10px 0 16px; }
+.lc-courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; }
+.lc-course.open { border: 2px solid #00bcd4; background: rgba(224,247,250,0.4); color: #1f2937; cursor: pointer; padding: 13px 15px; }
+.lc-course.open:hover { background: #e0f7fa; }
+.lc-course-emoji { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.lc-course:not(.open) .lc-course-emoji { filter: grayscale(1); background: #f9fafb; box-shadow: none; }
+.lc-course-name { display: block; font-size: 16px; font-weight: 700; }
+.lc-course:not(.open) .lc-course-name { color: #6b7280; }
+.lc-course-sub { display: block; font-size: 12px; margin-top: 2px; }
+.lc-course.open .lc-course-sub { color: #00838f; }
+.lc-course > i { margin-left: auto; color: #00838f; }
+.lc-bottom { height: 40px; }
+
+/* 과목 화면 */
+.lc-chead { border-bottom: 1px solid #e5e7eb; }
+.lc-chead .lc-wrap { padding-top: 20px; padding-bottom: 0; }
+.lc-back { background: none; border: none; color: #6b7280; font-size: 13px; cursor: pointer; padding: 0; font-family: inherit; }
+.lc-back:hover { color: #00838f; }
+.lc-chead-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.lc-ctitle { font-size: 26px; font-weight: 800; color: #111827; display: flex; align-items: center; gap: 10px; }
+.lc-cdesc { font-size: 13px; color: #6b7280; margin-top: 4px; line-height: 1.6; }
+.lc-ctools { display: flex; gap: 8px; align-items: center; }
 .study-search { display: flex; align-items: center; border: 1px solid #cfd8dc; border-radius: 20px; padding: 0 12px; background: #fff; }
-.study-search input { border: none; outline: none; padding: 8px 6px; font-size: 13px; width: 200px; font-family: inherit; }
+.study-search input { border: none; outline: none; padding: 8px 6px; font-size: 13px; width: 180px; font-family: inherit; background: none; }
 .study-search i { color: #90a4ae; font-size: 13px; }
-.study-info { display: none; background: linear-gradient(135deg, #e0f2f1, #f1f8e9); border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; }
+.lc-tabs { display: flex; gap: 4px; margin-top: 16px; overflow-x: auto; }
+.lc-tab { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border: none; background: none; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: #6b7280; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.lc-tab i { font-size: 15px; }
+.lc-tab small { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; border-radius: 8px; padding: 1px 7px; }
+.lc-tab:hover { color: #111827; }
+.lc-tab.on { color: #00838f; border-bottom-color: #00a5bb; }
+.lc-tab.on small { background: #e0f7fa; color: #00838f; }
+.lc-cbody { display: flex; gap: 28px; align-items: flex-start; padding-top: 22px; padding-bottom: 40px; }
+.lc-units { width: 250px; flex-shrink: 0; position: sticky; top: 16px; }
+.lc-units-h { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #9ca3af; padding: 0 10px 8px; }
+.lc-unit { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: 14px; color: #374151; cursor: pointer; }
+.lc-unit:hover { background: #f1f5f9; }
+.lc-unit.on { background: #e0f7fa; color: #006d7a; font-weight: 700; }
+.lc-unit-no { width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; background: #f1f5f9; color: #64748b; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.lc-unit.on .lc-unit-no { background: #00a5bb; color: #fff; }
+.lc-unit .study-n { margin-left: auto; font-size: 11px; color: #9ca3af; font-weight: 700; }
+.lc-unit-w { display: block; font-size: 11px; color: #9ca3af; font-weight: 500; }
+.lc-topics { margin: 2px 0 6px 32px; border-left: 2px solid #e0f7fa; }
+.lc-topic { padding: 6px 10px; font-size: 13px; color: #6b7280; cursor: pointer; border-radius: 0 6px 6px 0; }
+.lc-topic:hover { color: #00838f; background: #f8fafc; }
+.lc-topic.on { color: #00838f; font-weight: 700; background: #f0fdff; }
+.lc-side-links { margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+.lc-side-links .study-link { display: flex; margin-bottom: 6px; }
+.lc-main { flex: 1; min-width: 0; }
+.study-list-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 12px; }
+.study-list-h small { font-size: 13px; font-weight: 500; color: #6b7280; }
+.lc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.lc-chip { padding: 6px 13px; border-radius: 16px; border: 1px solid #cfd8dc; background: #fff; font-size: 13px; color: #546e7a; cursor: pointer; font-family: inherit; }
+.lc-chip:hover { border-color: #00a5bb; color: #00838f; }
+.lc-chip.on { background: #0f172a; border-color: #0f172a; color: #fff; font-weight: 700; }
+.lc-chip small { opacity: 0.7; margin-left: 4px; }
+
+.study-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; border: 1px solid #2db4a8; background: #fff; color: #00796b; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.study-btn:hover { background: #2db4a8; color: #fff; }
+.study-btn.solid { background: #2db4a8; color: #fff; }
+.study-btn.solid:hover { background: #00897b; }
+.study-info { display: none; background: linear-gradient(135deg, #e0f2f1, #f1f8e9); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; }
 .study-info.on { display: block; }
 .study-info-text { font-size: 13px; color: #37474f; line-height: 1.75; }
 .study-info-text strong { color: #00695c; }
@@ -3408,49 +3476,43 @@ function scoreRecalc() {
 .study-facts span { background: #fff; border-radius: 8px; padding: 5px 11px; font-size: 12px; color: #455a64; }
 .study-facts b { color: #00796b; }
 .study-info-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.study-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; border: 1px solid #2db4a8; background: #fff; color: #00796b; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
-.study-btn:hover { background: #2db4a8; color: #fff; }
-.study-btn.solid { background: #2db4a8; color: #fff; }
-.study-btn.solid:hover { background: #00897b; }
-
-/* 다섯 가지 구성 카드 */
-.study-parts-h { font-size: 20px; font-weight: 800; color: #263238; margin: 4px 0 14px; }
-.study-parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 14px; }
-.study-part { position: relative; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 20px 18px 18px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
-.study-part:hover { border-color: #80cbc4; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
-.study-part.on { border: 2px solid #00acc1; padding: 19px 17px 17px; background: #f2fbfc; }
-.study-part > i { font-size: 30px; color: #00acc1; }
-.study-part-title { font-size: 18px; font-weight: 800; color: #263238; margin-top: 14px; }
-.study-part-sub { font-size: 13px; color: #607d8b; margin-top: 4px; line-height: 1.5; }
-.study-part-n { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 800; color: #00838f; background: #e0f7fa; border-radius: 10px; padding: 1px 9px; }
-.study-part-n.zero { color: #b0bec5; background: #f5f5f5; }
-.study-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 12px; color: #78909c; }
+.study-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 12px; color: #78909c; }
 .study-links b { color: #455a64; margin-right: 2px; }
 .study-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 16px; background: #fff; border: 1px solid #cfd8dc; color: #37474f; font-size: 12px; font-weight: 600; cursor: pointer; }
 .study-link:hover { border-color: #2db4a8; color: #00796b; }
-.study-list-h { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; color: #263238; margin-bottom: 12px; }
-.study-list-h button { margin-left: auto; background: none; border: none; color: #00796b; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-.study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+/* 다섯 가지 구성 카드 (학습센터 첫 화면 · 홈 화면) */
+.study-parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.study-part { position: relative; display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px 16px 16px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.study-part:hover { border-color: #00bcd4; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+.study-part > i { font-size: 28px; color: #00a5bb; }
+.study-part-title { font-size: 17px; font-weight: 700; color: #1f2937; margin-top: 12px; }
+.study-part-sub { font-size: 14px; color: #4b5563; margin-top: 4px; line-height: 1.5; }
+.study-part-n { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 800; color: #00838f; background: #e0f7fa; border-radius: 10px; padding: 1px 8px; }
+.study-part-n.zero { color: #b0bec5; background: #f5f5f5; }
+
+/* 자료 카드 */
+.study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .st-card { position: relative; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
 .st-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
-.st-thumb { position: relative; height: 130px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgba(255,255,255,0.92); background: #26a69a center / cover no-repeat; }
+.st-thumb { position: relative; height: 124px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: rgba(255,255,255,0.92); background: #26a69a center / cover no-repeat; }
 .st-thumb.p-notes { background-color: #00897b; }
 .st-thumb.p-lecture { background-color: #263238; }
 .st-thumb.p-class { background-color: #5c6bc0; }
 .st-thumb.p-questions { background-color: #ef6c00; }
 .st-thumb.p-past { background-color: #6d4c41; }
 .st-thumb.p-links { background-color: #0288d1; }
-.st-thumb.has-img i { background: rgba(0,0,0,0.45); border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.st-thumb.has-img i { background: rgba(0,0,0,0.45); border-radius: 50%; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
 .st-type { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.95); color: #263238; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
 .st-pin { position: absolute; right: 10px; top: 10px; background: #ffd54f; color: #5d4037; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+.st-ins { position: absolute; left: 10px; bottom: 10px; background: rgba(15,23,42,0.75); color: #7ee8f5; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
 .st-body { padding: 14px 16px 6px; flex: 1; }
 .st-cat { font-size: 11px; font-weight: 700; color: #00897b; margin-bottom: 4px; }
 .st-title { font-size: 15px; font-weight: 800; color: #263238; line-height: 1.4; }
 .st-desc { font-size: 12px; color: #78909c; line-height: 1.6; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .st-meta { font-size: 11px; color: #b0bec5; margin-top: 6px; }
 .st-foot { padding: 10px 16px 14px; font-size: 13px; font-weight: 700; color: #00796b; display: flex; align-items: center; gap: 6px; }
-.study-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #90a4ae; font-size: 14px; background: #fff; border: 1px dashed #cfd8dc; border-radius: 14px; line-height: 1.8; }
+.study-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #90a4ae; font-size: 14px; background: #fafafa; border: 1px dashed #cfd8dc; border-radius: 14px; line-height: 1.8; }
 .study-empty i { font-size: 30px; color: #cfd8dc; display: block; margin-bottom: 8px; }
 
 /* 홈 화면 · 학습센터 */
@@ -3460,11 +3522,6 @@ function scoreRecalc() {
 .study-home h2 { font-size: 22px; font-weight: 800; color: #222; }
 .study-home p { font-size: 13px; color: #78909c; margin-top: 4px; }
 .study-home-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.study-home .study-parts { margin-bottom: 0; }
-.study-home .study-part { padding: 16px 16px 14px; }
-.study-home .study-part.on { padding: 15px 15px 13px; }
-.study-home .study-part > i { font-size: 24px; }
-.study-home .study-part-title { font-size: 16px; margin-top: 10px; }
 
 /* 강의 보기 · 학습 글 창 */
 .study-viewer { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px; }
@@ -3475,6 +3532,7 @@ function scoreRecalc() {
 .sv-cat { font-size: 12px; font-weight: 700; color: #00897b; margin-bottom: 3px; }
 .sv-close { margin-left: auto; background: none; border: none; font-size: 22px; color: #90a4ae; cursor: pointer; padding: 2px 6px; }
 .sv-media { background: #000; }
+.sv-media:empty { display: none; }
 .sv-media iframe, .sv-media video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .sv-body { padding: 18px 22px; font-size: 14px; color: #333; line-height: 1.85; }
 .sv-body:empty { display: none; }
@@ -3491,24 +3549,83 @@ function scoreRecalc() {
 .sv-desc:empty { display: none; }
 .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 20px; }
 .sv-actions:empty { display: none; }
+
+/* AI 튜터 */
+.ai-fab { position: fixed; right: 22px; bottom: 96px; z-index: 880; display: flex; align-items: center; gap: 8px; border: none; border-radius: 28px; padding: 12px 18px 12px 14px; background: linear-gradient(135deg, #0f172a, #0e5f6b); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.35); font-family: inherit; }
+.ai-fab i { width: 30px; height: 30px; border-radius: 10px; background: #7ee8f5; color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.ai-fab:hover { transform: translateY(-2px); }
+.ai-panel { display: none; position: fixed; right: 22px; bottom: 96px; z-index: 950; width: 380px; max-width: calc(100vw - 32px); height: min(560px, calc(100vh - 140px)); background: #fff; border-radius: 18px; box-shadow: 0 20px 60px rgba(15,23,42,0.35); flex-direction: column; overflow: hidden; }
+.ai-panel.open { display: flex; }
+.ai-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: linear-gradient(135deg, #0f172a, #0e5f6b); color: #fff; }
+.ai-head .lc-bot { width: 38px; height: 38px; border-radius: 12px; font-size: 18px; }
+.ai-head b { display: block; font-size: 15px; }
+.ai-head small { display: block; font-size: 11px; color: rgba(255,255,255,0.7); }
+.ai-head button { margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; }
+.ai-ctx { display: flex; align-items: center; gap: 6px; margin: 10px 12px 0; padding: 7px 10px; background: #e0f7fa; color: #006d7a; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.ai-ctx span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-ctx button { background: none; border: none; color: #006d7a; cursor: pointer; font-size: 13px; }
+.ai-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.ai-msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.65; word-break: break-word; }
+.ai-msg.user { align-self: flex-end; background: #0f172a; color: #fff; border-radius: 14px 4px 14px 14px; }
+.ai-msg.assistant { align-self: flex-start; background: #f1f5f9; color: #1f2937; border-radius: 4px 14px 14px 14px; }
+.ai-msg.error { background: #fff8e1; color: #8d6e00; }
+.ai-msg code { background: rgba(0,0,0,0.06); border-radius: 4px; padding: 0 4px; }
+.ai-typing { display: inline-flex; gap: 4px; }
+.ai-typing i { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; animation: aiDot 1s infinite; }
+.ai-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ai-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes aiDot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+.ai-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
+.ai-quick button { border: 1px solid #cfd8dc; background: #fff; border-radius: 14px; padding: 5px 10px; font-size: 12px; color: #455a64; cursor: pointer; font-family: inherit; }
+.ai-quick button:hover { border-color: #00a5bb; color: #00838f; }
+.ai-form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #eef2f6; }
+.ai-form textarea { flex: 1; resize: none; border: 1px solid #cfd8dc; border-radius: 12px; padding: 9px 11px; font-size: 13px; font-family: inherit; height: 42px; max-height: 120px; outline: none; }
+.ai-form textarea:focus { border-color: #00a5bb; }
+.ai-form button { width: 42px; border: none; border-radius: 12px; background: #00a5bb; color: #fff; font-size: 15px; cursor: pointer; }
+.ai-form button:disabled { background: #b0bec5; cursor: default; }
+.ai-note { font-size: 10.5px; color: #9ca3af; text-align: center; padding: 0 12px 8px; }
 </style>
 
 <div class="info-overlay" id="studyOverlay">
   <div class="info-topbar">
     <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
     <span class="bc-sep">›</span><a href="#">CSCA·HSK 준비</a>
-    <span class="bc-sep">›</span><span class="bc-cur" id="studyCrumb">학습센터</span>
+    <span class="bc-sep">›</span><a href="#" data-link="page:studyOverlay#home" id="studyCrumbHome">학습센터</a>
+    <span id="studyCrumbs"></span>
     <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
   </div>
-  <div class="info-hero" data-cms-block="hero-studyOverlay" data-cms-label="학습센터 · 페이지 제목"><h1>CSCA·HSK 학습센터</h1><div class="hero-sub">시험·단원을 고르면 핵심 요약 · 강의 · 수업 자료 · 실전 문제 · 기출 분석을 한곳에서 볼 수 있습니다</div></div>
-  <div class="study-wrap">
-    <aside class="study-side" id="studySide"></aside>
-    <div class="study-main">
-      <div class="study-head">
-        <div><div class="study-kicker" id="studyKicker"></div><div class="study-title" id="studyTitle"></div><div class="study-desc" id="studyDesc"></div></div>
-        <div class="study-search"><i class="fas fa-search"></i><input id="studySearch" placeholder="이 단원에서 검색" oninput="STUDY_STATE.q = this.value.trim().toLowerCase(); renderStudyList();"></div>
-      </div>
 
+  <!-- 첫 화면 -->
+  <div id="studyLanding">
+    <section class="lc-hero">
+      <div class="lc-wrap">
+        <div>
+          <div data-cms-block="hero-studyOverlay" data-cms-label="학습센터 · 첫 화면 제목">
+            <p class="lc-kicker">CSCA · HSK — 단원별로</p>
+            <h1 class="lc-title">배우고, 풀고,<br>합격까지.</h1>
+          </div>
+          <div class="lc-ins-h">같은 단원을 두 강사의 강의로</div>
+          <div class="lc-ins" id="studyInstructors"></div>
+          <div class="lc-ins-note">강의 화면에서 버튼 하나로 두 강사를 바꿔 들을 수 있어요.</div>
+        </div>
+        <div class="lc-ai" id="studyAiPreview">
+          <div class="lc-ai-row"><span class="lc-bot"><i class="fas fa-robot"></i></span>
+            <div class="lc-bubble">이차함수 y = x² − 4x + 3 은 <b>(x − 2)² − 1</b> 로 바꾸면 꼭짓점이 <b>(2, −1)</b>인 게 바로 보여요.</div></div>
+          <p>Key Notes와 문제 해설을 보다가 막히면 AI 튜터에게 물어보세요. 한국어 · 中文</p>
+          <button class="study-btn" data-ai-open="1"><i class="fas fa-comments"></i> AI 튜터에게 물어보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lc-sec"><div class="lc-wrap">
+      <h2 data-cms-block="study-parts-title" data-cms-label="학습센터 · 다섯 가지 구성 제목">모든 단원은 다섯 가지로 구성됩니다</h2>
+      <div class="study-parts" id="studyParts"></div>
+    </div></section>
+
+    <section class="lc-sec" id="studySubjects"><div class="lc-wrap">
+      <h2>과목 찾기</h2>
+      <div class="lc-exam-tabs" id="studyExamTabs"></div>
+      <p class="lc-blurb" id="studyExamBlurb"></p>
       <div class="study-info" data-exam="csca">
         <div data-cms-block="study-csca-info" data-cms-label="학습센터 · CSCA 안내">
           <div class="study-info-text"><strong>CSCA(来华留学本科入学学业水平测试)</strong>는 중국 대학 학부 입학용 학업능력시험입니다. <strong>수학</strong>은 모든 지원자, <strong>전문 중국어</strong>는 중국어 授课 지원자, <strong>물리·화학</strong>은 이공·농·의학 계열 지원자가 봅니다. 중국정부장학금 지원자는 2026년부터 필수이고, 2028년까지 모든 학부 지원자로 확대될 예정입니다.</div>
@@ -3531,13 +3648,44 @@ function scoreRecalc() {
           <button class="study-btn" data-link="https://www.chinesetest.cn">chinesetest.cn 공식 사이트 ↗</button>
         </div>
       </div>
-
-      <div class="study-parts-h" data-cms-block="study-parts-title" data-cms-label="학습센터 · 다섯 가지 구성 제목">모든 단원은 다섯 가지로 구성됩니다</div>
-      <div class="study-parts" id="studyParts"></div>
+      <div class="lc-courses" id="studyCourseGrid"></div>
       <div class="study-links" id="studyLinks"></div>
-      <div class="study-list-h" id="studyListHead"></div>
-      <div class="study-grid" id="studyGrid"></div>
+      <div class="lc-bottom"></div>
+    </div></section>
+  </div>
+
+  <!-- 과목 화면 -->
+  <div id="studyCourse" style="display:none;">
+    <div class="lc-chead"><div class="lc-wrap">
+      <button class="lc-back" data-link="page:studyOverlay" id="studyBack"><i class="fas fa-arrow-left"></i> 과목 목록</button>
+      <div class="lc-chead-row">
+        <div><div class="lc-ctitle" id="studyCTitle"></div><div class="lc-cdesc" id="studyCDesc"></div></div>
+        <div class="lc-ctools">
+          <div class="study-search"><i class="fas fa-search"></i><input id="studySearch" placeholder="이 과목에서 검색" oninput="STUDY_STATE.q = this.value.trim().toLowerCase(); renderStudyList();"></div>
+          <button class="study-btn solid" data-ai-open="course" id="studyAskAi"><i class="fas fa-robot"></i> AI 튜터</button>
+        </div>
+      </div>
+      <div class="lc-tabs" id="studyTabs"></div>
+    </div></div>
+    <div class="lc-wrap lc-cbody">
+      <aside class="lc-units" id="studyUnits"></aside>
+      <div class="lc-main">
+        <div class="study-list-h" id="studyListHead"></div>
+        <div class="lc-filters" id="studyFilters"></div>
+        <div class="study-grid" id="studyGrid"></div>
+      </div>
     </div>
+  </div>
+
+  <!-- AI 튜터 -->
+  <button class="ai-fab" id="aiFab" data-ai-open="1"><i class="fas fa-robot"></i> AI 튜터</button>
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI 튜터">
+    <div class="ai-head"><span class="lc-bot"><i class="fas fa-robot"></i></span><div><b>AI 튜터</b><small>CSCA·HSK 질문을 한국어·中文으로</small></div><button onclick="closeAiTutor()" aria-label="닫기"><i class="fas fa-times"></i></button></div>
+    <div class="ai-ctx" id="aiCtx" style="display:none;"><i class="fas fa-book-open"></i><span id="aiCtxText"></span><button onclick="setAiContext(null)" title="자료 연결 해제"><i class="fas fa-times"></i></button></div>
+    <div class="ai-msgs" id="aiMsgs"></div>
+    <div class="ai-quick" id="aiQuick"></div>
+    <form class="ai-form" onsubmit="aiSubmit(event)"><textarea id="aiInput" placeholder="궁금한 것을 물어보세요 (Enter로 보내기)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){aiSubmit(event);}"></textarea><button id="aiSend" aria-label="보내기"><i class="fas fa-paper-plane"></i></button></form>
+    <div class="ai-note">AI 답변은 틀릴 수 있어요. 시험 일정·기준은 공식 사이트에서 확인하세요.</div>
   </div>
 </div>
 
@@ -3552,52 +3700,72 @@ function scoreRecalc() {
 </div>
 
 <script>
-/* ====== CSCA·HSK 학습센터 : 콘텐츠는 SITE.study (메뉴편집 → 강의·자료·링크) ======
-   왼쪽에서 시험·단원을 고르고, 단원마다 다섯 가지 구성(핵심 요약·강의·수업 자료·실전 문제·기출 분석)으로 봅니다. */
+/* ====== CSCA·HSK 학습센터 ======
+   과목·단원·주제는 SITE.courses, 강의·자료는 SITE.study (메뉴편집 → CSCA·HSK 학습센터).
+   과목마다 다섯 가지 구성(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers)을 탭으로 보여 줍니다. */
 const STUDY_EXAMS = {
-  csca: { name: 'CSCA', icon: 'fa-pen-alt', desc: '수학 · 전문 중국어 · 물리 · 화학' },
-  hsk: { name: 'HSK', icon: 'fa-language', desc: '1~6급 · HSK 3.0 · HSKK' },
+  csca: { name: 'CSCA', icon: 'fa-pen-alt', blurb: '来华留学本科入学学业水平测试 · 중국 대학 학부 입학 학업능력시험' },
+  hsk: { name: 'HSK', icon: 'fa-language', blurb: '汉语水平考试 · 중국어 授课 학과 지원의 기본 자격' },
 };
-/* 단원 : [값, 목록 이름(CMS), 단원 설명] */
-const STUDY_CATS = [
-  ['csca:all', 'CSCA · 시험 안내·공통', '시험 구성 · 응시료 · 일정 · 공통 학습 자료'],
-  ['csca:math', 'CSCA · 수학', '모든 지원자 · 60분 48문항 · 중문/영문 · 함수·삼각함수·수열·기하·확률통계 등 고교 수학 전반'],
-  ['csca:chn', 'CSCA · 전문 중국어', '중국어 授课 지원자 · 90분 80문항 · 문과/이과 선택 · 한자·어휘·문장·독해 (HSK 5급 수준)'],
-  ['csca:phys', 'CSCA · 물리', '이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 역학·전자기·열·광학 등'],
-  ['csca:chem', 'CSCA · 화학', '이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 물질 구조·반응·유기화학 등'],
-  ['hsk:all', 'HSK · 시험 안내·공통', '급수별 시험 구성 · 대학 목표 점수 · 접수 안내'],
-  ['hsk:1-3', 'HSK · 1~3급', '기초 어휘·문법 · 1~2급 200점 만점(120점 합격) · 3급 300점 만점(180점 합격)'],
-  ['hsk:4', 'HSK · 4급', '어휘 1,200 · 약 105분 · 300점 만점 180점 합격'],
-  ['hsk:5', 'HSK · 5급', '어휘 2,500 · 약 125분 · 명문대 기본 기준 (보통 180~210점 이상)'],
-  ['hsk:6', 'HSK · 6급', '어휘 5,000 이상 · 약 140분 · 일부 명문대·학과가 요구'],
-  ['hsk:3.0', 'HSK · HSK 3.0', '2026년 12월 13일 시행 · 3단계 9급 · 3급부터 말하기 포함'],
-  ['hsk:hskk', 'HSK · HSKK 말하기', '초급·중급·고급 · 중국어 면접 대비 말하기'],
-];
-/* 다섯 가지 구성 (+ 추천 사이트). 이름·설명은 메뉴편집 → 기본 설정에서 바꿀 수 있음 */
+/* 다섯 가지 구성 : [키, 이름, 설명, 아이콘, 기본 형식]. 이름·설명은 메뉴편집 → 기본 설정에서 바꿀 수 있음 */
 const STUDY_PARTS = [
-  ['notes', 'Key Notes', '핵심 요약 + 개념 설명', 'fas fa-book-open', 'article'],
-  ['lecture', 'Lectures', '강의 영상', 'far fa-play-circle', 'video'],
+  ['notes', 'Key Notes', '핵심 요약 + AI 설명', 'fas fa-book-open', 'article'],
+  ['lecture', 'Lectures', '원어민 · Test Daily 강의', 'far fa-play-circle', 'video'],
   ['class', 'Class Notes', '수업 자료', 'far fa-folder-open', 'file'],
-  ['questions', 'Exam Questions', '난이도별 문제 + 해설', 'far fa-question-circle', 'file'],
+  ['questions', 'Exam Questions', '난이도별 문제 + AI 해설', 'far fa-question-circle', 'file'],
   ['past', 'Past Papers', '기출 분석', 'fas fa-history', 'file'],
 ];
 const STUDY_LINK_PART = ['links', '추천 사이트', '공식 사이트 · 도구', 'fas fa-external-link-alt', 'link'];
-/* 형식 = 여는 방식 */
+/* 형식 = 누르면 여는 방식 */
 const STUDY_TYPES = [['video', '강의 영상', 'fa-play-circle', '강의 보기'], ['file', '파일 (PDF 등)', 'fa-file-download', '자료 받기'],
   ['link', '링크 (인터넷 주소)', 'fa-external-link-alt', '바로 가기'], ['article', '글 (본문)', 'fa-book-reader', '읽기']];
-const STUDY_STATE = { exam: '', unit: '', part: '', q: '' };
+/* 두 강사 (이름·설명은 메뉴편집 → 기본 설정) */
+const STUDY_INSTRUCTORS = {
+  a: { label: '원어민 강사', language: '中文', desc: '원어민 강사가 중국어로 진행하는 개념 강의' },
+  b: { label: 'Test Daily 강사', language: '한국어 해설', desc: 'Test Daily 강사가 한국어로 풀어 주는 해설 강의' },
+};
+const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '' };
 
+const studySetting = k => (SITE.settings || {})[k];
 function studyPart(k) {
   const d = STUDY_PARTS.find(p => p[0] === k) || (k === 'links' ? STUDY_LINK_PART : STUDY_PARTS[0]);
-  const o = ((SITE.settings || {}).studyParts || {})[d[0]] || {};
+  const o = (studySetting('studyParts') || {})[d[0]] || {};
   return { key: d[0], title: o.title || d[1], sub: o.sub || d[2], icon: d[3], type: d[4] };
 }
+function studyInstructor(k) {
+  const d = STUDY_INSTRUCTORS[k];
+  if (!d) return null;
+  const o = (studySetting('studyInstructors') || {})[k] || {};
+  return { key: k, label: o.label || d.label, language: o.language || d.language, desc: o.desc || d.desc };
+}
 const studyType = t => STUDY_TYPES.find(x => x[0] === t) || STUDY_TYPES[3];
-const studyUnit = c => STUDY_CATS.find(x => x[0] === c);
-const studyCatLabel = c => (studyUnit(c) || ['', '공통'])[1];
+const studyCourses = () => siteList('courses').filter(c => c && c.id && c.name);
+const studyCourse = id => studyCourses().find(c => c.id === id);
 const studyItems = () => siteList('study').map((x, i) => Object.assign({ _i: i }, x)).filter(x => x && x.enabled !== false && x.title);
-const studyExamOf = x => String(x.cat || '').split(':')[0];
 const studyIsLink = x => (x.part || '') === 'links';
+const studyPartOf = x => x.part || 'notes';
+const studyUnitOf = x => Number(x.unit) || 0;
+function studyUnits(c) {
+  return ((c && c.units) || []).filter(u => u && u.title).map((u, i) => ({
+    n: i + 1, title: u.title, weight: u.weight || '',
+    topics: String(u.topics || '').split(/[,，\n]/).map(t => t.trim()).filter(Boolean),
+  }));
+}
+function studyCourseOpen(c) {
+  if (c.status === 'open') return true;
+  if (c.status === 'soon') return false;
+  return studyItems().some(x => x.cat === c.id && !studyIsLink(x));
+}
+function studyCourseLabel(c) {
+  if (!c) return '';
+  const exam = (STUDY_EXAMS[c.exam] || { name: '' }).name;
+  return String(c.name).startsWith(exam) ? c.name : `${exam} ${c.name}`.trim();
+}
+function studyItemPlace(x) {
+  const c = studyCourse(x.cat);
+  const u = studyUnits(c)[studyUnitOf(x) - 1];
+  return [STUDY_STATE.view === 'course' ? '' : studyCourseLabel(c), u ? `${u.n}단원 ${u.title}` : '', x.topic || ''].filter(Boolean).join(' · ') || '과목 공통';
+}
 
 /* 유튜브 · 비메오 · 영상 파일 주소 해석 */
 function studyVideo(url) {
@@ -3611,89 +3779,157 @@ function studyVideo(url) {
 }
 const isSiteLink = u => /^(page|modal|univ|custom|home):/.test(String(u || ''));
 function studySort(a, b) {
-  return (!!b.pinned - !!a.pinned) || String(b.date || '').localeCompare(String(a.date || '')) || a._i - b._i;
+  return (!!b.pinned - !!a.pinned) || studyUnitOf(a) - studyUnitOf(b) || String(b.date || '').localeCompare(String(a.date || '')) || a._i - b._i;
 }
-/* 지금 고른 시험·단원 범위 */
-function studyInScope(x) {
-  const st = STUDY_STATE;
-  if (st.unit) return x.cat === st.unit;
-  if (st.exam) return studyExamOf(x) === st.exam;
-  return true;
-}
-const studyMatch = x => !STUDY_STATE.q || [x.title, x.desc, x.meta, studyCatLabel(x.cat), studyPart(x.part).title, studyPart(x.part).sub].join(' ').toLowerCase().includes(STUDY_STATE.q);
+const studyMatch = x => !STUDY_STATE.q || [x.title, x.desc, x.meta, x.topic, studyItemPlace(x)].join(' ').toLowerCase().includes(STUDY_STATE.q);
 
 function studyCardHtml(x) {
-  const p = studyPart(x.part);
+  const p = studyPart(studyPartOf(x));
   const [type, , tIcon, tAct] = studyType(x.type || p.type);
   const v = type === 'video' ? studyVideo(x.url) : null;
   const img = x.thumb || (v && v.thumb) || '';
+  const ins = studyInstructor(x.instructor);
   return `<div class="st-card" data-study="${x._i}" tabindex="0" role="button">`
-    + `<div class="st-thumb p-${p.key}${img ? ' has-img' : ''}"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><span class="st-type">${esc(p.title)}</span>${x.pinned ? '<span class="st-pin">추천</span>' : ''}<i class="fas ${tIcon}"></i></div>`
-    + `<div class="st-body"><div class="st-cat">${esc(studyCatLabel(x.cat))} · ${esc(p.sub)}</div><div class="st-title">${esc(x.title)}</div>`
+    + `<div class="st-thumb p-${p.key}${img ? ' has-img' : ''}"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><span class="st-type">${esc(p.title)}</span>${x.pinned ? '<span class="st-pin">추천</span>' : ''}${ins ? `<span class="st-ins">${esc(ins.label)}</span>` : ''}<i class="fas ${tIcon}"></i></div>`
+    + `<div class="st-body"><div class="st-cat">${esc(studyItemPlace(x))}</div><div class="st-title">${esc(x.title)}</div>`
     + `${x.desc ? `<div class="st-desc">${esc(x.desc)}</div>` : ''}${x.meta || x.date ? `<div class="st-meta">${esc([x.meta, x.date].filter(Boolean).join(' · '))}</div>` : ''}</div>`
     + `<div class="st-foot">${tAct} <i class="fas fa-arrow-right"></i></div></div>`;
 }
-function studyPartsHtml(items, selected) {
+function studyPartsHtml(items) {
   return STUDY_PARTS.map(([k]) => {
-    const p = studyPart(k), n = items.filter(x => (x.part || 'notes') === k).length;
-    return `<div class="study-part${selected === k ? ' on' : ''}" data-part-pick="${k}" tabindex="0" role="button"><i class="${p.icon}"></i>`
+    const p = studyPart(k), n = items.filter(x => studyPartOf(x) === k).length;
+    return `<div class="study-part" data-part-pick="${k}" tabindex="0" role="button"><i class="${p.icon}"></i>`
       + `<span class="study-part-n${n ? '' : ' zero'}">${n}</span><div class="study-part-title">${esc(p.title)}</div><div class="study-part-sub">${esc(p.sub)}</div></div>`;
   }).join('');
 }
+const studyLinkHtml = x => `<span class="study-link" data-study="${x._i}" title="${esc(x.desc || '')}">${esc(x.title)} <i class="fas fa-arrow-right" style="font-size:10px;"></i></span>`;
 
+/* ---------- 화면 그리기 ---------- */
 function renderStudyPage() {
-  const st = STUDY_STATE, all = studyItems().filter(x => !studyIsLink(x));
-  const cnt = f => all.filter(f).length;
-  // 왼쪽 : 시험 → 단원
-  document.getElementById('studySide').innerHTML =
-    `<div class="study-side-all${!st.exam && !st.unit ? ' on' : ''}" data-unit-pick="">전체 보기<span class="study-n">${all.length}</span></div>`
-    + Object.entries(STUDY_EXAMS).map(([ek, e]) => `<div class="study-exam-h${st.exam === ek && !st.unit ? ' on' : ''}" data-exam-pick="${ek}"><i class="fas ${e.icon}"></i>${e.name} <small>${cnt(x => studyExamOf(x) === ek)}</small></div>`
-      + STUDY_CATS.filter(([c]) => c.startsWith(ek + ':')).map(([c, l]) => `<div class="study-unit${st.unit === c ? ' on' : ''}" data-unit-pick="${c}">${esc(l.split(' · ')[1])}<span class="study-n">${cnt(x => x.cat === c)}</span></div>`).join('')).join('');
-  // 제목
-  const u = st.unit ? studyUnit(st.unit) : null, ex = STUDY_EXAMS[st.exam];
-  document.getElementById('studyKicker').textContent = u ? u[1].split(' · ')[0] : ex ? '시험 전체' : 'CSCA · HSK';
-  document.getElementById('studyTitle').textContent = u ? u[1].split(' · ')[1] : ex ? ex.name + ' 전체' : '전체 강의·자료';
-  document.getElementById('studyDesc').textContent = u ? u[2] : ex ? ex.desc : '왼쪽에서 시험과 단원을 고르세요.';
-  document.getElementById('studyCrumb').textContent = u ? u[1].replace(' · ', ' ') : ex ? ex.name : '학습센터';
-  const examNow = st.unit ? st.unit.split(':')[0] : st.exam;
-  document.querySelectorAll('#studyOverlay .study-info').forEach(el => el.classList.toggle('on', el.dataset.exam === examNow && (!st.unit || st.unit.endsWith(':all'))));
+  const st = STUDY_STATE;
+  if (st.view === 'course' && !studyCourse(st.course)) st.view = 'home';
+  const course = st.view === 'course';
+  document.getElementById('studyLanding').style.display = course ? 'none' : '';
+  document.getElementById('studyCourse').style.display = course ? '' : 'none';
+  const c = course ? studyCourse(st.course) : null;
+  document.getElementById('studyCrumbs').innerHTML = c ? `<span class="bc-sep">›</span><span class="bc-cur">${esc(studyCourseLabel(c))}</span>` : '';
+  document.getElementById('aiFab').style.display = studyAiOn() && !document.getElementById('aiPanel').classList.contains('open') ? '' : 'none';
+  document.getElementById('studyAiPreview').style.display = studyAiOn() ? '' : 'none';
+  document.getElementById('studyAskAi').style.display = studyAiOn() ? '' : 'none';
+  if (course) renderStudyCourse(); else renderStudyLanding();
+}
+function renderStudyLanding() {
+  const st = STUDY_STATE, items = studyItems();
+  document.getElementById('studyInstructors').innerHTML = ['a', 'b'].map(k => {
+    const i = studyInstructor(k);
+    return `<div><b>${esc(i.language)}</b><strong>${esc(i.label)}</strong><span>${esc(i.desc)}</span></div>`;
+  }).join('');
+  document.getElementById('studyParts').innerHTML = studyPartsHtml(items.filter(x => !studyIsLink(x)));
+  document.getElementById('studyExamTabs').innerHTML = Object.entries(STUDY_EXAMS).map(([k, e]) =>
+    `<button class="lc-exam-tab${st.exam === k ? ' on' : ''}" data-exam-pick="${k}">${e.name}</button>`).join('');
+  document.getElementById('studyExamBlurb').textContent = (STUDY_EXAMS[st.exam] || {}).blurb || '';
+  document.querySelectorAll('#studyOverlay .study-info').forEach(el => el.classList.toggle('on', el.dataset.exam === st.exam));
+  const list = studyCourses().filter(c => c.exam === st.exam);
+  document.getElementById('studyCourseGrid').innerHTML = list.map(c => {
+    const open = studyCourseOpen(c);
+    const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
+    return open
+      ? `<div class="lc-course open" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">지금 볼 수 있어요${n ? ` · 자료 ${n}개` : ''}</span></span><i class="fas fa-arrow-right"></i></div>`
+      : `<div class="lc-course"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${esc(c.desc ? c.desc.split(' · ')[0] + ' · ' : '')}준비 중</span></span></div>`;
+  }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
+  const links = items.filter(x => studyIsLink(x) && String(x.cat || '').startsWith(st.exam + ':')).sort(studySort);
+  document.getElementById('studyLinks').innerHTML = links.length ? '<b><i class="fas fa-link"></i> 추천 사이트 · 도구</b>' + links.map(studyLinkHtml).join('') : '';
+}
+function renderStudyCourse() {
+  const st = STUDY_STATE, c = studyCourse(st.course);
+  const exam = STUDY_EXAMS[c.exam] || { name: '', icon: 'fa-book' };
+  document.getElementById('studyCTitle').innerHTML = `<span>${esc(c.emoji || '📘')}</span>${esc(studyCourseLabel(c))}`;
+  document.getElementById('studyCDesc').textContent = c.desc || exam.blurb || '';
+  const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x));
+  document.getElementById('studyTabs').innerHTML = STUDY_PARTS.map(([k]) => {
+    const p = studyPart(k);
+    return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${items.filter(x => studyPartOf(x) === k).length}</small></button>`;
+  }).join('');
+  // 왼쪽 : 단원 → 주제
+  const inPart = items.filter(x => studyPartOf(x) === st.part);
+  const units = studyUnits(c);
+  const n = u => inPart.filter(x => studyUnitOf(x) === u).length;
+  let side = `<div class="lc-units-h">단원</div><div class="lc-unit${st.unit === null ? ' on' : ''}" data-unit-pick=""><span class="lc-unit-no"><i class="fas fa-th-large" style="font-size:10px;"></i></span>전체 단원<span class="study-n">${inPart.length}</span></div>`;
+  if (!units.length || items.some(x => studyUnitOf(x) === 0))
+    side += `<div class="lc-unit${st.unit === 0 ? ' on' : ''}" data-unit-pick="0"><span class="lc-unit-no">·</span>과목 공통<span class="study-n">${n(0)}</span></div>`;
+  units.forEach(u => {
+    side += `<div class="lc-unit${st.unit === u.n ? ' on' : ''}" data-unit-pick="${u.n}"><span class="lc-unit-no">${u.n}</span><span>${esc(u.title)}${u.weight ? `<span class="lc-unit-w">${esc(u.weight)}</span>` : ''}</span><span class="study-n">${n(u.n)}</span></div>`;
+    if (st.unit === u.n && u.topics.length)
+      side += `<div class="lc-topics"><div class="lc-topic${!st.topic ? ' on' : ''}" data-topic-pick="">단원 전체</div>`
+        + u.topics.map(t => `<div class="lc-topic${st.topic === t ? ' on' : ''}" data-topic-pick="${esc(t)}">${esc(t)}</div>`).join('') + '</div>';
+  });
+  const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
+  if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
+  document.getElementById('studyUnits').innerHTML = side;
   renderStudyList();
 }
 function renderStudyList() {
-  const st = STUDY_STATE;
-  const scope = studyItems().filter(studyInScope);
-  const items = scope.filter(x => !studyIsLink(x));
-  document.getElementById('studyParts').innerHTML = studyPartsHtml(items, st.part);
-  const links = scope.filter(x => studyIsLink(x) && studyMatch(x)).sort(studySort);
-  document.getElementById('studyLinks').innerHTML = links.length
-    ? `<b><i class="fas fa-link"></i> 추천 사이트 · 도구</b>` + links.map(x => `<span class="study-link" data-study="${x._i}" title="${esc(x.desc || '')}">${esc(x.title)} <i class="fas fa-arrow-right" style="font-size:10px;"></i></span>`).join('') : '';
-  const list = items.filter(x => (!st.part || (x.part || 'notes') === st.part) && studyMatch(x)).sort(studySort);
-  const p = st.part ? studyPart(st.part) : null;
-  document.getElementById('studyListHead').innerHTML = (p ? `${esc(p.title)} <span style="font-weight:500;color:#78909c;font-size:13px;">${esc(p.sub)}</span>` : '전체 자료')
-    + ` <span style="font-weight:600;color:#90a4ae;font-size:13px;">${list.length}개</span>` + (p ? '<button data-part-pick="">전체 구성 보기 ×</button>' : '');
+  const st = STUDY_STATE, c = studyCourse(st.course);
+  if (!c) return;
+  const p = studyPart(st.part);
+  let list = studyItems().filter(x => x.cat === c.id && studyPartOf(x) === st.part && !studyIsLink(x)
+    && (st.unit === null || studyUnitOf(x) === st.unit) && (!st.topic || x.topic === st.topic));
+  // 강의 : 두 강사 바꿔 듣기
+  const insKeys = st.part === 'lecture' ? ['a', 'b'].filter(k => list.some(x => x.instructor === k)) : [];
+  if (!insKeys.includes(st.ins)) st.ins = '';
+  document.getElementById('studyFilters').innerHTML = insKeys.length
+    ? [['', '모든 강의']].concat(insKeys.map(k => [k, studyInstructor(k).label + ' · ' + studyInstructor(k).language])).map(([k, l]) =>
+        `<button class="lc-chip${st.ins === k ? ' on' : ''}" data-ins-pick="${k}">${esc(l)}<small>${k ? list.filter(x => x.instructor === k).length : list.length}</small></button>`).join('') : '';
+  list = list.filter(x => (!st.ins || x.instructor === st.ins) && studyMatch(x)).sort(studySort);
+  const u = st.unit ? studyUnits(c)[st.unit - 1] : null;
+  const where = st.unit === null ? '전체 단원' : st.unit === 0 ? '과목 공통' : `${st.unit}단원 ${u ? u.title : ''}${st.topic ? ' · ' + st.topic : ''}`;
+  document.getElementById('studyListHead').innerHTML = `${esc(p.title)} <small>${esc(p.sub)} · ${esc(where)} · ${list.length}개</small>`;
   document.getElementById('studyGrid').innerHTML = list.length ? list.map(studyCardHtml).join('')
-    : `<div class="study-empty"><i class="fas fa-chalkboard-teacher"></i>${st.q ? '검색 결과가 없습니다.' : `${p ? `<b>${esc(p.title)}</b> · ${esc(p.sub)}<br>` : ''}아직 올라온 자료가 없습니다. 곧 업데이트됩니다.`}</div>`;
-}
-/* page:studyOverlay#csca · #hsk · #csca:math 처럼 열기 */
-function openStudy(target) {
-  target = String(target || '');
-  STUDY_STATE.unit = studyUnit(target) ? target : '';
-  STUDY_STATE.exam = STUDY_EXAMS[target] ? target : '';
-  STUDY_STATE.part = ''; STUDY_STATE.q = '';
-  const s = document.getElementById('studySearch'); if (s) s.value = '';
-  openPage('studyOverlay');
+    : `<div class="study-empty"><i class="${p.icon}"></i>${st.q ? '검색 결과가 없습니다.' : `<b>${esc(p.title)}</b> · ${esc(p.sub)}<br>아직 올라온 자료가 없습니다. 곧 업데이트됩니다.`}</div>`;
 }
 function renderStudyHome() {
   const box = document.getElementById('studyHomeParts');
-  if (!box) return;
-  box.innerHTML = studyPartsHtml(studyItems().filter(x => !studyIsLink(x)), '');
+  if (box) box.innerHTML = studyPartsHtml(studyItems().filter(x => !studyIsLink(x)));
 }
 
-/* 카드 열기 : 강의·글은 창으로, 파일·링크는 바로 열기 */
+/* ---------- 이동 ---------- */
+/* page:studyOverlay#csca · #hsk (과목 찾기 탭) · #csca:math (과목 화면) */
+function openStudy(target) {
+  target = String(target || '');
+  const st = STUDY_STATE;
+  if (studyCourse(target)) { studyOpenCourse(target, 'notes'); return; }
+  st.view = 'home';
+  if (STUDY_EXAMS[target]) st.exam = target;
+  openPage('studyOverlay');
+  if (STUDY_EXAMS[target]) setTimeout(() => scrollToSection('studySubjects'), 50);
+}
+function studyOpenCourse(id, part) {
+  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '' });
+  const c = studyCourse(id);
+  if (c) STUDY_STATE.exam = c.exam;
+  const s = document.getElementById('studySearch'); if (s) s.value = '';
+  openPage('studyOverlay');
+}
+/* 다섯 가지 구성 카드 : 그 구성의 자료가 있는 첫 과목으로 */
+function studyOpenPart(part) {
+  const items = studyItems();
+  const open = studyCourses().filter(studyCourseOpen);
+  const c = open.find(x => items.some(i => i.cat === x.id && studyPartOf(i) === part && !studyIsLink(i))) || open[0];
+  if (c) studyOpenCourse(c.id, part); else openStudy('');
+}
+
+/* ---------- 강의·글 보기 ---------- */
+/* AI 튜터에게 넘길 자료 본문 (제목은 따로 붙음) */
+function studyItemText(x) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = String(x.html || '').replace(/<\/(h\d|p|li|tr|div|table)>|<br\s*\/?>/gi, '$&\n');
+  const body = tmp.textContent.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+  return [x.desc, body].filter(Boolean).join('\n').slice(0, 7000);
+}
 function openStudyItem(i) {
   const x = siteList('study')[i];
   if (!x) return;
-  const type = studyType(x.type || studyPart(x.part).type)[0];
+  const type = studyType(x.type || studyPart(studyPartOf(x)).type)[0];
   const url = String(x.url || '').trim();
   if (type === 'file' || type === 'link') {
     if (!url) return;
@@ -3702,14 +3938,16 @@ function openStudyItem(i) {
   }
   const v = type === 'video' ? studyVideo(url) : null;
   if (type === 'video' && !v) { if (url) window.open(url, '_blank', 'noopener'); return; }
-  document.getElementById('svCat').textContent = [studyCatLabel(x.cat), studyPart(x.part).title, x.meta].filter(Boolean).join(' · ');
+  const ins = studyInstructor(x.instructor);
+  document.getElementById('svCat').textContent = [studyItemPlace(Object.assign({ _i: i }, x)), studyPart(studyPartOf(x)).title, ins && ins.label, x.meta].filter(Boolean).join(' · ');
   document.getElementById('svTitle').textContent = x.title || '';
   document.getElementById('svMedia').innerHTML = !v ? ''
     : v.embed ? `<iframe src="${esc(v.embed)}" title="${esc(x.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<video src="${esc(v.file)}" controls preload="metadata"></video>`;
   document.getElementById('svDesc').textContent = x.desc || '';
   document.getElementById('svBody').innerHTML = x.html || '';
-  document.getElementById('svActions').innerHTML = v && v.embed && url ? `<a class="study-btn" href="${esc(url)}" target="_blank" rel="noopener">원래 사이트에서 보기 ↗</a>` : '';
+  document.getElementById('svActions').innerHTML = (studyAiOn() ? `<button class="study-btn solid" data-ai-item="${i}"><i class="fas fa-robot"></i> 이 자료로 AI 튜터에게 질문하기</button>` : '')
+    + (v && v.embed && url ? `<a class="study-btn" href="${esc(url)}" target="_blank" rel="noopener">원래 사이트에서 보기 ↗</a>` : '');
   document.getElementById('studyViewer').classList.add('open');
 }
 function closeStudyItem() {
@@ -3718,27 +3956,127 @@ function closeStudyItem() {
   el.classList.remove('open');
   document.getElementById('svMedia').innerHTML = '';     // 영상 재생 멈춤
 }
+
+/* ---------- AI 튜터 : /api/ai (Vercel 서버리스 함수, 키는 서버 환경변수에만) ---------- */
+const AI = { msgs: [], ctx: null, busy: false };
+const AI_ERRORS = {
+  not_configured: 'AI 튜터가 아직 준비 중입니다. 곧 열릴 예정이에요.',
+  rate_limit: '질문이 너무 많습니다. 잠시 후 다시 물어봐 주세요.',
+  network: 'AI 튜터와 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+  default: 'AI 튜터가 지금 답하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+};
+const studyAiOn = () => studySetting('aiEnabled') !== false;
+const aiEndpoint = () => String(studySetting('aiEndpoint') || '').trim() || '/api/ai';
+function aiFormat(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+}
+function setAiContext(ctx) {
+  AI.ctx = ctx && ctx.text ? ctx : null;
+  document.getElementById('aiCtx').style.display = AI.ctx ? '' : 'none';
+  document.getElementById('aiCtxText').textContent = AI.ctx ? AI.ctx.title : '';
+  renderAiMsgs();
+}
+function openAiTutor(ctx) {
+  if (ctx !== undefined) setAiContext(ctx);
+  document.getElementById('aiPanel').classList.add('open');
+  document.getElementById('aiFab').style.display = 'none';
+  renderAiMsgs();
+  setTimeout(() => document.getElementById('aiInput').focus(), 50);
+}
+function closeAiTutor() {
+  document.getElementById('aiPanel').classList.remove('open');
+  document.getElementById('aiFab').style.display = studyAiOn() ? '' : 'none';
+}
+function renderAiMsgs() {
+  const box = document.getElementById('aiMsgs');
+  const hello = `<div class="ai-msg assistant">${AI.ctx ? `<b>${esc(AI.ctx.title)}</b> 자료를 같이 볼게요. 어려운 부분을 물어보세요.` : '안녕하세요! CSCA 수학·물리·화학, 전문 중국어, HSK 공부 중 궁금한 것을 물어보세요.'}</div>`;
+  box.innerHTML = hello + AI.msgs.map(m => `<div class="ai-msg ${m.role}${m.error ? ' error' : ''}">${m.content ? aiFormat(m.content) : '<span class="ai-typing"><i></i><i></i><i></i></span>'}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+  const quick = AI.msgs.length ? [] : AI.ctx ? ['이 자료를 쉽게 설명해 줘', '핵심만 세 줄로 정리해 줘', '이 내용으로 연습 문제 하나 내 줘']
+    : ['CSCA 수학은 어떻게 준비해?', 'HSK 5급 쓰기 요령 알려 줘', '이차함수 꼭짓점 구하는 법'];
+  document.getElementById('aiQuick').innerHTML = quick.map(q => `<button type="button" data-ai-quick="${esc(q)}">${esc(q)}</button>`).join('');
+  document.getElementById('aiSend').disabled = AI.busy;
+}
+function aiSubmit(e) {
+  if (e) e.preventDefault();
+  const el = document.getElementById('aiInput');
+  const text = el.value.trim();
+  if (!text || AI.busy) return;
+  el.value = '';
+  aiAsk(text);
+}
+async function aiAsk(text) {
+  if (AI.busy) return;
+  AI.msgs.push({ role: 'user', content: text });
+  const reply = { role: 'assistant', content: '' };
+  AI.msgs.push(reply);
+  AI.busy = true; renderAiMsgs();
+  try {
+    const res = await fetch(aiEndpoint(), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: AI.msgs.filter(m => m !== reply && !m.error && m.content), context: AI.ctx ? `${AI.ctx.title}\n${AI.ctx.text}` : '' }),
+    });
+    if (!res.ok) {
+      let code = '';
+      try { code = (await res.json()).code; } catch (err) { /* 본문 없음 */ }
+      reply.error = true; reply.content = AI_ERRORS[code] || AI_ERRORS.default;
+    } else {
+      const reader = res.body.getReader(), dec = new TextDecoder();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        reply.content += dec.decode(value, { stream: true });
+        renderAiMsgs();
+      }
+      if (!reply.content) { reply.error = true; reply.content = AI_ERRORS.default; }
+    }
+  } catch (err) {
+    reply.error = true; reply.content = AI_ERRORS.network;
+  }
+  AI.busy = false; renderAiMsgs();
+}
+function studyAiCourseContext() {
+  const st = STUDY_STATE, c = studyCourse(st.course);
+  if (!c) return null;
+  const u = st.unit ? studyUnits(c)[st.unit - 1] : null;
+  const title = [studyCourseLabel(c), u ? `${u.n}단원 ${u.title}` : '', st.topic].filter(Boolean).join(' · ');
+  return { title, text: `과목: ${studyCourseLabel(c)}\n설명: ${c.desc || ''}${u ? `\n단원: ${u.title}${u.topics.length ? ' (주제: ' + u.topics.join(', ') + ')' : ''}` : ''}${st.topic ? `\n주제: ${st.topic}` : ''}` };
+}
+
+/* ---------- 클릭 ---------- */
 function studyPick(el) {
-  if (el.closest('#studyHome')) { STUDY_STATE.unit = ''; STUDY_STATE.exam = ''; STUDY_STATE.q = ''; STUDY_STATE.part = el.dataset.partPick; openPage('studyOverlay'); return; }
-  STUDY_STATE.part = STUDY_STATE.part === el.dataset.partPick ? '' : el.dataset.partPick;
-  renderStudyList();
+  if (el.dataset.partPick !== undefined) { studyOpenPart(el.dataset.partPick); return; }
+  if (el.dataset.coursePick !== undefined) { studyOpenCourse(el.dataset.coursePick, 'notes'); return; }
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#studyViewer [data-link]')) { closeStudyItem(); return; }   // 글 속 링크로 다른 화면을 열면 창을 닫음
+  const ai = e.target.closest('[data-ai-open], [data-ai-item], [data-ai-quick]');
+  if (ai) {
+    if (ai.dataset.aiQuick) { aiAsk(ai.dataset.aiQuick); return; }
+    if (ai.dataset.aiItem !== undefined) { const x = siteList('study')[+ai.dataset.aiItem]; closeStudyItem(); openAiTutor(x ? { title: x.title, text: studyItemText(x) } : null); return; }
+    openAiTutor(ai.dataset.aiOpen === 'course' ? studyAiCourseContext() : undefined);
+    return;
+  }
   const card = e.target.closest('[data-study]');
   if (card) { openStudyItem(+card.dataset.study); return; }
-  const pt = e.target.closest('[data-part-pick]');
-  if (pt) { studyPick(pt); return; }
+  const pick = e.target.closest('[data-part-pick], [data-course-pick]');
+  if (pick) { studyPick(pick); return; }
   const ex = e.target.closest('[data-exam-pick]');
-  if (ex) { STUDY_STATE.exam = ex.dataset.examPick; STUDY_STATE.unit = ''; STUDY_STATE.part = ''; renderStudyPage(); return; }
+  if (ex) { STUDY_STATE.exam = ex.dataset.examPick; renderStudyLanding(); return; }
+  const tab = e.target.closest('[data-tab-pick]');
+  if (tab) { Object.assign(STUDY_STATE, { part: tab.dataset.tabPick, ins: '' }); renderStudyCourse(); return; }
   const un = e.target.closest('[data-unit-pick]');
-  if (un) { STUDY_STATE.unit = un.dataset.unitPick; STUDY_STATE.exam = ''; STUDY_STATE.part = ''; renderStudyPage(); }
+  if (un) { STUDY_STATE.unit = un.dataset.unitPick === '' ? null : +un.dataset.unitPick; STUDY_STATE.topic = ''; renderStudyCourse(); return; }
+  const tp = e.target.closest('[data-topic-pick]');
+  if (tp) { STUDY_STATE.topic = tp.dataset.topicPick; renderStudyCourse(); return; }
+  const ins = e.target.closest('[data-ins-pick]');
+  if (ins) { STUDY_STATE.ins = ins.dataset.insPick; renderStudyList(); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeStudyItem();
+  if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
   if (e.key === 'Enter' && e.target.matches) {
     if (e.target.matches('.st-card[data-study]')) openStudyItem(+e.target.dataset.study);
-    else if (e.target.matches('[data-part-pick]')) studyPick(e.target);
+    else if (e.target.matches('[data-part-pick], [data-course-pick]')) studyPick(e.target);
   }
 });
 </script>
@@ -6011,6 +6349,7 @@ function runLink(link) {
   }
   const [id, section] = arg.split('#');
   if (!document.getElementById(id)) return;
+  if (id === 'studyOverlay') { openStudy(section || ''); return; }     // 학습센터는 첫 화면 · 과목 탭 · 과목 화면으로
   if (section) openPageAt(id, section); else openPage(id);
 }
 document.addEventListener('click', function(e) {
@@ -6137,7 +6476,6 @@ function openPage(id) {
 
 /* 페이지를 연 뒤 특정 섹션으로 이동 */
 function openPageAt(id, sectionId) {
-  if (id === 'studyOverlay') { openStudy(sectionId); return; }     // page:studyOverlay#csca · #hsk
   openPage(id);
   setTimeout(() => scrollToSection(sectionId), 50);
 }
@@ -6148,7 +6486,7 @@ function scrollToSection(sectionId) {
 
 /* ====== 상단 통합검색 : 주제 키워드는 안내 페이지로, 그 외는 대학 검색 ====== */
 const SEARCH_ROUTES = [
-  { re: /강의|인강|기출|모의|문제|교재|학습/i, go: () => openPage('studyOverlay') },
+  { re: /강의|인강|기출|모의|문제|교재|학습/i, go: () => openStudy('') },
   { re: /csca|수학|물리|화학|전문\s*중국어|专业中文/i, go: () => openPage('cscaOverlay') },
   { re: /장학|csc|campus|奖学金/i, go: () => openPageAt('admGuideOverlay', 'ag-scholar') },
   { re: /국적|거주|退籍|户口/i, go: () => openPageAt('admGuideOverlay', 'ag-nation') },
