@@ -57,6 +57,9 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   gap: 16px;
   font-size: 13px;
   color: #888;
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: 20px;
 }
 .top-links a:hover { color: #2db4a8; }
 .top-links span { color: #ddd; }
@@ -84,19 +87,6 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   flex-shrink: 0;
   margin-right: 8px;
 }
-.icon-nav-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 110px;
-  padding: 5px 10px;
-  cursor: pointer;
-  flex-shrink: 0;
-  outline: none;
-}
-.icon-nav-item:hover .icon-circle { background: #e8f7f5; border-color: #2db4a8; }
 .icon-circle {
   width: 56px;
   height: 56px;
@@ -110,21 +100,6 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
   background: #fff;
   transition: all 0.2s;
 }
-.icon-nav-item .nav-label {
-  font-size: 14px;
-  color: #333;
-  white-space: nowrap;
-  font-weight: 700;
-}
-.icon-nav-item:hover .nav-label, .icon-nav-item:focus-within .nav-label { color: #2db4a8; }
-.icon-nav-item .nav-desc { font-size: 11px; color: #999; white-space: nowrap; margin-top: -5px; }
-/* 마우스를 올리면 펼쳐지는 하위 메뉴 */
-.nav-sub { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 6px; z-index: 300; }
-.icon-nav-item.has-sub:hover .nav-sub, .icon-nav-item.has-sub:focus-within .nav-sub { display: block; }
-.icon-nav-item.sub-closed .nav-sub { display: none !important; }
-.nav-sub-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 8px; min-width: 200px; display: flex; flex-direction: column; }
-.nav-sub-box a { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #444; white-space: nowrap; text-align: left; }
-.nav-sub-box a:hover { background: #e8f7f5; color: #00796b; }
 .nav-util {
   display: flex;
   gap: 8px;
@@ -3778,7 +3753,7 @@ document.addEventListener('keydown', e => {
 .custom-page-body ul, .custom-page-body ol { padding-left: 22px; margin-bottom: 10px; }
 .custom-page-body img { max-width: 100%; border-radius: 8px; }
 .custom-page-body a { color: #00796b; text-decoration: underline; }
-.nav-items { display: flex; flex: 1; justify-content: center; gap: 28px; }
+.nav-items { display: flex; flex: 1; justify-content: center; align-items: center; gap: 6px; }
 .footer-link-list { display: contents; }
 .menu-links .menu-link-off { color: #aaa; cursor: default; }
 .cms-hidden { display: none !important; }

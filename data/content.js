@@ -1,7 +1,7 @@
 /* 사이트 콘텐츠 데이터 — '메뉴편집'(CMS)에서 편집·게시하면 이 파일이 갱신됩니다. 직접 수정 시 JSON 형식을 유지하세요. */
 window.SITE_CONTENT = {
  "version": 1,
- "updatedAt": "2026-12-04T01:45:52.000Z",
+ "updatedAt": "2026-12-04T03:00:00.000Z",
  "settings": {
   "logoMain": "중국대학",
   "logoSub": "One Stop",
