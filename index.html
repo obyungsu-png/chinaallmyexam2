@@ -3437,6 +3437,14 @@ function scoreRecalc() {
 .study-search input { border: none; outline: none; padding: 8px 6px; font-size: 13px; width: 180px; font-family: inherit; background: none; }
 .study-search i { color: #90a4ae; font-size: 13px; }
 .lc-tabs { display: flex; gap: 4px; margin-top: 16px; overflow-x: auto; }
+/* 시험 언어 고르기 (中文 / English) */
+.lc-lang { display: flex; align-items: center; gap: 2px; background: #f1f5f9; border-radius: 20px; padding: 3px; }
+.lc-lang > span { font-size: 12px; font-weight: 700; color: #6b7280; padding: 0 8px 0 10px; white-space: nowrap; }
+.lc-lang button { border: 0; background: none; border-radius: 16px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: #4b5563; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.lc-lang button:hover { color: #00838f; }
+.lc-lang button.on { background: #0f172a; color: #fff; }
+.st-lang { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.95); color: #0f172a; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+.lc-doc .lc-doc-lang { margin-left: 6px; color: #00838f; }
 .lc-tab { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border: none; background: none; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: #6b7280; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .lc-tab i { font-size: 15px; }
 .lc-tab small { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; border-radius: 8px; padding: 1px 7px; }
@@ -3713,7 +3721,7 @@ function scoreRecalc() {
           </div>
           <div class="lc-ins-h">같은 단원을 두 강사의 강의로</div>
           <div class="lc-ins" id="studyInstructors"></div>
-          <div class="lc-ins-note">강의 화면에서 버튼 하나로 두 강사를 바꿔 들을 수 있어요.</div>
+          <div class="lc-ins-note">강의 화면에서 버튼 하나로 두 강사를 바꿔 들을 수 있어요. 수학·물리·화학은 시험 언어에 맞춰 中文·English 강의와 자료를 모두 제공해요.</div>
         </div>
         <div class="lc-ai" id="studyAiPreview">
           <div class="lc-ai-row"><span class="aibot-avatar lc-ai-robot" data-ai-robot="64"></span>
@@ -3766,6 +3774,7 @@ function scoreRecalc() {
       <div class="lc-chead-row">
         <div><div class="lc-ctitle" id="studyCTitle"></div><div class="lc-cdesc" id="studyCDesc"></div></div>
         <div class="lc-ctools">
+          <div class="lc-lang" id="studyLang" style="display:none;"></div>
           <div class="study-search"><i class="fas fa-search"></i><input id="studySearch" placeholder="이 과목에서 검색" oninput="STUDY_STATE.q = this.value.trim().toLowerCase(); renderStudyList();"></div>
           <button class="study-btn solid" data-ai-open="course" id="studyAskAi"><i class="fas fa-robot"></i> AI 튜터</button>
         </div>
@@ -3819,7 +3828,7 @@ const STUDY_EXAMS = {
 /* 다섯 가지 구성 : [키, 이름, 설명, 아이콘, 기본 형식]. 이름·설명은 메뉴편집 → 기본 설정에서 바꿀 수 있음 */
 const STUDY_PARTS = [
   ['notes', 'Key Notes', '핵심 요약 + AI 설명', 'fas fa-book-open', 'article'],
-  ['lecture', 'Lectures', '원어민 · Test Daily 강의', 'far fa-play-circle', 'video'],
+  ['lecture', 'Lectures', '中文 · English · 한국어 해설 강의', 'far fa-play-circle', 'video'],
   ['class', 'Class Notes', '수업 자료', 'far fa-folder-open', 'file'],
   ['questions', 'Exam Questions', '난이도별 문제 + AI 해설', 'far fa-question-circle', 'file'],
   ['past', 'Past Papers', '기출 분석', 'fas fa-history', 'file'],
@@ -3833,7 +3842,21 @@ const STUDY_INSTRUCTORS = {
   a: { label: '원어민 강사', language: '中文', desc: '원어민 강사가 중국어로 진행하는 개념 강의' },
   b: { label: 'Test Daily 강사', language: '한국어 해설', desc: 'Test Daily 강사가 한국어로 풀어 주는 해설 강의' },
 };
-const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '' };
+const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '', lang: studyLoadLang() };
+/* 자료 언어 : '' = 공통(두 언어 모두에 보임) · zh = 中文 · en = English
+   학생이 고른 시험 언어는 기억해 두고 모든 과목에 똑같이 적용 */
+const STUDY_LANGS = { zh: { label: '中文', badge: '中文', name: '중국어' }, en: { label: 'English', badge: 'EN', name: '영어' } };
+function studyLoadLang() {
+  try { const v = localStorage.getItem('studyLang'); return v === 'zh' || v === 'en' ? v : ''; } catch (e) { return ''; }
+}
+function studySetLang(v) {
+  STUDY_STATE.lang = v === 'zh' || v === 'en' ? v : '';
+  try { localStorage.setItem('studyLang', STUDY_STATE.lang); } catch (e) { /* 저장 못 해도 이번 화면에는 적용 */ }
+}
+const studyLangOf = x => (x.lang === 'zh' || x.lang === 'en') ? x.lang : '';
+const studyLangOk = x => !STUDY_STATE.lang || !studyLangOf(x) || studyLangOf(x) === STUDY_STATE.lang;
+/* 언어 고르기 버튼을 보일 과목 : 과목 설정에서 켰거나, 언어가 정해진 자료가 있는 과목 */
+const studyHasLangs = c => !!c && (!!c.langs || studyItems().some(x => x.cat === c.id && studyLangOf(x)));
 
 const studySetting = k => (SITE.settings || {})[k];
 function studyPart(k) {
@@ -3899,7 +3922,7 @@ function studyCardHtml(x) {
   const img = x.thumb || (v && v.thumb) || '';
   const ins = studyInstructor(x.instructor);
   return `<div class="st-card" data-study="${x._i}" tabindex="0" role="button">`
-    + `<div class="st-thumb p-${p.key}${img ? ' has-img' : ''}"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><span class="st-type">${esc(p.title)}</span>${x.pinned ? '<span class="st-pin">추천</span>' : ''}${ins ? `<span class="st-ins">${esc(ins.label)}</span>` : ''}<i class="fas ${tIcon}"></i></div>`
+    + `<div class="st-thumb p-${p.key}${img ? ' has-img' : ''}"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><span class="st-type">${esc(p.title)}</span>${x.pinned ? '<span class="st-pin">추천</span>' : ''}${ins ? `<span class="st-ins">${esc(ins.label)}</span>` : ''}${studyLangOf(x) ? `<span class="st-lang">${STUDY_LANGS[studyLangOf(x)].badge}</span>` : ''}<i class="fas ${tIcon}"></i></div>`
     + `<div class="st-body"><div class="st-cat">${esc(studyItemPlace(x))}</div><div class="st-title">${esc(x.title)}</div>`
     + `${x.desc ? `<div class="st-desc">${esc(x.desc)}</div>` : ''}${x.meta || x.date ? `<div class="st-meta">${esc([x.meta, x.date].filter(Boolean).join(' · '))}</div>` : ''}</div>`
     + `<div class="st-foot">${tAct} <i class="fas fa-arrow-right"></i></div></div>`;
@@ -3955,8 +3978,12 @@ function renderStudyCourse() {
   document.getElementById('studyTabs').style.display = guide ? 'none' : '';
   ['studyListHead', 'studyFilters', 'studyGrid'].forEach(id => { document.getElementById(id).style.display = guide ? 'none' : ''; });
   document.getElementById('studyDoc').style.display = guide ? '' : 'none';
+  const langBox = document.getElementById('studyLang'), langs = studyHasLangs(c);
+  langBox.style.display = langs ? '' : 'none';
+  langBox.innerHTML = langs ? '<span>시험 언어</span>' + [['', '전체'], ['zh', STUDY_LANGS.zh.label], ['en', STUDY_LANGS.en.label]]
+    .map(([k, l]) => `<button class="${STUDY_STATE.lang === k ? 'on' : ''}" data-lang-pick="${k}">${l}</button>`).join('') : '';
   if (guide) { renderStudyGuide(); return; }
-  const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x));
+  const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!langs || studyLangOk(x)));
   document.getElementById('studyTabs').innerHTML = STUDY_PARTS.map(([k]) => {
     const p = studyPart(k);
     return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${items.filter(x => studyPartOf(x) === k).length}</small></button>`;
@@ -3983,7 +4010,8 @@ function renderStudyCourse() {
 const studyIsGuide = c => !!c && (c.layout === 'guide' || /:all$/.test(c.id));
 function studyGuideItems(c) {
   const order = k => { const i = STUDY_PARTS.findIndex(p => p[0] === k); return i < 0 ? 99 : i; };
-  return studyItems().filter(x => x.cat === c.id && !studyIsLink(x))
+  const langs = studyHasLangs(c);
+  return studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!langs || studyLangOk(x)))
     .sort((a, b) => studyUnitOf(a) - studyUnitOf(b) || order(studyPartOf(a)) - order(studyPartOf(b)) || (!!b.pinned - !!a.pinned) || a._i - b._i);
 }
 function renderStudyGuide() {
@@ -3998,7 +4026,7 @@ function renderStudyGuide() {
     const docs = list.filter(x => studyUnitOf(x) === u.n);
     if (!docs.length) return;
     side += `<div class="lc-toc-unit"><span class="lc-unit-no">${u.n || '·'}</span>${esc(u.title)}</div>`
-      + docs.map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}</small>${esc(x.title)}</div>`).join('');
+      + docs.map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}${studyLangOf(x) ? `<span class="lc-doc-lang">${STUDY_LANGS[studyLangOf(x)].label}</span>` : ''}</small>${esc(x.title)}</div>`).join('');
   });
   if (!list.length) side += `<div class="lc-doc-empty" style="padding:20px 10px;">검색 결과가 없습니다.</div>`;
   const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
@@ -4031,7 +4059,8 @@ function renderStudyList() {
   if (!c) return;
   if (studyIsGuide(c)) { renderStudyGuide(); return; }
   const p = studyPart(st.part);
-  let list = studyItems().filter(x => x.cat === c.id && studyPartOf(x) === st.part && !studyIsLink(x)
+  const langs = studyHasLangs(c);
+  let list = studyItems().filter(x => x.cat === c.id && studyPartOf(x) === st.part && !studyIsLink(x) && (!langs || studyLangOk(x))
     && (st.unit === null || studyUnitOf(x) === st.unit) && (!st.topic || x.topic === st.topic));
   // 강의 : 두 강사 바꿔 듣기
   const insKeys = st.part === 'lecture' ? ['a', 'b'].filter(k => list.some(x => x.instructor === k)) : [];
@@ -4098,7 +4127,8 @@ function openStudyItem(i) {
   const v = type === 'video' ? studyVideo(url) : null;
   if (type === 'video' && !v) { if (url) window.open(url, '_blank', 'noopener'); return; }
   const ins = studyInstructor(x.instructor);
-  document.getElementById('svCat').textContent = [studyItemPlace(Object.assign({ _i: i }, x)), studyPart(studyPartOf(x)).title, ins && ins.label, x.meta].filter(Boolean).join(' · ');
+  const lang = STUDY_LANGS[studyLangOf(x)];
+  document.getElementById('svCat').textContent = [studyItemPlace(Object.assign({ _i: i }, x)), studyPart(studyPartOf(x)).title, ins && ins.label, lang && lang.label, x.meta].filter(Boolean).join(' · ');
   document.getElementById('svTitle').textContent = x.title || '';
   document.getElementById('svMedia').innerHTML = !v ? ''
     : v.embed ? `<iframe src="${esc(v.embed)}" title="${esc(x.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
@@ -4427,7 +4457,8 @@ function studyAiCourseContext() {
   if (!c) return null;
   const u = st.unit ? studyUnits(c)[st.unit - 1] : null;
   const title = [studyCourseLabel(c), u ? `${u.n}단원 ${u.title}` : '', st.topic].filter(Boolean).join(' · ');
-  return { title, text: `과목: ${studyCourseLabel(c)}\n설명: ${c.desc || ''}${u ? `\n단원: ${u.title}${u.topics.length ? ' (주제: ' + u.topics.join(', ') + ')' : ''}` : ''}${st.topic ? `\n주제: ${st.topic}` : ''}` };
+  const lang = studyHasLangs(c) && STUDY_LANGS[st.lang];
+  return { title, text: `과목: ${studyCourseLabel(c)}\n설명: ${c.desc || ''}${lang ? `\n학생의 시험 언어: ${lang.label} (${lang.name}로 응시 — 용어와 예시는 이 언어 기준으로)` : ''}${u ?`\n단원: ${u.title}${u.topics.length ? ' (주제: ' + u.topics.join(', ') + ')' : ''}` : ''}${st.topic ? `\n주제: ${st.topic}` : ''}` };
 }
 
 /* ---------- 클릭 ---------- */
@@ -4445,6 +4476,8 @@ document.addEventListener('click', e => {
     openAiTutor(ai.dataset.aiOpen === 'course' ? studyAiCourseContext() : undefined);
     return;
   }
+  const lp = e.target.closest('[data-lang-pick]');
+  if (lp) { studySetLang(lp.dataset.langPick); renderStudyCourse(); return; }
   const doc = e.target.closest('[data-doc-pick]');
   if (doc) { studyPickDoc(+doc.dataset.docPick); return; }
   const card = e.target.closest('[data-study]');

@@ -1593,6 +1593,7 @@ window.SITE_CONTENT = {
    "emoji": "📐",
    "desc": "모든 지원자 · 60분 48문항 · 중문/영문 · 함수·삼각함수·수열·기하·확률통계 등 고교 수학 전반",
    "status": "",
+   "langs": true,
    "units": [
     {
      "title": "함수",
@@ -1653,6 +1654,7 @@ window.SITE_CONTENT = {
    "emoji": "🧲",
    "desc": "이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 역학·전자기·열·광학 등",
    "status": "",
+   "langs": true,
    "units": [
     {
      "title": "역학",
@@ -1683,6 +1685,7 @@ window.SITE_CONTENT = {
    "emoji": "⚗️",
    "desc": "이공·농·의학 계열 · 60분 48문항 · 중문/영문 · 물질 구조·반응·유기화학 등",
    "status": "",
+   "langs": true,
    "units": [
     {
      "title": "물질 구조",
@@ -2253,15 +2256,24 @@ window.SITE_CONTENT = {
    "icon": "fa-pen-alt",
    "link": "page:studyOverlay",
    "menu": "CSCA·HSK 준비",
-   "highlight": true,
-   "badge": "강의"
+   "highlight": false,
+   "badge": ""
   },
   {
    "enabled": true,
-   "label": "대학·입시정보",
+   "label": "대학·전형정보",
    "icon": "fa-university",
    "link": "page:univOverlay",
-   "menu": "대학·입시정보",
+   "menu": "대학·전형정보",
+   "highlight": false,
+   "badge": ""
+  },
+  {
+   "enabled": true,
+   "label": "입시가이드",
+   "icon": "fa-compass",
+   "link": "page:admGuideOverlay",
+   "menu": "입시가이드",
    "highlight": false,
    "badge": ""
   },
@@ -2363,7 +2375,7 @@ window.SITE_CONTENT = {
    ]
   },
   {
-   "title": "대학·입시정보",
+   "title": "대학·전형정보",
    "icon": "fa-university",
    "links": [
     {
@@ -2380,15 +2392,36 @@ window.SITE_CONTENT = {
      "text": "전형정보",
      "link": "page:admOverlay",
      "wide": false
+    }
+   ]
+  },
+  {
+   "title": "입시가이드",
+   "icon": "fa-compass",
+   "links": [
+    {
+     "text": "입시 핵심가이드",
+     "link": "page:admGuideOverlay",
+     "wide": false
+    },
+    {
+     "text": "초보자 가이드",
+     "link": "modal:novice",
+     "wide": false
+    },
+    {
+     "text": "유학생 자격확인",
+     "link": "modal:guide",
+     "wide": false
+    },
+    {
+     "text": "국적·거주요건 계산",
+     "link": "modal:guide#1",
+     "wide": false
     },
     {
      "text": "명문대 전형 비교",
      "link": "page:admGuideOverlay#ag-top",
-     "wide": false
-    },
-    {
-     "text": "입시 핵심가이드",
-     "link": "page:admGuideOverlay",
      "wide": false
     },
     {
@@ -2421,16 +2454,6 @@ window.SITE_CONTENT = {
      "text": "대학별 합격분석",
      "link": "page:univGradeOverlay",
      "wide": false
-    },
-    {
-     "text": "유학생 자격확인",
-     "link": "modal:guide",
-     "wide": false
-    },
-    {
-     "text": "국적·거주요건 계산",
-     "link": "modal:guide#1",
-     "wide": false
     }
    ]
   },
@@ -2456,11 +2479,6 @@ window.SITE_CONTENT = {
     {
      "text": "공식 사이트 모음",
      "link": "page:admGuideOverlay#ag-sites",
-     "wide": false
-    },
-    {
-     "text": "초보자 가이드",
-     "link": "modal:novice",
      "wide": false
     }
    ]
