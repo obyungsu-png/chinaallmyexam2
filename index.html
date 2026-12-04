@@ -3383,7 +3383,7 @@ function scoreRecalc() {
 #studyOverlay { background: #fff; }
 .lc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 /* 첫 화면 */
-.lc-hero { background: linear-gradient(135deg, #1e293b, #1d4b64 55%, #0f7280); color: #fff; }
+.lc-hero { background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); color: #fff; }
 .lc-hero .lc-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
 .lc-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7ee8f5; }
 .lc-title { font-size: clamp(21px, 3.2vw, 46px); font-weight: 800; line-height: 1.15; margin-top: 10px; white-space: nowrap; }
@@ -3399,6 +3399,8 @@ function scoreRecalc() {
 .lc-bot { width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px; background: linear-gradient(135deg, #7ee8f5, #00a5bb); color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 28px; }
 .lc-bubble { background: #fff; color: #1f2937; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
 .lc-math { white-space: nowrap; }
+.ai-char { visibility: hidden; }
+.ai-char.on { visibility: visible; }
 .lc-ai p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 12px; line-height: 1.6; }
 .lc-ai .study-btn { margin-top: 12px; background: #7ee8f5; border-color: #7ee8f5; color: #0f172a; }
 .lc-sec { padding-top: 36px; }
@@ -3409,9 +3411,10 @@ function scoreRecalc() {
 .lc-exam-tab.on { background: #0f172a; color: #fff; }
 .lc-blurb { font-size: 14px; color: #6b7280; margin: 10px 0 16px; }
 .lc-courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; }
-.lc-course.open { border: 2px solid #00bcd4; background: rgba(224,247,250,0.4); color: #1f2937; cursor: pointer; padding: 13px 15px; }
-.lc-course.open:hover { background: #e0f7fa; }
+.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; cursor: pointer; }
+.lc-course:focus, .lc-course:focus-visible { outline: none; }
+.lc-course.open { background: #f0fdff; color: #1f2937; }
+.lc-course:hover { background: #f0fdff; }
 .lc-course-emoji { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .lc-course:not(.open) .lc-course-emoji { filter: grayscale(1); background: #f9fafb; box-shadow: none; }
 .lc-course-name { display: block; font-size: 16px; font-weight: 700; }
@@ -3551,40 +3554,116 @@ function scoreRecalc() {
 .sv-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 22px 20px; }
 .sv-actions:empty { display: none; }
 
-/* AI 튜터 */
-.ai-fab { position: fixed; right: 22px; bottom: 96px; z-index: 880; display: flex; align-items: center; gap: 8px; border: none; border-radius: 28px; padding: 12px 18px 12px 14px; background: linear-gradient(135deg, #0f172a, #0e5f6b); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.35); font-family: inherit; }
-.ai-fab i { width: 30px; height: 30px; border-radius: 10px; background: #7ee8f5; color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+/* AI 튜터 · SAT 복습용 3D 로봇 */
+.aibot { position: relative; display: block; }
+.aibot-still { pointer-events: none; }
+.aibot-scene { position: absolute; left: 47%; top: 63%; transform-style: preserve-3d; transform: scale(var(--aibot-scale, 1)) rotateX(-10deg) rotateY(32deg); }
+.aibot-part, .aibot-anim, .aibot-cube { position: absolute; transform-style: preserve-3d; }
+.aibot-anim { position: relative; display: block; }
+.aibot-look { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(var(--aibot-yaw, 0deg)) rotateX(var(--aibot-pitch, 9deg)); transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.aibot-f { position: absolute; box-sizing: border-box; backface-visibility: hidden; }
+.aibot-gray .aibot-ft { background: linear-gradient(180deg, #f2f4f6, #e0e4e9); }
+.aibot-gray .aibot-bk { background: #c9ced5; }
+.aibot-gray .aibot-lf { background: linear-gradient(180deg, #b9c0c9, #9ea6b1); }
+.aibot-gray .aibot-rt { background: #d4d9df; }
+.aibot-gray .aibot-tp { background: #fafbfc; }
+.aibot-gray .aibot-bt { background: #9aa2ad; }
+.aibot-hand .aibot-ft { background: #d3d8df; }
+.aibot-hand .aibot-bk, .aibot-hand .aibot-rt { background: #c2c8d0; }
+.aibot-hand .aibot-lf { background: #a2aab4; }
+.aibot-hand .aibot-tp { background: #eceff3; }
+.aibot-hand .aibot-bt { background: #8f97a3; }
+.aibot-dark .aibot-ft, .aibot-dark .aibot-bk, .aibot-dark .aibot-rt { background: #6b737f; }
+.aibot-dark .aibot-lf { background: #535a65; }
+.aibot-dark .aibot-tp { background: #7c8591; }
+.aibot-dark .aibot-bt { background: #444a53; }
+.aibot-laptop .aibot-ft { background: linear-gradient(160deg, #7a838e, #5f6873); }
+.aibot-laptop .aibot-bk { background: #262a31; }
+.aibot-laptop .aibot-lf { background: #4f5762; }
+.aibot-laptop .aibot-rt { background: #69727d; }
+.aibot-laptop .aibot-tp { background: #858d98; }
+.aibot-laptop .aibot-bt { background: #4a515b; }
+.aibot-screen { position: absolute; inset: 12%; border-radius: 18%; background: #14161c; box-shadow: inset 0 0 0 2px #2a2e38; display: flex; align-items: center; justify-content: center; gap: 22%; }
+.aibot-eye { width: 16%; aspect-ratio: 1; background: #fff; transform: rotate(45deg); animation: aibot-blink 4.2s infinite; }
+.aibot-brand { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 800 7px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.15px; white-space: nowrap; }
+.aibot-keys { position: absolute; inset: 18% 12%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.aibot-keys i { background: #5d6671; border-radius: 1px; animation: aibot-key 0.6s steps(1) infinite; }
+.aibot-keys i:nth-child(3n) { animation-delay: 0.2s; }
+.aibot-keys i:nth-child(4n) { animation-delay: 0.4s; }
+.aibot-handL { animation: aibot-type 0.36s ease-in-out infinite; }
+.aibot-handR { animation: aibot-type 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-armL { animation: aibot-arm 0.36s ease-in-out infinite; }
+.aibot-armR { animation: aibot-arm 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-head { animation: aibot-bob 1.44s ease-in-out infinite; }
+.aibot-lid { transform: rotateX(-12deg); }
+@keyframes aibot-type { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-7px); } }
+@keyframes aibot-arm { 0%, 100% { transform: rotateX(0); } 45% { transform: rotateX(13deg); } }
+@keyframes aibot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes aibot-blink { 0%, 94%, 100% { transform: scaleY(1) rotate(45deg); } 96% { transform: scaleY(0.12) rotate(45deg); } }
+@keyframes aibot-key { 0% { background: #5d6671; } 50% { background: #eef2f7; } }
+.aibot-still .aibot-handL, .aibot-still .aibot-handR, .aibot-still .aibot-armL, .aibot-still .aibot-armR, .aibot-still .aibot-head, .aibot-still .aibot-eye, .aibot-still .aibot-keys i { animation: none; }
+.aibot-avatar { width: 38px; height: 38px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.lc-ai-robot { width: 64px; height: 64px; }
+
+.ai-fab { position: fixed; right: 22px; bottom: 24px; z-index: 880; width: 62px; height: 62px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 12px; cursor: grab; touch-action: none; transition: transform 0.15s ease; }
 .ai-fab:hover { transform: translateY(-2px); }
-.ai-panel { display: none; position: fixed; right: 22px; bottom: 96px; z-index: 950; width: 380px; max-width: calc(100vw - 32px); height: min(560px, calc(100vh - 140px)); background: #fff; border-radius: 18px; box-shadow: 0 20px 60px rgba(15,23,42,0.35); flex-direction: column; overflow: hidden; }
+.ai-fab:active { transform: scale(0.96); }
+.ai-fab.dragging, .ai-fab.dragging:hover { cursor: grabbing; transform: scale(1.06); }
+.ai-overlay { display: none; position: fixed; inset: 0; z-index: 940; background: rgba(15,23,42,0.35); }
+.ai-overlay.show { display: block; }
+.ai-panel { display: none; position: fixed; top: 0; right: 0; z-index: 950; width: 420px; max-width: 100vw; height: 100vh; background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,0.15); flex-direction: column; overflow: hidden; }
 .ai-panel.open { display: flex; }
-.ai-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: linear-gradient(135deg, #0f172a, #0e5f6b); color: #fff; }
-.ai-head .lc-bot { width: 38px; height: 38px; border-radius: 12px; font-size: 18px; }
+.ai-panel.left { left: 0; right: auto; box-shadow: 8px 0 30px rgba(0,0,0,0.15); }
+.ai-panel.floating { border-radius: 14px; max-width: calc(100vw - 24px); box-shadow: 0 12px 40px rgba(0,0,0,0.22); }
+.ai-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; color: #1f2937; flex-shrink: 0; }
+.ai-panel.floating .ai-head { cursor: move; touch-action: none; }
 .ai-head b { display: block; font-size: 15px; }
-.ai-head small { display: block; font-size: 11px; color: rgba(255,255,255,0.7); }
-.ai-head button { margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.8); font-size: 18px; cursor: pointer; }
-.ai-ctx { display: flex; align-items: center; gap: 6px; margin: 10px 12px 0; padding: 7px 10px; background: #e0f7fa; color: #006d7a; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.ai-head small { display: block; font-size: 11px; color: #9ca3af; }
+.ai-close { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; color: #4b5563; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.ai-close:hover { background: #f9fafb; }
+.ai-dockbar { display: flex; align-items: center; gap: 6px; padding: 8px 20px; border-bottom: 1px solid #e5e7eb; background: #f9fafb; flex-shrink: 0; }
+.ai-dockbar > span { margin-right: 4px; color: #6b7280; font-size: 11px; font-weight: 600; }
+.ai-dockbar button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; color: #6b7280; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.ai-dockbar button:hover { border-color: #14b8a6; color: #0d9488; }
+.ai-dockbar button.on { background: #0d9488; border-color: #0d9488; color: #fff; }
+.ai-resize { display: none; position: absolute; left: 0; top: 0; width: 6px; height: 100%; cursor: ew-resize; z-index: 5; }
+.ai-panel.floating .ai-resize { display: block; }
+.ai-ctx { display: flex; align-items: center; gap: 6px; margin: 10px 12px 0; padding: 7px 10px; background: #e0f7fa; color: #006d7a; border-radius: 10px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .ai-ctx span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-ctx button { background: none; border: none; color: #006d7a; cursor: pointer; font-size: 13px; }
-.ai-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.ai-msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.65; word-break: break-word; }
-.ai-msg.user { align-self: flex-end; background: #0f172a; color: #fff; border-radius: 14px 4px 14px 14px; }
-.ai-msg.assistant { align-self: flex-start; background: #f1f5f9; color: #1f2937; border-radius: 4px 14px 14px 14px; }
+.ai-msgs { flex: 1; overflow-y: auto; padding: 16px 20px; background: #fafafa; }
+.ai-line { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+.ai-line.user { flex-direction: row-reverse; }
+.ai-user-avatar { width: 32px; height: 32px; border-radius: 50%; background: #e5e7eb; color: #6b7280; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ai-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.6; word-break: break-word; }
+.ai-msg.user { background: #667eea; color: #fff; border-bottom-right-radius: 2px; }
+.ai-msg.assistant { background: #f3f4f6; color: #1f2937; border-bottom-left-radius: 2px; }
 .ai-msg.error { background: #fff8e1; color: #8d6e00; }
 .ai-msg code { background: rgba(0,0,0,0.06); border-radius: 4px; padding: 0 4px; }
+.ai-welcome { padding: 8px 0 20px; }
+.ai-welcome h3 { margin: 0 0 6px; color: #1f2937; font-size: 24px; line-height: 1.35; }
+.ai-welcome p { color: #6b7280; font-size: 14px; line-height: 1.7; }
 .ai-typing { display: inline-flex; gap: 4px; }
 .ai-typing i { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; animation: aiDot 1s infinite; }
 .ai-typing i:nth-child(2) { animation-delay: 0.15s; }
 .ai-typing i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes aiDot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-.ai-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
-.ai-quick button { border: 1px solid #cfd8dc; background: #fff; border-radius: 14px; padding: 5px 10px; font-size: 12px; color: #455a64; cursor: pointer; font-family: inherit; }
-.ai-quick button:hover { border-color: #00a5bb; color: #00838f; }
-.ai-form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #eef2f6; }
-.ai-form textarea { flex: 1; resize: none; border: 1px solid #cfd8dc; border-radius: 12px; padding: 9px 11px; font-size: 13px; font-family: inherit; height: 42px; max-height: 120px; outline: none; }
-.ai-form textarea:focus { border-color: #00a5bb; }
-.ai-form button { width: 42px; border: none; border-radius: 12px; background: #00a5bb; color: #fff; font-size: 15px; cursor: pointer; }
+.ai-quick { margin: 0 20px 12px; padding: 0 14px; background: #f9fafb; border-radius: 16px; flex-shrink: 0; }
+.ai-quick:empty { display: none; }
+.ai-quick button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 4px; border: 0; border-bottom: 1px solid #eef0f2; background: none; color: #374151; font-size: 14px; text-align: left; cursor: pointer; font-family: inherit; }
+.ai-quick button:last-child { border-bottom: 0; }
+.ai-quick button::after { content: '›'; color: #d1d5db; }
+.ai-quick button:hover { color: #0d9488; }
+.ai-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #eef2f6; flex-shrink: 0; }
+.ai-form textarea { flex: 1; resize: none; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 11px; font-size: 14px; font-family: inherit; height: 42px; max-height: 120px; outline: none; background: #f9fafb; }
+.ai-form textarea:focus { border-color: #0d9488; background: #fff; }
+.ai-form button { width: 42px; border: none; border-radius: 8px; background: #0d9488; color: #fff; font-size: 15px; cursor: pointer; }
 .ai-form button:disabled { background: #b0bec5; cursor: default; }
 .ai-note { font-size: 10.5px; color: #9ca3af; text-align: center; padding: 0 12px 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .aibot-look { transition: none; }
+  .aibot-handL, .aibot-handR, .aibot-armL, .aibot-armR, .aibot-head, .aibot-eye, .aibot-keys i { animation: none; }
+}
 </style>
 
 <div class="info-overlay" id="studyOverlay">
@@ -3610,7 +3689,7 @@ function scoreRecalc() {
           <div class="lc-ins-note">강의 화면에서 버튼 하나로 두 강사를 바꿔 들을 수 있어요.</div>
         </div>
         <div class="lc-ai" id="studyAiPreview">
-          <div class="lc-ai-row"><span class="lc-bot"><i class="fas fa-robot"></i></span>
+          <div class="lc-ai-row"><span class="aibot-avatar lc-ai-robot" data-ai-robot="64"></span>
             <div class="lc-bubble">이차함수 <span class="lc-math">y = x² − 4x + 3</span>은 <b class="lc-math">(x − 2)² − 1</b>로 바꾸면 꼭짓점이 <b class="lc-math">(2, −1)</b>인 게 바로 보여요.</div></div>
           <button class="study-btn" data-ai-open="1"><i class="fas fa-comments"></i> AI 튜터에게 물어보기</button>
         </div>
@@ -3649,7 +3728,6 @@ function scoreRecalc() {
         </div>
       </div>
       <div class="lc-courses" id="studyCourseGrid"></div>
-      <div class="study-links" id="studyLinks"></div>
       <div class="lc-bottom"></div>
     </div></section>
   </div>
@@ -3678,13 +3756,16 @@ function scoreRecalc() {
   </div>
 
   <!-- AI 튜터 -->
-  <button class="ai-fab" id="aiFab" data-ai-open="1"><i class="fas fa-robot"></i> AI 튜터</button>
+  <button class="ai-fab" id="aiFab" data-ai-open="1" data-ai-robot="62" aria-label="AI 튜터에게 물어보세요" title="AI 튜터에게 물어보세요 (끌어서 옮길 수 있어요)"></button>
+  <div class="ai-overlay" id="aiOverlay" onclick="closeAiTutor()"></div>
   <div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI 튜터">
-    <div class="ai-head"><span class="lc-bot"><i class="fas fa-robot"></i></span><div><b>AI 튜터</b><small>CSCA·HSK 질문을 한국어·中文으로</small></div><button onclick="closeAiTutor()" aria-label="닫기"><i class="fas fa-times"></i></button></div>
+    <div class="ai-head" id="aiPanelHead"><span class="aibot-avatar" data-ai-robot="38"></span><div><b>AI 튜터</b><small>CSCA·HSK 질문을 한국어·中文으로</small></div><button class="ai-close" id="aiClose" onclick="closeAiTutor()"><i class="fas fa-chevron-left"></i> 돌아가기</button></div>
+    <div class="ai-dockbar"><span>고정</span><button data-ai-dock="left" title="왼쪽에 고정"><i class="fas fa-outdent"></i> 좌</button><button data-ai-dock="right" title="오른쪽에 고정"><i class="fas fa-outdent fa-flip-horizontal"></i> 우</button><button data-ai-dock="floating" title="떠있기 (드래그·크기조절)"><i class="fas fa-arrows-alt"></i> 분리</button></div>
+    <div class="ai-resize" id="aiResize" title="끌어서 너비 조절"></div>
     <div class="ai-ctx" id="aiCtx" style="display:none;"><i class="fas fa-book-open"></i><span id="aiCtxText"></span><button onclick="setAiContext(null)" title="자료 연결 해제"><i class="fas fa-times"></i></button></div>
     <div class="ai-msgs" id="aiMsgs"></div>
     <div class="ai-quick" id="aiQuick"></div>
-    <form class="ai-form" onsubmit="aiSubmit(event)"><textarea id="aiInput" placeholder="궁금한 것을 물어보세요 (Enter로 보내기)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){aiSubmit(event);}"></textarea><button id="aiSend" aria-label="보내기"><i class="fas fa-paper-plane"></i></button></form>
+    <form class="ai-form" onsubmit="aiSubmit(event)"><textarea id="aiInput" placeholder="말씀해 주세요..." onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){aiSubmit(event);}"></textarea><button id="aiSend" aria-label="보내기"><i class="fas fa-paper-plane"></i></button></form>
     <div class="ai-note">AI 답변은 틀릴 수 있어요. 시험 일정·기준은 공식 사이트에서 확인하세요.</div>
   </div>
 </div>
@@ -3833,12 +3914,9 @@ function renderStudyLanding() {
   document.getElementById('studyCourseGrid').innerHTML = list.map(c => {
     const open = studyCourseOpen(c);
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
-    return open
-      ? `<div class="lc-course open" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">지금 볼 수 있어요${n ? ` · 자료 ${n}개` : ''}</span></span><i class="fas fa-arrow-right"></i></div>`
-      : `<div class="lc-course"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${esc(c.desc ? c.desc.split(' · ')[0] + ' · ' : '')}준비 중</span></span></div>`;
+    return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${open ? `지금 볼 수 있어요${n ? ` · 자료 ${n}개` : ''}` : `${esc(c.desc ? c.desc.split(' · ')[0] + ' · ' : '')}준비 중`}</span></span><i class="fas fa-arrow-right"></i></div>`;
   }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
-  const links = items.filter(x => studyIsLink(x) && String(x.cat || '').startsWith(st.exam + ':')).sort(studySort);
-  document.getElementById('studyLinks').innerHTML = links.length ? '<b><i class="fas fa-link"></i> 추천 사이트 · 도구</b>' + links.map(studyLinkHtml).join('') : '';
+  if (document.getElementById('studyOverlay').classList.contains('open')) aiStartPreviewTyping();
 }
 function renderStudyCourse() {
   const st = STUDY_STATE, c = studyCourse(st.course);
@@ -3958,7 +4036,220 @@ function closeStudyItem() {
 }
 
 /* ---------- AI 튜터 : /api/ai (Vercel 서버리스 함수, 키는 서버 환경변수에만) ---------- */
-const AI = { msgs: [], ctx: null, busy: false };
+function aiCube(v, w, h, d, front = '', top = '') {
+  const face = (cls, fw, fh, transform, children = '') => `<span class="aibot-f ${cls}" style="width:${fw}px;height:${fh}px;left:${(w - fw) / 2}px;top:${(h - fh) / 2}px;transform:${transform}">${children}</span>`;
+  return `<span class="aibot-cube aibot-${v}" style="width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px">`
+    + face('aibot-ft', w, h, `translateZ(${d / 2}px)`, front)
+    + face('aibot-bk', w, h, `rotateY(180deg) translateZ(${d / 2}px)`)
+    + face('aibot-rt', d, h, `rotateY(90deg) translateZ(${w / 2}px)`)
+    + face('aibot-lf', d, h, `rotateY(-90deg) translateZ(${w / 2}px)`)
+    + face('aibot-tp', w, d, `rotateX(90deg) translateZ(${h / 2}px)`, top)
+    + face('aibot-bt', w, d, `rotateX(-90deg) translateZ(${h / 2}px)`) + '</span>';
+}
+function aiPart(at, body, rot = '', anim = '', origin = '') {
+  return `<span class="aibot-part" style="transform:translate3d(${at[0]}px,${at[1]}px,${at[2]}px) ${rot}"><span class="aibot-anim ${anim}"${origin ? ` style="transform-origin:${origin}"` : ''}>${body}</span></span>`;
+}
+function aiArm(from, to, anim = '') {
+  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+  const len = Math.hypot(dx, dy, dz), yaw = Math.atan2(dx, dz) * 180 / Math.PI;
+  const pitch = Math.atan2(-dy, Math.hypot(dx, dz)) * 180 / Math.PI;
+  const mid = from.map((v, i) => (v + to[i]) / 2);
+  return aiPart(mid, aiCube('gray', 8, 8, len), `rotateY(${yaw}deg) rotateX(${pitch}deg)`, anim, `50% 50% ${-len / 2}px`);
+}
+function aiRobotHtml(size = 62, still = false) {
+  const face = '<span class="aibot-screen"><span class="aibot-eye"></span><span class="aibot-eye"></span></span>';
+  const keys = `<span class="aibot-keys">${'<i></i>'.repeat(18)}</span>`;
+  const brand = '<span class="aibot-brand">AllMyExam</span>';
+  const laptop = [0, 10, 28], keyY = laptop[1] - 1.5;
+  const leftHand = [-9, keyY - 4, laptop[2] - 3], rightHand = [9, keyY - 4, laptop[2] - 3];
+  return `<span class="aibot${still ? ' aibot-still' : ''}" style="width:${size}px;height:${size}px" aria-hidden="true"><span class="aibot-scene" style="--aibot-scale:${size / 112}">`
+    + aiPart([-8, 24, 1], aiCube('gray', 15, 12, 16))
+    + aiPart([8, 24, 1], aiCube('gray', 15, 12, 16))
+    + aiPart([0, 3, 0], aiCube('gray', 36, 30, 26))
+    + aiPart([0, -15, 0], aiCube('dark', 14, 6, 14))
+    + aiPart([0, -38, 0], `<span class="aibot-look">${aiCube('gray', 54, 42, 44, face)}</span>`, '', 'aibot-head')
+    + aiArm([-22, -8, 2], [-22, 4, 6]) + aiArm([22, -8, 2], [22, 4, 6])
+    + aiPart(laptop, aiCube('laptop', 42, 3, 26, '', keys))
+    + aiPart([0, keyY - 14, laptop[2] + 11.5], aiCube('laptop', 42, 28, 3, brand), '', 'aibot-lid', '0 14px')
+    + aiArm([-22, 4, 6], leftHand, 'aibot-armL') + aiArm([22, 4, 6], rightHand, 'aibot-armR')
+    + aiPart(leftHand, aiCube('hand', 11, 7, 11), '', 'aibot-handL')
+    + aiPart(rightHand, aiCube('hand', 11, 7, 11), '', 'aibot-handR')
+    + '</span></span>';
+}
+function aiInitRobots() {
+  document.querySelectorAll('[data-ai-robot]').forEach(el => { el.innerHTML = aiRobotHtml(+el.dataset.aiRobot || 62); });
+}
+let aiLook = null, aiLookTimer = 0;
+function aiResetLook() {
+  clearTimeout(aiLookTimer);
+  if (aiLook) { aiLook.style.removeProperty('--aibot-yaw'); aiLook.style.removeProperty('--aibot-pitch'); }
+  aiLook = null;
+}
+document.addEventListener('pointermove', e => {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches || !e.target.closest) return;
+  const el = e.target.closest('.aibot:not(.aibot-still)');
+  if (!el) return;
+  if (aiLook && aiLook !== el) aiResetLook();
+  aiLook = el;
+  const r = el.getBoundingClientRect();
+  const nx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+  const ny = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+  el.style.setProperty('--aibot-yaw', `${-15 + nx * 45}deg`);
+  el.style.setProperty('--aibot-pitch', `${8 - ny * 22}deg`);
+  clearTimeout(aiLookTimer);
+  aiLookTimer = setTimeout(aiResetLook, 1200);
+});
+document.addEventListener('pointerout', e => {
+  if (!e.target.closest) return;
+  const el = e.target.closest('.aibot');
+  if (el && el === aiLook && !el.contains(e.relatedTarget)) aiResetLook();
+});
+function aiStartPreviewTyping() {
+  const el = document.querySelector('.lc-bubble');
+  if (!el || el.dataset.typing) return;
+  el.dataset.typing = '1';
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const frag = document.createDocumentFragment();
+    [...node.nodeValue].forEach(ch => {
+      const span = document.createElement('span');
+      span.className = 'ai-char';
+      span.textContent = ch;
+      frag.appendChild(span);
+    });
+    node.replaceWith(frag);
+  });
+  const chars = [...el.querySelectorAll('.ai-char')];
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    chars.forEach(ch => ch.classList.add('on'));
+    return;
+  }
+  let i = 0;
+  const timer = setInterval(() => {
+    if (chars[i]) chars[i].classList.add('on');
+    i++;
+    if (i >= chars.length) clearInterval(timer);
+  }, 38);
+}
+function aiReadPos() {
+  try {
+    const p = JSON.parse(localStorage.getItem('studyAiFabPos') || 'null');
+    if (p && Number.isFinite(p.right) && Number.isFinite(p.bottom)) return p;
+  } catch (e) { /* 저장소를 사용할 수 없으면 기본 위치 */ }
+  return null;
+}
+function aiFabClamp(p, w, h) {
+  return {
+    right: Math.round(Math.max(4, Math.min(p.right, window.innerWidth - w - 4))),
+    bottom: Math.round(Math.max(4, Math.min(p.bottom, window.innerHeight - h - 4))),
+  };
+}
+function aiApplyFabPos(p) {
+  const fab = document.getElementById('aiFab'), r = fab.getBoundingClientRect();
+  AI.fabPos = aiFabClamp(p, r.width || 62, r.height || 62);
+  fab.style.right = AI.fabPos.right + 'px';
+  fab.style.bottom = AI.fabPos.bottom + 'px';
+}
+function aiInitFab() {
+  const fab = document.getElementById('aiFab'), saved = aiReadPos();
+  if (saved) aiApplyFabPos(saved);
+  fab.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const r = fab.getBoundingClientRect();
+    AI.fabMoved = false;
+    AI.fabDrag = { x: e.clientX, y: e.clientY, right: window.innerWidth - r.right, bottom: window.innerHeight - r.bottom, w: r.width, h: r.height, moved: false };
+    fab.setPointerCapture && fab.setPointerCapture(e.pointerId);
+  });
+  fab.addEventListener('pointermove', e => {
+    const d = AI.fabDrag;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    d.moved = AI.fabMoved = true;
+    fab.classList.add('dragging');
+    aiApplyFabPos({ right: d.right - dx, bottom: d.bottom - dy });
+  });
+  const end = () => {
+    if (!AI.fabDrag) return;
+    AI.fabDrag = null;
+    fab.classList.remove('dragging');
+    if (AI.fabMoved && AI.fabPos) {
+      try { localStorage.setItem('studyAiFabPos', JSON.stringify(AI.fabPos)); } catch (e) { /* 현재 위치는 유지 */ }
+    }
+  };
+  fab.addEventListener('pointerup', end);
+  fab.addEventListener('pointercancel', end);
+  fab.addEventListener('click', e => {
+    if (!AI.fabMoved) return;
+    e.preventDefault();
+    e.stopPropagation();
+    AI.fabMoved = false;
+  });
+  window.addEventListener('resize', () => { if (AI.fabPos) aiApplyFabPos(AI.fabPos); });
+}
+function aiApplyDock() {
+  const panel = document.getElementById('aiPanel'), floating = AI.dock === 'floating';
+  panel.classList.toggle('left', AI.dock === 'left');
+  panel.classList.toggle('floating', floating);
+  document.getElementById('aiOverlay').classList.toggle('show', panel.classList.contains('open') && !floating);
+  ['left', 'top', 'right', 'bottom', 'width', 'height'].forEach(k => panel.style.removeProperty(k));
+  if (floating && AI.float) {
+    panel.style.left = AI.float.x + 'px';
+    panel.style.top = AI.float.y + 'px';
+    panel.style.width = AI.float.w + 'px';
+    panel.style.height = AI.float.h + 'px';
+  }
+  document.querySelectorAll('[data-ai-dock]').forEach(btn => btn.classList.toggle('on', btn.dataset.aiDock === AI.dock));
+  document.getElementById('aiClose').innerHTML = floating ? '<i class="fas fa-times"></i> 닫기' : '<i class="fas fa-chevron-left"></i> 돌아가기';
+}
+function aiSetDock(mode) {
+  if (!['left', 'right', 'floating'].includes(mode)) return;
+  AI.dock = mode;
+  if (mode === 'floating' && !AI.float) {
+    const w = Math.min(460, window.innerWidth - 40), h = Math.min(620, window.innerHeight - 80);
+    AI.float = { x: Math.max(12, (window.innerWidth - w) / 2), y: Math.max(12, (window.innerHeight - h) / 2), w, h };
+  }
+  try { localStorage.setItem('studyAiDockMode', mode); } catch (e) { /* 설정을 저장하지 못해도 현재 화면에 적용 */ }
+  aiApplyDock();
+}
+function aiInitPanel() {
+  try {
+    const mode = localStorage.getItem('studyAiDockMode');
+    if (['left', 'right', 'floating'].includes(mode)) AI.dock = mode;
+  } catch (e) { /* 기본 오른쪽 고정 */ }
+  document.getElementById('aiPanelHead').addEventListener('pointerdown', e => {
+    if (AI.dock !== 'floating' || e.target.closest('button')) return;
+    const start = { x: e.clientX, y: e.clientY, px: AI.float.x, py: AI.float.y };
+    const move = ev => {
+      AI.float.x = Math.max(0, Math.min(window.innerWidth - 120, start.px + ev.clientX - start.x));
+      AI.float.y = Math.max(0, Math.min(window.innerHeight - 60, start.py + ev.clientY - start.y));
+      const panel = document.getElementById('aiPanel');
+      panel.style.left = AI.float.x + 'px';
+      panel.style.top = AI.float.y + 'px';
+    };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  document.getElementById('aiResize').addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    const start = { x: e.clientX, w: AI.float.w };
+    const move = ev => {
+      AI.float.w = Math.max(320, Math.min(window.innerWidth - 40, start.w + start.x - ev.clientX));
+      document.getElementById('aiPanel').style.width = AI.float.w + 'px';
+    };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  aiApplyDock();
+}
+const AI = { msgs: [], ctx: null, busy: false, dock: 'right', float: null, fabPos: null, fabDrag: null, fabMoved: false };
+aiInitRobots();
+aiInitFab();
+aiInitPanel();
 const AI_ERRORS = {
   not_configured: 'AI 튜터가 아직 준비 중입니다. 곧 열릴 예정이에요.',
   rate_limit: '질문이 너무 많습니다. 잠시 후 다시 물어봐 주세요.',
@@ -3980,22 +4271,29 @@ function openAiTutor(ctx) {
   if (ctx !== undefined) setAiContext(ctx);
   document.getElementById('aiPanel').classList.add('open');
   document.getElementById('aiFab').style.display = 'none';
+  aiApplyDock();
   renderAiMsgs();
   setTimeout(() => document.getElementById('aiInput').focus(), 50);
 }
 function closeAiTutor() {
   document.getElementById('aiPanel').classList.remove('open');
+  document.getElementById('aiOverlay').classList.remove('show');
   document.getElementById('aiFab').style.display = studyAiOn() ? '' : 'none';
 }
 function renderAiMsgs() {
   const box = document.getElementById('aiMsgs');
-  const hello = `<div class="ai-msg assistant">${AI.ctx ? `<b>${esc(AI.ctx.title)}</b> 자료를 같이 볼게요. 어려운 부분을 물어보세요.` : '안녕하세요! CSCA 수학·물리·화학, 전문 중국어, HSK 공부 중 궁금한 것을 물어보세요.'}</div>`;
-  box.innerHTML = hello + AI.msgs.map(m => `<div class="ai-msg ${m.role}${m.error ? ' error' : ''}">${m.content ? aiFormat(m.content) : '<span class="ai-typing"><i></i><i></i><i></i></span>'}</div>`).join('');
+  const hello = AI.msgs.length ? '' : `<div class="ai-welcome"><h3>안녕하세요!<br>CSCA·HSK 학습 도우미예요.</h3><p>${AI.ctx ? `<b>${esc(AI.ctx.title)}</b> 자료를 같이 볼게요.<br>` : ''}개념 설명, 문제 풀이, 오답 분석까지 무엇이든 편하게 물어보세요.</p></div>`;
+  box.innerHTML = hello + AI.msgs.map(m => {
+    const bubble = `<div class="ai-msg ${m.role}${m.error ? ' error' : ''}">${m.content ? aiFormat(m.content) : '<span class="ai-typing"><i></i><i></i><i></i></span>'}</div>`;
+    const avatar = m.role === 'user' ? '<span class="ai-user-avatar"><i class="fas fa-user"></i></span>' : `<span class="aibot-avatar">${aiRobotHtml(32, true)}</span>`;
+    return `<div class="ai-line ${m.role}">${avatar}${bubble}</div>`;
+  }).join('');
   box.scrollTop = box.scrollHeight;
   const quick = AI.msgs.length ? [] : AI.ctx ? ['이 자료를 쉽게 설명해 줘', '핵심만 세 줄로 정리해 줘', '이 내용으로 연습 문제 하나 내 줘']
     : ['CSCA 수학은 어떻게 준비해?', 'HSK 5급 쓰기 요령 알려 줘', '이차함수 꼭짓점 구하는 법'];
   document.getElementById('aiQuick').innerHTML = quick.map(q => `<button type="button" data-ai-quick="${esc(q)}">${esc(q)}</button>`).join('');
   document.getElementById('aiSend').disabled = AI.busy;
+  document.getElementById('aiInput').disabled = AI.busy;
 }
 function aiSubmit(e) {
   if (e) e.preventDefault();
@@ -4050,9 +4348,10 @@ function studyPick(el) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#studyViewer [data-link]')) { closeStudyItem(); return; }   // 글 속 링크로 다른 화면을 열면 창을 닫음
-  const ai = e.target.closest('[data-ai-open], [data-ai-item], [data-ai-quick]');
+  const ai = e.target.closest('[data-ai-open], [data-ai-item], [data-ai-quick], [data-ai-dock]');
   if (ai) {
-    if (ai.dataset.aiQuick) { aiAsk(ai.dataset.aiQuick); return; }
+    if (ai.dataset.aiDock) { aiSetDock(ai.dataset.aiDock); return; }
+    if (ai.dataset.aiQuick) { const input = document.getElementById('aiInput'); input.value = ai.dataset.aiQuick; input.focus(); return; }
     if (ai.dataset.aiItem !== undefined) { const x = siteList('study')[+ai.dataset.aiItem]; closeStudyItem(); openAiTutor(x ? { title: x.title, text: studyItemText(x) } : null); return; }
     openAiTutor(ai.dataset.aiOpen === 'course' ? studyAiCourseContext() : undefined);
     return;
