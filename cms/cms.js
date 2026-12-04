@@ -87,10 +87,11 @@
 
   /* ---------- 링크 선택지 ---------- */
   const PAGE_LINKS = [
+    ['page:studyOverlay', 'CSCA·HSK 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#hsk', '학습센터 · HSK'],
     ['page:cscaOverlay', 'CSCA 시험 안내'], ['page:admGuideOverlay', '입시 핵심가이드'], ['page:admGuideOverlay#ag-schedule', '전형일정'],
     ['page:admGuideOverlay#ag-lang', '어학 기준'], ['page:admGuideOverlay#ag-nation', '국적 심사'], ['page:admGuideOverlay#ag-sites', '공식 사이트 모음'],
     ['page:admGuideOverlay#ag-scholar', '장학금'], ['page:univOverlay', '대학정보'], ['page:deptOverlay', '학과정보'], ['page:admOverlay', '전형정보'],
-    ['page:univGradeOverlay', '합격분석'], ['page:gradeOverlay', '성적입력'], ['page:dataOverlay', '유학자료실'], ['page:compOverlay', '서류·면접 상담'],
+    ['page:univGradeOverlay', '합격분석'], ['page:gradeOverlay', '성적입력'], ['page:gradeOverlay#sc-result', '대학별 요건 점검'], ['page:dataOverlay', '유학자료실'], ['page:compOverlay', '서류·면접 상담'],
     ['page:consultOverlay', '온라인 유학상담'], ['page:loginOverlay', '로그인'], ['page:admGuideOverlay#ag-top', '명문대 전형 비교'], ['home:', '홈'],
   ];
   const WIDGET_LINKS = [
@@ -235,6 +236,30 @@
         { path: 'link', label: '카드 클릭 시 이동', type: 'link' },
         { path: 'meta', label: '작성자 · 날짜', type: 'text' },
       ] },
+    { id: 'study', key: 'study', type: 'list', label: '강의 · 자료 · 링크', icon: 'fa-chalkboard-teacher',
+      help: 'CSCA·HSK 학습센터에 올라가는 콘텐츠입니다. <b>단원</b>(왼쪽 목록)과 <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)을 고르고, <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요.<br>'
+        + '· <b>강의 영상</b>: 유튜브 주소를 붙여 넣으세요 (유튜브 "일부 공개"로 올리면 링크가 있는 사람만 봅니다). 비메오 주소, mp4 파일도 됩니다. 영상 파일 직접 업로드는 20MB까지라 유튜브를 권장합니다.<br>'
+        + '· <b>파일</b>: PDF·한글·이미지 파일을 [업로드]하세요. 수업 자료·문제지·기출 분석에 씁니다.<br>'
+        + '· <b>링크</b>: https:// 인터넷 주소, 또는 오른쪽 목록에서 사이트 안 페이지를 고르세요.<br>'
+        + '· <b>글</b>: 아래 "본문"에 내용을 쓰세요 (핵심 요약·해설). 강의 영상에도 본문을 쓰면 영상 아래 설명으로 나옵니다.<br>'
+        + '"추천"을 켜면 그 단원 목록 맨 앞에 보입니다. 다섯 가지 구성의 이름·설명은 "기본 설정"에서 바꿀 수 있습니다.',
+      title: x => x.title, sub: x => shown(x) + (x.pinned ? '추천 · ' : '') + studyCat(x.cat) + ' · ' + studyPartName(x.part) + ' · ' + studyTypeName(x.type),
+      create: () => ({ enabled: true, pinned: false, cat: 'csca:math', part: 'lecture', type: 'video', title: '새 강의', desc: '', meta: '', url: '', thumb: '', html: '', date: new Date().toISOString().slice(0, 10) }),
+      fields: [
+        { path: 'enabled', label: '공개', type: 'checkbox' },
+        { path: 'pinned', label: '추천 (그 단원 목록 맨 앞에 고정)', type: 'checkbox' },
+        { path: 'cat', label: '단원 (왼쪽 목록)', type: 'select', options: () => STUDY_CAT_OPTS() },
+        { path: 'part', label: '구성', type: 'select', options: () => STUDY_PART_OPTS() },
+        { path: 'type', label: '형식 (누르면 여는 방식)', type: 'select', options: () => STUDY_TYPE_OPTS() },
+        { path: 'title', label: '제목', type: 'text' },
+        { path: 'desc', label: '한 줄 소개', type: 'textarea', rows: 2 },
+        { path: 'meta', label: '부가 정보 (선택)', type: 'text', hint: '예: 1강 · 32분 · 강사 홍길동' },
+        { path: 'url', label: '주소 · 파일', type: 'file', pick: true, sub: '강의: 유튜브 주소 · 자료: [업로드] · 추천 사이트: https://… 또는 오른쪽 목록 · 학습 글: 비워 두기' },
+        { path: 'thumb', label: '표지 이미지 (선택)', type: 'image', hint: '유튜브 강의는 비워 두면 영상 표지가 자동으로 나옵니다' },
+        { path: 'date', label: '올린 날짜', type: 'text', hint: 'YYYY-MM-DD · 최신순 정렬에 쓰임' },
+        { heading: '본문 (학습 글 · 강의 아래 설명)' },
+        { path: 'html', label: '본문', type: 'html', rows: 14 },
+      ] },
     { id: 'settings', key: 'settings', type: 'object', label: '기본 설정', icon: 'fa-sliders-h',
       help: '로고·연락처·푸터 등 여러 곳에 쓰이는 문구입니다.',
       fields: [
@@ -251,6 +276,12 @@
         { heading: '모집요강 창' },
         { path: 'guideBasis', label: '모집요강 기준 문구', type: 'text' },
         { path: 'guideNotice', label: '모집요강 주의 문구', type: 'textarea', rows: 2 },
+        { heading: '학습센터 다섯 가지 구성 (비우면 기본 이름)' },
+        ...[['notes', 'Key Notes', '핵심 요약 + 개념 설명'], ['lecture', 'Lectures', '강의 영상'], ['class', 'Class Notes', '수업 자료'],
+          ['questions', 'Exam Questions', '난이도별 문제 + 해설'], ['past', 'Past Papers', '기출 분석']].flatMap(([k, t, sub]) => [
+          { path: `studyParts.${k}.title`, label: `${t} · 이름`, type: 'text', hint: `기본: ${t}` },
+          { path: `studyParts.${k}.sub`, label: `${t} · 설명`, type: 'text', hint: `기본: ${sub}` },
+        ]),
         { heading: '푸터' },
         { path: 'footerOrgName', label: '기관명', type: 'text' },
         { path: 'footerAbout', label: '소개', type: 'textarea', rows: 3 },
@@ -261,18 +292,29 @@
     { id: 'media', label: '파일 업로드', icon: 'fa-cloud-upload-alt' },
     { id: 'github', label: '게시 설정', icon: 'fa-key' },
   ];
+  /* 학습센터 분류 · 종류 (사이트의 STUDY_CATS · STUDY_TYPES 와 같은 목록) */
+  const STUDY_CAT_OPTS = () => (typeof STUDY_CATS !== 'undefined' ? STUDY_CATS : []).map(([v, l]) => [v, l]);
+  const STUDY_TYPE_OPTS = () => (typeof STUDY_TYPES !== 'undefined' ? STUDY_TYPES : []).map(([v, l]) => [v, l]);
+  const STUDY_PART_OPTS = () => (typeof STUDY_PARTS !== 'undefined' ? [...STUDY_PARTS, STUDY_LINK_PART] : []).map(([v, t, sub]) => [v, `${t} · ${sub}`]);
+  const studyPartName = k => (STUDY_PART_OPTS().find(x => x[0] === k) || ['', k || '구성 없음'])[1].split(' · ')[0];
+  const studyCat = c => (STUDY_CAT_OPTS().find(x => x[0] === c) || ['', c || '분류 없음'])[1];
+  const studyTypeName = t => (STUDY_TYPE_OPTS().find(x => x[0] === t) || ['', t || ''])[1];
   const TIER_LABEL_CMS = { '985': '985·211', '211': '211', 'dbl': '双一流', 'etc': '일반' };
   const shown = x => (x.enabled === false ? '숨김 · ' : '');
   SECTIONS.push(
-    { id: 'navItems', key: 'navItems', type: 'list', label: '아이콘 메뉴', icon: 'fa-th',
-      help: '상단 아이콘 메뉴입니다. 순서는 ▲▼, 잠시 빼려면 "표시"를 끄고, 필요 없으면 삭제하세요. 맨 끝의 "메뉴편집"(이 화면)은 항상 고정됩니다.',
-      title: n => n.label, sub: n => shown(n) + (n.link || '링크 없음'),
-      create: () => ({ enabled: true, label: '새 메뉴', icon: 'fa-star', link: '' }),
+    { id: 'navItems', key: 'navItems', type: 'list', label: '상단 메뉴', icon: 'fa-th',
+      help: '로고 아래 상단 메뉴입니다. 5개 안팎으로 유지하면 한눈에 보기 좋습니다. 마우스를 올리면 펼쳐지는 하위 메뉴는 <b>전체메뉴</b>에서 고른 분류의 링크를 그대로 씁니다 — 하위 메뉴를 고치려면 "전체메뉴"에서 그 분류를 편집하세요. "강조"를 켜면 색칠된 버튼으로 보입니다. 이 화면(메뉴편집)은 오른쪽 위 "메뉴편집" 글자로 엽니다.',
+      title: n => n.label, sub: n => shown(n) + (n.highlight ? '강조 · ' : '') + (n.menu ? '펼침: ' + n.menu : (n.link || '링크 없음')),
+      create: () => ({ enabled: true, label: '새 메뉴', icon: 'fa-star', link: '', menu: '', highlight: false, badge: '' }),
       fields: [
         { path: 'enabled', label: '표시', type: 'checkbox' },
+        { path: 'highlight', label: '강조 (색칠된 버튼 · 사이트 핵심 메뉴)', type: 'checkbox' },
         { path: 'label', label: '메뉴 이름', type: 'text' },
+        { path: 'badge', label: '작은 배지 (선택)', type: 'text', hint: '예: 강의·자료, NEW' },
         { path: 'icon', label: '아이콘', type: 'text', hint: 'Font Awesome 이름 (예: fa-star, fa-university)' },
-        { path: 'link', label: '누르면 이동', type: 'link' },
+        { path: 'link', label: '메뉴 이름을 누르면 이동', type: 'link' },
+        { path: 'menu', label: '펼침 메뉴 (전체메뉴의 분류)', type: 'select',
+          options: () => [['', '펼침 메뉴 없음'], ...(draft.content.fullMenu || []).filter(c => c.title).map(c => [c.title, c.title])] },
       ] },
     { id: 'sideWidgets', key: 'sideWidgets', type: 'list', label: '오른쪽 위젯 버튼', icon: 'fa-grip-vertical',
       help: '화면 오른쪽에 붙어 있는 가이드 버튼입니다. 버튼이 여는 창(CSCA·자격요건·초보자·HSK·서류준비 가이드)의 내용은 "페이지 문구"에서 고칩니다.',
@@ -285,7 +327,7 @@
         { path: 'color', label: '버튼 색 (비우면 기본 색)', type: 'color' },
       ] },
     { id: 'fullMenu', key: 'fullMenu', type: 'list', label: '전체메뉴', icon: 'fa-bars',
-      help: '왼쪽 위 ≡ 버튼을 누르면 나오는 전체메뉴입니다. 분류마다 링크를 추가·삭제할 수 있고, 링크가 비어 있으면 회색 글자로만 보입니다.',
+      help: '왼쪽 위 ≡ 버튼을 누르면 나오는 전체메뉴입니다. 분류마다 링크를 추가·삭제할 수 있고, 링크가 비어 있으면 회색 글자로만 보입니다. <b>상단 메뉴에 연결된 분류</b>(CSCA·HSK 준비 등)의 링크는 상단 메뉴에 마우스를 올렸을 때 펼쳐지는 하위 메뉴로도 쓰입니다.',
       title: c => c.title, sub: c => `링크 ${(c.links || []).length}개`,
       create: () => ({ title: '새 분류', icon: 'fa-folder', links: [] }),
       fields: [
@@ -318,6 +360,7 @@
   );
   const GROUPS = [
     ['', ['dashboard']],
+    ['CSCA·HSK 학습센터', ['study']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],
     ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'resources']],
@@ -476,8 +519,11 @@
         return `<div class="cms-field">${label}<textarea class="cms-input" rows="${f.rows || 3}" ${attrs}>${esc(val)}</textarea></div>`;
       case 'html':
         return `<div class="cms-field">${label.replace('</label>', '<span class="cms-hint">HTML 사용 가능</span></label>')}<textarea class="cms-input cms-code" rows="${f.rows || 3}" ${attrs}>${esc(val)}</textarea></div>`;
-      case 'select':
-        return `<div class="cms-field">${label}<select class="cms-input" ${attrs}>${f.options.map(([ov, ol]) => `<option value="${esc(ov)}"${String(val) === ov ? ' selected' : ''}>${esc(ol)}</option>`).join('')}</select></div>`;
+      case 'select': {
+        const opts = typeof f.options === 'function' ? f.options() : f.options;
+        if (val !== '' && !opts.some(([ov]) => String(val) === ov)) opts.push([String(val), `${val} (목록에 없음)`]);
+        return `<div class="cms-field">${label}<select class="cms-input" ${attrs}>${opts.map(([ov, ol]) => `<option value="${esc(ov)}"${String(val) === ov ? ' selected' : ''}>${esc(ol)}</option>`).join('')}</select></div>`;
+      }
       case 'univ': {
         const opts = (draft.content.univs || []).map(u => `<option value="${esc(u.cn)}"${val === u.cn ? ' selected' : ''}>${esc(u.ko)} (${esc(u.cn)})</option>`).join('');
         return `<div class="cms-field">${label}<select class="cms-input" ${attrs}><option value="">대학 선택…</option>${opts}</select></div>`;
@@ -492,7 +538,7 @@
       case 'file': {
         const preview = f.type === 'image' && val ? `<img class="cms-thumb" src="${esc(val)}" alt="">` : '';
         return `<div class="cms-field">${label}<div class="cms-row"><input class="cms-input" ${attrs} value="${esc(val)}" placeholder="uploads/… 또는 https://…">
-          <button class="cms-btn sm" data-act="upload" data-for="${id}" data-accept="${f.type === 'image' ? 'image/*' : ''}"><i class="fas fa-upload"></i> 업로드</button></div>${preview}</div>`;
+          <button class="cms-btn sm" data-act="upload" data-for="${id}" data-accept="${f.type === 'image' ? 'image/*' : ''}"><i class="fas fa-upload"></i> 업로드</button>${f.pick ? `<select class="cms-input cms-link-pick" data-act="pick-link" data-for="${id}">${linkOptions()}</select>` : ''}</div>${preview}${f.sub ? `<div class="cms-sub-hint">${f.sub}</div>` : ''}</div>`;
       }
       case 'sublist': {
         const arr = Array.isArray(val) ? val : [];
@@ -537,6 +583,10 @@
     const target = currentTarget();
     if (!path || !target) return;
     const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (currentSection().id === 'fullMenu' && path === 'title') {
+      const old = getPath(target, 'title');
+      (draft.content.navItems || []).forEach(n => { if (old && n.menu === old) n.menu = v; });
+    }
     setPath(target, path, v);
     $$(`[data-path="${CSS.escape(path)}"]`, root).forEach(o => {
       if (o === el || o.type === 'checkbox') return;

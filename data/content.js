@@ -1548,73 +1548,152 @@ window.SITE_CONTENT = {
    "meta": "유학지원팀 · 2026-07-05"
   }
  ],
+ "study": [
+  {
+   "enabled": true,
+   "pinned": true,
+   "cat": "csca:all",
+   "part": "notes",
+   "type": "article",
+   "title": "CSCA 한눈에 보기 — 과목·시간·응시료",
+   "desc": "수학·전문 중국어·물리·화학의 응시 대상, 시험 시간, 출제 범위와 준비 순서를 정리했습니다.",
+   "meta": "학습 가이드",
+   "url": "",
+   "thumb": "",
+   "html": "<h3>CSCA란?</h3>\n<p>CSCA(来华留学本科入学学业水平测试)는 외국인 유학생이 중국 대학 학부(본과)에 지원할 때 보는 학업능력시험입니다. 중국정부장학금(CSC) 학부 지원자는 2026년부터 필수이고, 2028년까지 모든 학부 지원자로 확대될 예정입니다.</p>\n<h3>과목 구성</h3>\n<table><thead><tr><th>과목</th><th>응시 대상</th><th>시험 언어</th><th>시간 · 문항</th><th>출제 범위</th></tr></thead><tbody>\n<tr><td>수학</td><td>모든 지원자</td><td>중문 / 영문</td><td>60분 · 48문항</td><td>고교 수학 전반 (함수·삼각함수·수열·기하·확률통계 등)</td></tr>\n<tr><td>전문 중국어<br>(문과 / 이과)</td><td>중국어 授课 지원자</td><td>중문</td><td>90분 · 80문항</td><td>한자·어휘·문장·독해, HSK 5급 수준</td></tr>\n<tr><td>물리</td><td rowspan=\"2\">이공·농·의학 계열<br>(최소 1과목)</td><td>중문 / 영문</td><td>60분 · 48문항</td><td>고교 물리 (역학·전자기·열·광학 등)</td></tr>\n<tr><td>화학</td><td>중문 / 영문</td><td>60분 · 48문항</td><td>고교 화학 (물질 구조·반응·유기화학 등)</td></tr>\n</tbody></table>\n<h3>응시료 · 시행 월</h3>\n<ul><li>응시료: 1과목 450위안, 2과목 이상 700위안</li><li>매년 1·3·4·6·12월 시행 (회차별 시험일·접수 기간은 csca.cn 공지)</li><li>영어 授课 지원자는 전문 중국어를 보지 않습니다.</li></ul>\n<h3>준비 순서</h3>\n<ol><li>지원할 대학·전공의 CSCA 과목을 먼저 확인합니다. (사이트의 <a href=\"#\" data-link=\"page:cscaOverlay\">내 응시과목 찾기</a>)</li><li>수학·물리·화학은 시험 언어(중문/영문)를 정하고, 그 언어로 된 문제에 익숙해집니다.</li><li>원서 마감 전에 성적이 나오도록 12월 또는 1월 회차에 먼저 응시하고, 필요하면 다음 회차에 다시 봅니다.</li></ol>",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": true,
+   "cat": "hsk:all",
+   "part": "notes",
+   "type": "article",
+   "title": "HSK 급수별 시험 구성과 대학 목표 점수",
+   "desc": "1~6급 시험 시간·합격 점수·어휘량과 명문대가 요구하는 점수대를 정리했습니다.",
+   "meta": "학습 가이드",
+   "url": "",
+   "thumb": "",
+   "html": "<h3>급수별 시험 구성 (HSK 2.0 · 1~6급)</h3>\n<table><thead><tr><th>급수</th><th>시험 시간</th><th>만점 · 합격</th><th>어휘량</th></tr></thead><tbody>\n<tr><td>1급</td><td>약 40분</td><td>200점 · 120점</td><td>150</td></tr>\n<tr><td>2급</td><td>약 55분</td><td>200점 · 120점</td><td>300</td></tr>\n<tr><td>3급</td><td>약 90분</td><td>300점 · 180점</td><td>600</td></tr>\n<tr><td>4급</td><td>약 105분</td><td>300점 · 180점</td><td>1,200</td></tr>\n<tr><td>5급</td><td>약 125분</td><td>300점 · 180점</td><td>2,500</td></tr>\n<tr><td>6급</td><td>약 140분</td><td>300점 · 180점</td><td>5,000 이상</td></tr>\n</tbody></table>\n<h3>대학 입시 목표 점수</h3>\n<ul><li>명문대 중국어 授课 학과는 보통 <strong>HSK 5급 180~210점 이상</strong>, 일부 학과는 6급을 요구합니다.</li><li>칭화대·상하이자오퉁대처럼 <strong>쓰기 점수 기준(예: 60점)</strong>을 따로 두는 대학도 있어, 영역별 점수까지 챙겨야 합니다.</li><li>성적은 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다.</li></ul>\n<p>대학별 기준은 <a href=\"#\" data-link=\"modal:hsk#2\">대학별 HSK 기준</a>에서, 내 점수와의 비교는 <a href=\"#\" data-link=\"page:gradeOverlay\">성적 입력</a>에서 확인하세요.</p>",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": false,
+   "cat": "hsk:3.0",
+   "part": "notes",
+   "type": "article",
+   "title": "HSK 3.0, 무엇이 바뀌나",
+   "desc": "2026년 12월 13일부터 바뀌는 9급 체계·말하기·어휘 기준과 2027년 입시생 대응법.",
+   "meta": "학습 가이드",
+   "url": "",
+   "thumb": "",
+   "html": "<h3>2026년 12월 13일 시험부터 HSK 3.0</h3>\n<ul><li><strong>3단계 9급:</strong> 1~6급 체계가 초급(1~3급) · 중급(4~6급) · 고급(7~9급)의 9급 체계로 바뀝니다. 7~9급은 한 시험으로 치릅니다.</li>\n<li><strong>말하기 포함:</strong> 3급부터 말하기가 필수로 들어가고, 쓰기·번역 등 실제 의사소통 과제가 늘어납니다.</li>\n<li><strong>어휘 기준 변경:</strong> 1급 어휘가 300개로 조정되는 등 급수별 어휘 기준이 새로 정해졌습니다.</li></ul>\n<h3>2027년 입시생은 이렇게</h3>\n<ul><li>2027년 모집요강에서 HSK 2.0 성적 인정 여부와 3.0 급수 기준을 확인하세요.</li><li>이미 딴 2.0 성적도 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다.</li><li>12월 이후 응시한다면 말하기가 포함된 HSK 3.0 형식에 맞춰 준비하세요.</li></ul>",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": false,
+   "cat": "csca:all",
+   "part": "links",
+   "type": "link",
+   "title": "CSCA 공식 사이트 (csca.cn)",
+   "desc": "시험 접수·성적 조회·회차별 공지를 확인하는 공식 사이트입니다.",
+   "meta": "공식 사이트",
+   "url": "https://www.csca.cn",
+   "thumb": "",
+   "html": "",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": false,
+   "cat": "hsk:all",
+   "part": "links",
+   "type": "link",
+   "title": "HSK 공식 사이트 (chinesetest.cn)",
+   "desc": "HSK·HSKK 접수와 성적 조회를 하는 공식 사이트입니다.",
+   "meta": "공식 사이트",
+   "url": "https://www.chinesetest.cn",
+   "thumb": "",
+   "html": "",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": false,
+   "cat": "csca:all",
+   "part": "links",
+   "type": "link",
+   "title": "내 CSCA 응시과목 찾기",
+   "desc": "수업언어·계열을 고르면 봐야 할 CSCA 과목과 응시료를 알려 드립니다.",
+   "meta": "사이트 도구",
+   "url": "page:cscaOverlay",
+   "thumb": "",
+   "html": "",
+   "date": "2026-12-04"
+  },
+  {
+   "enabled": true,
+   "pinned": false,
+   "cat": "hsk:all",
+   "part": "links",
+   "type": "link",
+   "title": "대학별 HSK 요구 기준",
+   "desc": "주요 대학이 요구하는 HSK 급수·점수·쓰기 기준을 한 표로 봅니다.",
+   "meta": "사이트 도구",
+   "url": "modal:hsk#2",
+   "thumb": "",
+   "html": "",
+   "date": "2026-12-04"
+  }
+ ],
  "blocks": {},
  "navItems": [
   {
    "enabled": true,
-   "label": "대학정보",
-   "icon": "fa-university",
-   "link": "page:univOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "학과정보",
-   "icon": "fa-book-open",
-   "link": "page:deptOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "전형정보",
-   "icon": "fa-file-alt",
-   "link": "page:admOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "CSCA 시험",
+   "label": "CSCA·HSK 준비",
    "icon": "fa-pen-alt",
-   "link": "page:cscaOverlay"
+   "link": "page:studyOverlay",
+   "menu": "CSCA·HSK 준비",
+   "highlight": true,
+   "badge": "강의·자료"
   },
   {
    "enabled": true,
-   "label": "입시가이드",
-   "icon": "fa-compass",
-   "link": "page:admGuideOverlay"
+   "label": "대학·입시정보",
+   "icon": "fa-university",
+   "link": "page:univOverlay",
+   "menu": "대학·입시정보",
+   "highlight": false,
+   "badge": ""
   },
   {
    "enabled": true,
-   "label": "합격분석",
-   "icon": "fa-chart-pie",
-   "link": "page:univGradeOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "성적입력",
+   "label": "성적·합격분석",
    "icon": "fa-chart-bar",
-   "link": "page:gradeOverlay"
+   "link": "page:gradeOverlay",
+   "menu": "성적·합격분석",
+   "highlight": false,
+   "badge": ""
   },
   {
    "enabled": true,
    "label": "유학자료실",
    "icon": "fa-database",
-   "link": "page:dataOverlay"
+   "link": "page:dataOverlay",
+   "menu": "유학자료실",
+   "highlight": false,
+   "badge": ""
   },
   {
    "enabled": true,
-   "label": "서류·면접상담",
+   "label": "상담",
    "icon": "fa-comments",
-   "link": "page:compOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "유학상담",
-   "icon": "fa-clipboard-list",
-   "link": "page:consultOverlay"
-  },
-  {
-   "enabled": true,
-   "label": "전형일정",
-   "icon": "fa-calendar-alt",
-   "link": "page:admGuideOverlay#ag-schedule"
+   "link": "page:consultOverlay",
+   "menu": "상담",
+   "highlight": false,
+   "badge": ""
   }
  ],
  "sideWidgets": [
@@ -1651,11 +1730,47 @@ window.SITE_CONTENT = {
  ],
  "fullMenu": [
   {
-   "title": "대학/학과/전형",
-   "icon": "fa-edit",
+   "title": "CSCA·HSK 준비",
+   "icon": "fa-pen-alt",
    "links": [
     {
-     "text": "대학정보",
+     "text": "학습센터 전체",
+     "link": "page:studyOverlay",
+     "wide": false
+    },
+    {
+     "text": "CSCA 강의·자료",
+     "link": "page:studyOverlay#csca",
+     "wide": false
+    },
+    {
+     "text": "HSK 강의·자료",
+     "link": "page:studyOverlay#hsk",
+     "wide": false
+    },
+    {
+     "text": "CSCA 시험 안내·과목 찾기",
+     "link": "page:cscaOverlay",
+     "wide": false
+    },
+    {
+     "text": "HSK 준비 가이드",
+     "link": "modal:hsk",
+     "wide": false
+    },
+    {
+     "text": "대학별 HSK 기준",
+     "link": "modal:hsk#2",
+     "wide": false
+    }
+   ]
+  },
+  {
+   "title": "대학·입시정보",
+   "icon": "fa-university",
+   "links": [
+    {
+     "text": "대학정보·모집요강",
      "link": "page:univOverlay",
      "wide": false
     },
@@ -1670,91 +1785,8 @@ window.SITE_CONTENT = {
      "wide": false
     },
     {
-     "text": "대학별 모집요강",
-     "link": "page:univOverlay",
-     "wide": false
-    },
-    {
-     "text": "985·211 대학",
-     "link": "page:univOverlay",
-     "wide": false
-    },
-    {
      "text": "명문대 전형 비교",
      "link": "page:admGuideOverlay#ag-top",
-     "wide": false
-    }
-   ]
-  },
-  {
-   "title": "자격요건 분석",
-   "icon": "fa-passport",
-   "links": [
-    {
-     "text": "유학생 자격확인",
-     "link": "modal:guide",
-     "wide": false
-    },
-    {
-     "text": "CSCA 응시과목 찾기",
-     "link": "modal:csca#4",
-     "wide": false
-    },
-    {
-     "text": "국적·거주요건 계산",
-     "link": "modal:guide#1",
-     "wide": false
-    },
-    {
-     "text": "HSK 기준 안내",
-     "link": "modal:hsk#2",
-     "wide": false
-    },
-    {
-     "text": "서류준비 가이드",
-     "link": "modal:docs",
-     "wide": true
-    }
-   ]
-  },
-  {
-   "title": "유학상담",
-   "icon": "fa-comments",
-   "links": [
-    {
-     "text": "온라인유학상담",
-     "link": "page:consultOverlay",
-     "wide": false
-    },
-    {
-     "text": "상담 이용안내",
-     "link": "modal:novice#4",
-     "wide": false
-    },
-    {
-     "text": "1:1 맞춤상담",
-     "link": "page:consultOverlay",
-     "wide": false
-    },
-    {
-     "text": "입학도우미",
-     "link": "modal:novice#5",
-     "wide": false
-    },
-    {
-     "text": "서류·면접 상담",
-     "link": "page:compOverlay",
-     "wide": true
-    }
-   ]
-  },
-  {
-   "title": "입시정보센터",
-   "icon": "fa-database",
-   "links": [
-    {
-     "text": "CSCA 시험 안내",
-     "link": "page:cscaOverlay",
      "wide": false
     },
     {
@@ -1768,18 +1800,101 @@ window.SITE_CONTENT = {
      "wide": false
     },
     {
-     "text": "연간 준비 계획",
-     "link": "custom:yearly-plan",
+     "text": "장학금 안내",
+     "link": "page:admGuideOverlay#ag-scholar",
+     "wide": false
+    }
+   ]
+  },
+  {
+   "title": "성적·합격분석",
+   "icon": "fa-chart-bar",
+   "links": [
+    {
+     "text": "성적 입력",
+     "link": "page:gradeOverlay",
      "wide": false
     },
+    {
+     "text": "대학별 요건 점검",
+     "link": "page:gradeOverlay#sc-result",
+     "wide": false
+    },
+    {
+     "text": "대학별 합격분석",
+     "link": "page:univGradeOverlay",
+     "wide": false
+    },
+    {
+     "text": "유학생 자격확인",
+     "link": "modal:guide",
+     "wide": false
+    },
+    {
+     "text": "국적·거주요건 계산",
+     "link": "modal:guide#1",
+     "wide": false
+    }
+   ]
+  },
+  {
+   "title": "유학자료실",
+   "icon": "fa-database",
+   "links": [
     {
      "text": "유학자료실",
      "link": "page:dataOverlay",
      "wide": false
     },
     {
-     "text": "장학금 안내",
-     "link": "page:admGuideOverlay#ag-scholar",
+     "text": "서류준비 가이드",
+     "link": "modal:docs",
+     "wide": false
+    },
+    {
+     "text": "연간 준비 계획",
+     "link": "custom:yearly-plan",
+     "wide": false
+    },
+    {
+     "text": "공식 사이트 모음",
+     "link": "page:admGuideOverlay#ag-sites",
+     "wide": false
+    },
+    {
+     "text": "초보자 가이드",
+     "link": "modal:novice",
+     "wide": false
+    }
+   ]
+  },
+  {
+   "title": "상담",
+   "icon": "fa-comments",
+   "links": [
+    {
+     "text": "온라인 유학상담",
+     "link": "page:consultOverlay",
+     "wide": false
+    },
+    {
+     "text": "1:1 맞춤상담",
+     "link": "page:consultOverlay",
+     "wide": false
+    },
+    {
+     "text": "서류·면접 상담",
+     "link": "page:compOverlay",
+     "wide": false
+    },
+    {
+     "text": "상담 이용안내",
+     "link": "modal:novice#4",
+     "wide": false
+    },
+    {
+     "text": "입학도우미",
+     "link": "modal:novice#5",
      "wide": false
     }
    ]
