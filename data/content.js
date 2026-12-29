@@ -2832,8 +2832,8 @@ window.SITE_CONTENT = {
      "wide": false
     },
     {
-     "text": "대학별 합격분석",
-     "link": "page:univGradeOverlay",
+     "text": "대학 비교하기",
+     "link": "page:univOverlay",
      "wide": false
     }
    ]
@@ -2962,7 +2962,7 @@ window.SITE_CONTENT = {
    "icon": "fa-user-circle",
    "links": [
     {
-     "text": "관심대학/전형",
+     "text": "대학 비교함",
      "link": "page:univOverlay",
      "wide": false
     },
@@ -2977,8 +2977,8 @@ window.SITE_CONTENT = {
      "wide": false
     },
     {
-     "text": "합격분석",
-     "link": "page:univGradeOverlay",
+     "text": "대학별 요건 점검",
+     "link": "page:gradeOverlay#sc-result",
      "wide": false
     },
     {

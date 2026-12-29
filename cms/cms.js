@@ -87,11 +87,11 @@
 
   /* ---------- 링크 선택지 ---------- */
   const PAGE_LINKS = [
-    ['page:studyOverlay', 'CSCA·HSK 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#hsk', '학습센터 · HSK'],
+    ['page:studyOverlay', 'CSCA·HSK 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#hsk', '학습센터 · HSK'], ['page:studyOverlay#mock', 'CSCA 모의고사'],
     ['page:cscaOverlay', 'CSCA 시험 안내'], ['page:admGuideOverlay', '입시 핵심가이드'], ['page:admGuideOverlay#ag-schedule', '전형일정'],
     ['page:admGuideOverlay#ag-lang', '어학 기준'], ['page:admGuideOverlay#ag-nation', '국적 심사'], ['page:admGuideOverlay#ag-sites', '공식 사이트 모음'],
     ['page:admGuideOverlay#ag-scholar', '장학금'], ['page:univOverlay', '대학정보'], ['page:deptOverlay', '학과정보'], ['page:admOverlay', '전형정보'],
-    ['page:univGradeOverlay', '합격분석'], ['page:gradeOverlay', '성적입력'], ['page:gradeOverlay#sc-result', '대학별 요건 점검'], ['page:dataOverlay', '유학자료실'], ['page:compOverlay', '서류·면접 상담'],
+    ['page:gradeOverlay', '성적입력'], ['page:gradeOverlay#sc-result', '대학별 요건 점검'], ['page:dataOverlay', '유학자료실'], ['page:compOverlay', '서류·면접 상담'],
     ['page:consultOverlay', '온라인 유학상담'], ['page:loginOverlay', '로그인'], ['page:admGuideOverlay#ag-top', '명문대 전형 비교'], ['home:', '홈'],
   ];
   const WIDGET_LINKS = [
@@ -180,6 +180,12 @@
         { path: 'region', label: '지역', type: 'text' },
         { path: 'tier', label: '구분', type: 'select', options: [['985', '985·211'], ['211', '211'], ['dbl', '双一流'], ['etc', '일반']] },
         { path: 'strength', label: '강점 분야', type: 'text' },
+        { heading: '대학 소개 (모집요강 창 위쪽 · 비교 창 · 비워 두면 안 보임)' },
+        { path: 'info.intro', label: '소개 글', type: 'textarea', rows: 3, hint: '직접 쓴 글이나 허락받은 글만 올려 주세요.' },
+        { path: 'info.photo', label: '대표 사진', type: 'image' },
+        { path: 'info.video', label: '소개 영상 (유튜브 주소)', type: 'text', hint: '학교 공식 유튜브 영상 주소를 붙여 넣으면 창 안에서 재생됩니다.' },
+        { path: 'info.dorm', label: '기숙사', type: 'textarea', rows: 2 },
+        { path: 'info.scholarship', label: '장학금', type: 'textarea', rows: 2, hint: '대학 장학금 이름·혜택을 짧게. 금액·마감은 모집요강 원문을 확인한 뒤 적어 주세요.' },
         { heading: '유학생 모집요강 (招生简章)' },
         { path: 'guide.site', label: '유학생 입학처 사이트', type: 'text' },
         { path: 'guide.brochure', label: '모집요강 원문 링크', type: 'text' },

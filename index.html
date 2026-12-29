@@ -1367,7 +1367,7 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
           <div class="step-sub">자격분석</div>
           <div class="step-name">결과분석</div>
           <div class="step-links">
-            <a href="#" onclick="openPage('univGradeOverlay');return false;">분석 결과확인</a>
+            <a href="#" onclick="openPageAt('gradeOverlay','sc-result');return false;">대학별 요건 점검</a>
           </div>
         </div>
         <div class="step-card">
@@ -1892,6 +1892,58 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 </style>
 
 <!-- ===== 대학정보 모달 ===== -->
+<style>
+/* 대학정보 : 필터 · CSCA/HSK 열 · 비교 */
+.uf .uf-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+.uf .uf-box > label { display: block; font-size: 13px; font-weight: 700; color: #444; margin-bottom: 8px; }
+.uf .uf-box .filter-input-row { margin: 0; }
+.uf-select { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; background: #fafafa; }
+.uf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.uf-chip { border: 1px solid #cfd8dc; background: #fff; border-radius: 14px; padding: 5px 11px; font-size: 12px; color: #546e7a; cursor: pointer; font-family: inherit; }
+.uf-chip:hover { border-color: #2db4a8; color: #00796b; }
+.uf-chip.on { background: #2db4a8; border-color: #2db4a8; color: #fff; font-weight: 700; }
+.uf .uf-box > label.uf-check { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; cursor: pointer; }
+.uf-check input { accent-color: #2db4a8; width: 16px; height: 16px; }
+.uf-reset { width: 100%; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: 14px; }
+.uf-cmp { background: #f0faf9; border: 1px solid #b2dfdb; border-radius: 10px; padding: 14px; }
+.uf-cmp:empty { display: none; }
+.uf-cmp-h { font-size: 13px; font-weight: 800; color: #00695c; margin-bottom: 8px; }
+.uf-cmp-item { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; margin-bottom: 6px; }
+.uf-cmp-item button { margin-left: auto; background: none; border: none; color: #90a4ae; cursor: pointer; }
+.uf-cmp-go { width: 100%; margin-top: 6px; padding: 10px; border: none; border-radius: 8px; background: #2db4a8; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.uf-cmp-go:disabled { background: #b0bec5; cursor: default; }
+.uf-cmp-note { font-size: 11px; color: #78909c; margin-top: 6px; }
+.csca-badge { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 10px; padding: 2px 9px; white-space: nowrap; }
+.csca-badge.must { background: #ffebee; color: #c62828; }
+.csca-badge.sel { background: #e3f2fd; color: #1565c0; }
+.csca-badge.none { background: #eceff1; color: #78909c; }
+.hsk-cell { font-size: 12px; color: #455a64; white-space: nowrap; }
+.compare-btn.on { background: #2db4a8; border-color: #2db4a8; color: #fff; }
+/* 비교 창 */
+.uc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.uc-table th, .uc-table td { border-bottom: 1px solid #eef2f5; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+.uc-table thead th { background: #f0faf9; font-size: 15px; color: #222; position: sticky; top: 0; }
+.uc-table thead th small { display: block; font-size: 12px; color: #78909c; font-weight: 500; font-family: 'Noto Sans SC', sans-serif; }
+.uc-table tbody th { width: 120px; color: #00796b; font-weight: 700; background: #fafcfc; white-space: nowrap; }
+.uc-table td { color: #37474f; }
+.uc-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px; border-top: 1px solid #eef2f5; }
+/* 모집요강 창 추가 정보 */
+.ug-photo { width: 100%; max-height: 260px; object-fit: cover; display: block; border-radius: 10px; margin-bottom: 16px; }
+.ug-intro { font-size: 14px; color: #37474f; line-height: 1.8; margin: 0 0 16px; }
+.ug-video { margin: 0 0 16px; border-radius: 10px; overflow: hidden; background: #000; }
+.ug-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.ug-depts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+.ug-depts span { background: #f0faf9; color: #00695c; border-radius: 12px; padding: 3px 10px; font-size: 12px; }
+.ug-sub { font-size: 13px; font-weight: 800; color: #263238; margin: 4px 0 8px; }
+.ug-cmp-btn { margin-left: auto; }
+#univGuideOverlay { z-index: 951; }   /* 비교 창에서 모집요강을 열면 그 위에 */
+@media (max-width: 760px) {
+  #univOverlay .info-body { flex-direction: column; padding: 16px; gap: 16px; }
+  #univOverlay .info-filter { width: 100%; }
+  #univOverlay .info-table-area { overflow-x: auto; min-width: 0; }
+  .ug-overlay { padding: 16px 8px; }
+}
+</style>
 <div class="info-overlay" id="univOverlay">
   <div class="info-topbar">
     <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
@@ -1904,50 +1956,39 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 
   <div class="info-body">
     <!-- 필터 -->
-    <div class="info-filter">
-      <div class="tab-row">
-        <button class="tab-btn active">본과(학부)</button>
-        <button class="tab-btn">预科·어학연수</button>
+    <div class="info-filter uf">
+      <div class="uf-box">
+        <label for="univSearchInput">대학 찾기</label>
+        <div class="filter-input-row">
+          <input type="text" id="univSearchInput" placeholder="대학명 (한글/中文)" oninput="renderUnivTable(1)">
+          <button onclick="renderUnivTable(1)" aria-label="검색"><i class="fas fa-search"></i></button>
+        </div>
       </div>
-      <div class="filter-select-box">
-        <select>
-          <option>2027년 9월 입학(고3)</option>
-          <option>2028년 9월 입학(고2)</option>
-        </select>
-      </div>
-      <div class="filter-input-row">
-        <input type="text" id="univSearchInput" placeholder="대학명 (한글/中文)" oninput="renderUnivTable(1)">
-        <button onclick="renderUnivTable(1)"><i class="fas fa-search"></i></button>
-      </div>
-      <div class="filter-apply-row">
-        적용필터 <i class="fas fa-sync-alt" style="color:#2db4a8;font-size:13px;"></i>
-        <i class="fas fa-chevron-right" style="color:#aaa;font-size:12px;"></i>
-      </div>
-      <button class="bookmark-btn">관심대학보기</button>
-      <div class="filter-action-row">
-        <button class="btn-reset">검색조건 초기화</button>
-        <button class="btn-save">검색조건 저장</button>
-      </div>
-      <button class="filter-link-btn">검색조건설정 바로가기</button>
+      <div class="uf-box"><label for="ufRegion">지역</label><select id="ufRegion" class="uf-select" onchange="UF.region = this.value; renderUnivTable(1)"></select></div>
+      <div class="uf-box"><label>대학 구분</label><div class="uf-chips" id="ufTier"></div></div>
+      <div class="uf-box"><label>CSCA (자비생 기준)</label><div class="uf-chips" id="ufCsca"></div></div>
+      <div class="uf-box"><label>HSK 기준</label><div class="uf-chips" id="ufHsk"></div></div>
+      <div class="uf-box"><label class="uf-check"><input type="checkbox" id="ufEng" onchange="UF.eng = this.checked; renderUnivTable(1)"> 영어 授课 기준이 있는 대학</label></div>
+      <button class="btn-reset uf-reset" onclick="univFilterReset()"><i class="fas fa-undo"></i> 조건 초기화</button>
+      <div class="uf-cmp" id="univCompareBox"></div>
     </div>
 
     <!-- 테이블 -->
     <div class="info-table-area">
       <div class="table-top-row">
         <div class="table-summary">총 <strong id="univCount">0건</strong></div>
-        <select class="table-view-select"><option>대학목록 ∨</option></select>
       </div>
       <div class="table-note" data-cms-block="univ-note" data-cms-label="대학정보 · 상단 안내문"><i class="fas fa-info-circle"></i> 985·211·双一流은 중국 정부의 중점 대학 지정 구분입니다. 유학생 모집 여부와 조건은 매년 각 대학 모집요강(招生简章)에서 확인하세요.</div>
       <table class="info-table">
         <thead>
           <tr>
-            <th>대학명 <span class="sort-icon">▾</span></th>
-            <th>지역 <span class="sort-icon">▾</span></th>
-            <th>구분 <span class="sort-icon">▾</span></th>
-            <th>강점 분야</th>
+            <th>대학명</th>
+            <th>지역</th>
+            <th>구분</th>
+            <th>CSCA</th>
+            <th>HSK (최저)</th>
             <th>유학생 모집요강</th>
             <th>비교</th>
-            <th>★</th>
           </tr>
         </thead>
         <tbody id="univTableBody"></tbody>
@@ -2733,117 +2774,6 @@ function scoreRecalc() {
       <hr style="border:none;border-top:1px solid #eee;margin:30px 0;">
       <div class="usage-accordion">
         <div class="usage-acc-header">이용안내 <i class="fas fa-chevron-down"></i></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-<!-- ===== 대학별 합격분석 페이지 ===== -->
-<style>
-.univ-grade-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-.univ-grade-tag { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 20px; font-size: 13px; color: #555; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-.univ-grade-tag:hover { border-color: #2db4a8; color: #2db4a8; }
-.univ-grade-tag strong { color: #2db4a8; font-weight: 700; margin-left: 4px; }
-
-.grade-tabs-univ { display: flex; border-bottom: 2px solid #e0e0e0; margin-bottom: 24px; }
-.grade-tab-univ { padding: 12px 24px; font-size: 14px; font-weight: 700; color: #aaa; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
-.grade-tab-univ.active { color: #2db4a8; border-bottom-color: #2db4a8; }
-
-.know-box { background: #e8f5f4; border: 1px solid #b8e6e2; border-radius: 10px; padding: 18px; margin-bottom: 20px; }
-.know-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #1a5c3a; margin-bottom: 12px; }
-.know-title i { font-size: 18px; }
-.know-text { font-size: 13px; color: #555; line-height: 1.7; }
-.know-text ul { margin: 10px 0 0 20px; list-style: disc; }
-.know-text li { margin-bottom: 8px; }
-.know-text strong { font-weight: 700; }
-.know-text .red { color: #e53935; }
-.know-text .section-title { font-weight: 700; margin-top: 12px; margin-bottom: 6px; }
-
-.score-criteria { margin-top: 12px; font-size: 12px; color: #666; line-height: 1.6; }
-.score-criteria strong { color: #333; font-weight: 600; }
-</style>
-
-<div class="info-overlay" id="univGradeOverlay">
-  <div class="info-topbar">
-    <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
-    <span class="bc-sep">›</span><a href="#" onclick="showHome()">성적분석</a>
-    <span class="bc-sep">›</span><a href="#">대학별 합격분석</a>
-    <span class="bc-sep">›</span><span class="bc-cur">중국어 과정</span>
-    <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
-  </div>
-  <div class="info-hero" data-cms-block="hero-univGradeOverlay" data-cms-label="합격분석 · 페이지 제목"><h1>대학별 합격분석</h1></div>
-  <div class="info-body">
-    <div class="info-filter">
-      <div class="filter-box"><label>학과</label><input type="text" placeholder="전공 키워드" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;"></div>
-      <button class="bookmark-btn">관심정보보기</button>
-      <button class="filter-apply-row" style="text-align:left;width:100%;border:1px solid #2db4a8;color:#2db4a8;" onclick="openPage('gradeOverlay')">성적입력</button>
-      <div style="margin:12px 0;">
-        <div style="font-size:13px;font-weight:600;color:#444;margin-bottom:8px;">나의 검색조건</div>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>지역(도시)</option><option>베이징</option><option>상하이</option><option>톈진</option><option>칭다오·산둥</option><option>동북3성</option><option>광저우·남부</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>대학구분</option><option>985</option><option>211</option><option>双一流</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>모집과정</option><option>본과(학부)</option><option>预科</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>수업언어</option><option>중국어</option><option>영어</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>선발방식</option><option>서류</option><option>서류·면접</option><option>서류·필기·면접</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>계열</option><option>인문·사회</option><option>상경</option><option>이공</option><option>의학</option><option>예체능</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;margin-bottom:8px;"><option>장학금</option><option>중국정부장학금(CSC)</option><option>지방정부 장학금</option><option>대학 자체 장학금</option></select>
-        <select style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;"><option>HSK 기준</option><option>HSK 3급 이상</option><option>HSK 4급 이상</option><option>HSK 5급 이상</option><option>HSK 6급 이상</option></select>
-      </div>
-      <button class="filter-apply-row" style="text-align:left;width:100%;margin-top:8px;">적용필터</button>
-      <button class="filter-link-btn" style="margin-top:8px;">검색조건설정 바로가기</button>
-    </div>
-    <div class="info-table-area" data-cms-block="univgrade-body" data-cms-label="합격분석 · 본문">
-      <div class="table-top-row">
-        <div class="table-summary">총 <strong>10개 대학</strong></div>
-      </div>
-      <div class="grade-tabs-univ">
-        <span class="grade-tab-univ active">중국어 과정</span>
-        <span class="grade-tab-univ">영어 과정</span>
-      </div>
-      <div class="univ-grade-tags">
-        <span class="univ-grade-tag">베이징대 北京大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">칭화대 清华大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">푸단대 复旦大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">상하이자오퉁대 上海交通大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">저장대 浙江大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">런민대 中国人民大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">난카이대 南开大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">중국해양대 中国海洋大学 <strong>985</strong></span>
-        <span class="univ-grade-tag">대외경제무역대 对外经济贸易大学 <strong>211</strong></span>
-        <span class="univ-grade-tag">베이징어언대 北京语言大学 <strong>어학특화</strong></span>
-      </div>
-      <div class="know-box">
-        <div class="know-title"><i class="fas fa-info-circle"></i> 알아두세요!</div>
-        <div class="know-text">
-          <ul>
-            <li>중국 대학의 유학생 전형은 한국의 수시·정시와 달리 <strong>각 대학이 자체 기준으로 선발</strong>합니다.<br>
-              합격 커트라인을 공개하지 않는 대학이 많아, 본 분석은 입력한 성적과 대학별 요구 기준을 비교한 <strong>참고 자료</strong>입니다.</li>
-            <li>졸업예정자는 3학년 1학기까지, 졸업자는 3학년 2학기까지의 성적을 기준으로 분석합니다.<br>
-              대학·전공별 세부 기준은 지원 전 반드시 각 대학의 모집요강(招生简章)을 확인하시기 바랍니다.</li>
-          </ul>
-          <div class="score-criteria">
-            ⓪ CSCA 성적 : 중국정부장학금 지원자 필수, 요구 대학 확대 중(2028년 전면 예정). 수학(전원), 전문 중국어(중국어 授课), 물리·화학(이공·농·의학 계열 최소 1과목) 성적을 확인합니다.<br>
-            ① 어학 기준 : 중국어 과정은 HSK 급수·점수(보통 4~6급), 영어 과정은 IELTS·TOEFL 성적 충족 여부를 확인합니다.<br>
-            ② 고교 내신 : 전 학년 평균과 주요 교과(국어·수학·영어·중국어)의 추이를 분석합니다.<br>
-            ③ 공인시험 : 수능, SAT·ACT, AP, IB 등 성적을 제출하는 경우 평가에 참고하는 대학이 있습니다.<br>
-            ④ 대학별 고사 : 일부 대학은 자체 필기시험(중국어·수학·영어·종합)과 면접을 실시합니다.
-          </div>
-          <ul style="margin-top:12px;">
-            <li>HSK 성적은 대부분 <span class="red">응시일로부터 2년 이내</span>의 성적만 인정되므로 응시 시기를 원서접수 일정에 맞춰 계획하세요.</li>
-            <li><strong>명문대 입시 트렌드</strong> : HSK는 지원 자격, CSCA·국제공인성적·서류로 학업 역량을 증명하고, 면접에서 최종 변별합니다. <a href="#" data-link="page:admGuideOverlay#ag-top" style="color:#2db4a8;font-weight:700;">명문대 전형 비교 ›</a></li>
-            <li>CSCA는 매년 <strong>1·3·4·6·12월</strong>에 시행됩니다. 원서 마감 전에 성적이 나오도록 <span class="red">12월 또는 1월 회차</span>에 첫 응시하는 것을 권장합니다.</li>
-            <li>중국 국적을 보유했던 적이 있는 지원자는 성적과 별개로 <strong>국적·해외거주 요건</strong>을 먼저 충족해야 합니다.</li>
-          </ul>
-          <div class="score-criteria" style="margin-top:12px;">
-            <strong style="color:#1a5c3a;">[평가 요소]</strong><br>
-            1. 서류심사 : CSCA 성적표, 고교 성적증명서, HSK 성적표, 학업계획서(个人陈述), 추천서<br>
-            2. 필기시험·자체 평가 : 일부 대학 실시 (예: 런민대 4~5월 전문考核, 대학별 상이)<br>
-            3. 면접 : 중국어 구술 능력, 전공 적합성, 학업 의지 (온라인 또는 현장)<br>
-            4. 가산 요소 : 수능·SAT 등 공인시험 성적, 수상·활동 실적, 중국 내 학업 경험<br>
-            ※ 분석 결과는 참고용이며 합격을 보장하지 않습니다.
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -6734,6 +6664,15 @@ function renderHskUnivTable() {
   </div>
 </div>
 
+<div class="ug-overlay" id="univCmpOverlay" onclick="if(event.target===this)closeUnivCompare()">
+  <div class="ug-box" style="max-width:1100px;">
+    <div class="ug-header"><i class="fas fa-balance-scale" style="margin-right:8px;"></i> 대학 비교
+      <button class="ug-close" onclick="closeUnivCompare()" aria-label="닫기"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ug-body" id="univCmpBody" style="padding:0;"></div>
+  </div>
+</div>
+
 <div class="cms-preview-bar" id="cmsPreviewBar">
   <i class="fas fa-eye"></i> 편집 미리보기 중 · 게시 전 변경사항이 이 브라우저에만 보입니다
   <button class="pv-open" onclick="openCms()">CMS 열기</button>
@@ -6900,14 +6839,21 @@ function univKeyword(id) {
 const ROWS_PER_PAGE = 10;
 
 /* ====== 대학 테이블 렌더 ====== */
+let UNIV_PAGE = 1;
 function renderUnivTable(page) {
-  const kw = univKeyword('univSearchInput');
-  const list = univList().filter(d => !kw || (d.ko + d.cn + d.region + d.strength).toLowerCase().includes(kw));
+  UNIV_PAGE = page;
+  renderUnivFilters();
+  const list = univFiltered();
+  const pages = Math.max(1, Math.ceil(list.length / ROWS_PER_PAGE));
+  if (page > pages) page = UNIV_PAGE = pages;
   const start = (page-1)*ROWS_PER_PAGE;
   const rows = list.slice(start, start+ROWS_PER_PAGE);
+  const cmp = univCompareList();
   document.getElementById('univCount').textContent = list.length + '건';
   const body = document.getElementById('univTableBody');
-  body.innerHTML = rows.map(d => `
+  body.innerHTML = rows.map(d => {
+    const m = CSCA_MODE[univCscaMode(d)], on = cmp.includes(d.cn);
+    return `
     <tr>
       <td><div class="univ-name-cell">
         <div class="univ-logo">${esc(d.cn.charAt(0))}</div>
@@ -6915,13 +6861,138 @@ function renderUnivTable(page) {
       </div></td>
       <td><div class="region-cell"><i class="fas fa-map-marker-alt"></i>${esc(d.region)}</div></td>
       <td><span class="tier-badge ${TIER_CLASS[d.tier] || 'tetc'}">${TIER_LABEL[d.tier] || esc(d.tier)}</span></td>
-      <td style="font-size:12px;color:#555;">${esc(d.strength)}</td>
+      <td><span class="csca-badge ${m[1]}">${m[0]}</span></td>
+      <td class="hsk-cell">${esc(univHskShort(d))}</td>
       <td><button class="result-btn" data-link="univ:${esc(d.cn)}">招生简章 확인</button></td>
-      <td><button class="compare-btn">✓ 비교</button></td>
-      <td><button class="star-btn">★</button></td>
-    </tr>`).join('') || '<tr><td colspan="7" style="padding:40px;color:#aaa;">검색 결과가 없습니다.</td></tr>';
-  renderPagination('univPagination', page, Math.max(1, Math.ceil(list.length/ROWS_PER_PAGE)), renderUnivTable);
+      <td><button class="compare-btn${on ? ' on' : ''}" data-cmp-toggle="${esc(d.cn)}">${on ? '✓ 담음' : '+ 비교'}</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="padding:40px;color:#aaa;">조건에 맞는 대학이 없습니다. 조건을 바꾸거나 초기화해 보세요.</td></tr>';
+  renderPagination('univPagination', page, pages, renderUnivTable);
+  renderUnivCompareBox();
 }
+
+/* ====== 대학정보 필터 · 비교 ====== */
+const UF = { region: '', tier: '', csca: '', hsk: '', eng: false };
+const UF_CSCA = [['', '전체'], ['required', '필수'], ['alt', '대체 가능'], ['none', '모집요강 확인']];
+const UF_HSK = [['', '전체'], ['4', '4급 이하'], ['5', '5급'], ['6', '6급'], ['none', '기준 확인']];
+const CSCA_MODE = { required: ['필수', 'must'], alt: ['대체 가능', 'sel'], intl: ['국제성적 중 택1', 'sel'], '': ['모집요강 확인', 'none'] };
+const UNIV_CMP_KEY = 'univ.compare.v1';
+const univReq = u => u.req || {};
+const univCscaMode = u => (CSCA_MODE[univReq(u).csca] ? univReq(u).csca : '');
+function univHskMin(u) {
+  const rules = parseHskRule(univReq(u).hsk);
+  return rules.length ? Math.min(...rules.map(r => r.level)) : 0;
+}
+function univHskShort(u) {
+  const rules = parseHskRule(univReq(u).hsk);
+  if (!rules.length) return '확인';
+  const r = rules.slice().sort((a, b) => a.level - b.level || a.total - b.total)[0];
+  return `${r.level}급 ${r.total}+${r.writing ? ` · 쓰기 ${r.writing}` : ''}`;
+}
+function univEngText(u) {
+  return String(univReq(u).eng || '').split('|').map(x => x.trim()).filter(Boolean).map(x => { const [k, v] = x.split(':'); return `${k.toUpperCase()} ${v}`; }).join(' / ');
+}
+function univAgeText(u) {
+  const m = String(univReq(u).age || '').match(/^\s*(\d*)\s*-\s*(\d*)\s*$/);
+  return m ? `${m[1] ? '만 ' + m[1] + '세' : ''}~${m[2] ? '만 ' + m[2] + '세' : ''}` : '';
+}
+function univFiltered() {
+  const kw = univKeyword('univSearchInput');
+  return univList().filter(d => (!kw || (d.ko + d.cn + d.region + d.strength).toLowerCase().includes(kw))
+    && (!UF.region || d.region === UF.region)
+    && (!UF.tier || d.tier === UF.tier)
+    && (!UF.csca || (UF.csca === 'required' ? univCscaMode(d) === 'required' : UF.csca === 'alt' ? ['alt', 'intl'].includes(univCscaMode(d)) : univCscaMode(d) === ''))
+    && (!UF.hsk || (UF.hsk === 'none' ? !univHskMin(d) : UF.hsk === '4' ? univHskMin(d) && univHskMin(d) <= 4 : univHskMin(d) === +UF.hsk))
+    && (!UF.eng || !!univEngText(d)));
+}
+function renderUnivFilters() {
+  const regions = [...new Set(univList().map(u => u.region).filter(Boolean))];
+  const sel = document.getElementById('ufRegion');
+  if (sel) sel.innerHTML = '<option value="">전체 지역</option>' + regions.map(r => `<option value="${esc(r)}"${UF.region === r ? ' selected' : ''}>${esc(r)}</option>`).join('');
+  const chips = (id, list, key) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = list.map(([v, l]) => `<button class="uf-chip${UF[key] === v ? ' on' : ''}" data-uf="${key}:${v}">${esc(l)}</button>`).join('');
+  };
+  chips('ufTier', [['', '전체']].concat(Object.keys(TIER_LABEL).map(k => [k, TIER_LABEL[k]])), 'tier');
+  chips('ufCsca', UF_CSCA, 'csca');
+  chips('ufHsk', UF_HSK, 'hsk');
+  const eng = document.getElementById('ufEng'); if (eng) eng.checked = UF.eng;
+}
+function univFilterReset() {
+  Object.assign(UF, { region: '', tier: '', csca: '', hsk: '', eng: false });
+  const s = document.getElementById('univSearchInput'); if (s) s.value = '';
+  renderUnivTable(1);
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-uf]');
+  if (c) { const [k, v] = c.dataset.uf.split(':'); UF[k] = v; renderUnivTable(1); return; }
+  const t = e.target.closest('[data-cmp-toggle]');
+  if (t) { univCompareToggle(t.dataset.cmpToggle); return; }
+});
+
+/* 비교함 (이 브라우저에 저장, 최대 3곳) */
+function univCompareList() {
+  try { return (JSON.parse(localStorage.getItem(UNIV_CMP_KEY) || '[]') || []).filter(cn => univByCn(cn)).slice(0, 3); } catch (e) { return []; }
+}
+function univCompareSave(list) { try { localStorage.setItem(UNIV_CMP_KEY, JSON.stringify(list)); } catch (e) { /* 저장 불가 */ } }
+function univCompareToggle(cn) {
+  let list = univCompareList();
+  if (list.includes(cn)) list = list.filter(x => x !== cn);
+  else if (list.length >= 3) { alert('비교는 최대 3곳까지 담을 수 있습니다. 비교함에서 하나를 빼고 다시 담아 주세요.'); return; }
+  else list.push(cn);
+  univCompareSave(list);
+  if (document.getElementById('univOverlay').classList.contains('open')) renderUnivTable(UNIV_PAGE);
+  renderUnivCompareBox();
+  const btn = document.getElementById('ugCmpBtn');
+  if (btn && btn.dataset.cmpToggle === cn) btn.innerHTML = list.includes(cn) ? '<i class="fas fa-check"></i> 비교함에 담음' : '<i class="fas fa-balance-scale"></i> 비교함에 담기';
+}
+function renderUnivCompareBox() {
+  const box = document.getElementById('univCompareBox');
+  if (!box) return;
+  const list = univCompareList();
+  box.innerHTML = list.length ? `<div class="uf-cmp-h"><i class="fas fa-balance-scale"></i> 비교함 ${list.length}/3</div>`
+    + list.map(cn => `<div class="uf-cmp-item">${esc(univKo(cn))}<button data-cmp-toggle="${esc(cn)}" aria-label="빼기"><i class="fas fa-times"></i></button></div>`).join('')
+    + `<button class="uf-cmp-go" onclick="openUnivCompare()"${list.length < 2 ? ' disabled' : ''}>비교하기</button>`
+    + (list.length < 2 ? '<div class="uf-cmp-note">2곳 이상 담으면 비교할 수 있습니다.</div>' : '') : '';
+}
+function openUnivCompare() {
+  const list = univCompareList().map(univByCn).filter(Boolean);
+  if (list.length < 2) return;
+  const cell = v => v ? escBr(v) : '<span class="ug-empty">-</span>';
+  const rows = [
+    ['지역 · 구분', u => `${esc(u.region)} · <span class="tier-badge ${TIER_CLASS[u.tier] || 'tetc'}">${TIER_LABEL[u.tier] || esc(u.tier)}</span>`],
+    ['강점 분야', u => cell(u.strength)],
+    ['접수 기간', u => cell((u.guide || {}).period)],
+    ['어학 기준', u => cell((u.guide || {}).lang)],
+    ['HSK (점검 기준)', u => { const r = parseHskRule(univReq(u).hsk); return r.length ? esc(hskRuleText(r)) + (univReq(u).hskHum ? `<br><small>인문 계열: ${esc(hskRuleText(parseHskRule(univReq(u).hskHum)))}</small>` : '') : cell(''); }],
+    ['영어 授课', u => cell(univEngText(u))],
+    ['CSCA', u => { const m = CSCA_MODE[univCscaMode(u)]; return `<span class="csca-badge ${m[1]}">${m[0]}</span><br>${cell((u.guide || {}).csca)}`; }],
+    ['선발 방식', u => cell((u.guide || {}).selection)],
+    ['지원 연령', u => cell(univAgeText(u) || (u.guide || {}).age)],
+    ['신청비 · 학비', u => cell([(u.guide || {}).fee, (u.guide || {}).tuition].filter(Boolean).join('\n'))],
+    ['기숙사 · 장학금', u => cell([(u.info || {}).dorm, (u.info || {}).scholarship].filter(Boolean).join('\n'))],
+  ];
+  document.getElementById('univCmpBody').innerHTML = `<div style="overflow-x:auto;"><table class="uc-table"><thead><tr><th></th>${list.map(u => `<th>${esc(u.ko)}<small>${esc(u.cn)}</small></th>`).join('')}</tr></thead><tbody>`
+    + rows.map(([label, f]) => `<tr><th>${label}</th>${list.map(u => `<td>${f(u)}</td>`).join('')}</tr>`).join('')
+    + `<tr><th>모집요강</th>${list.map(u => `<td><button class="result-btn" data-link="univ:${esc(u.cn)}">招生简章 요약</button></td>`).join('')}</tr></tbody></table></div>`
+    + `<div class="uc-actions"><button class="cg-btn solid" onclick="univCompareToScore()"><i class="fas fa-clipboard-check"></i> 이 대학들로 내 성적 점검하기</button><button class="cg-btn" onclick="closeUnivCompare()">닫기</button></div>`
+    + `<div class="ug-notice" style="margin:0 20px 18px;">${escBr((SITE.settings || {}).guideNotice || '')}</div>`;
+  document.getElementById('univCmpOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeUnivCompare() {
+  document.getElementById('univCmpOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+/* 성적입력 페이지의 "대학별 요건 점검" 목표 대학으로 보내기 */
+function univCompareToScore() {
+  const list = univCompareList();
+  SCORE.basic.targets = [...new Set(list.concat(SCORE.basic.targets || []))];
+  scoreSave();
+  closeUnivCompare();
+  openPageAt('gradeOverlay', 'sc-result');
+}
+
 
 /* ====== 학과 테이블 렌더 ====== */
 function renderDeptTable(page) {
@@ -7164,6 +7235,8 @@ function setSiteContent(content) {
 }
 
 /* ====== 링크 실행 : page:ID#섹션 · modal:이름 · univ:대학中文명 · URL ====== */
+/* 없어진 페이지로 가는 예전 링크는 대신할 곳으로 */
+const LEGACY_PAGES = new Map([['univGradeOverlay', 'gradeOverlay#sc-result']]);
 function runLink(link) {
   link = String(link || '').trim();
   if (!link) return;
@@ -7180,7 +7253,7 @@ function runLink(link) {
     else if (name === 'menu') toggleMenu();
     return;
   }
-  const [id, section] = arg.split('#');
+  const [id, section] = (LEGACY_PAGES.get(arg) || arg).split('#');
   if (!document.getElementById(id)) return;
   if (id === 'studyOverlay') { openStudy(section || ''); return; }     // 학습센터는 첫 화면 · 과목 탭 · 과목 화면으로
   if (section) openPageAt(id, section); else openPage(id);
@@ -7215,7 +7288,14 @@ function openUnivGuide(cn) {
     .filter(([k]) => gd[k])
     .map(([k, label, icon]) => `<a class="ug-link${k === 'brochure' ? ' primary' : ''}" href="${esc(gd[k])}" target="_blank" rel="noopener"><i class="fas ${icon}"></i> ${label}</a>`).join('');
   const adm = siteList('admissions').find(a => a.univ === cn);
-  const rows = GUIDE_FIELDS.map(([k, label, icon]) => `<tr><th><i class="fas ${icon}"></i> ${label}</th><td>${gd[k] ? escBr(gd[k]) : '<span class="ug-empty">모집요강 원문에서 확인하세요</span>'}</td></tr>`).join('');
+  const info = u.info || {};
+  const rows = GUIDE_FIELDS.map(([k, label, icon]) => `<tr><th><i class="fas ${icon}"></i> ${label}</th><td>${gd[k] ? escBr(gd[k]) : '<span class="ug-empty">모집요강 원문에서 확인하세요</span>'}</td></tr>`).join('')
+    + [['dorm', '기숙사', 'fa-bed'], ['scholarship', '장학금', 'fa-award']].filter(([k]) => info[k]).map(([k, label, icon]) => `<tr><th><i class="fas ${icon}"></i> ${label}</th><td>${escBr(info[k])}</td></tr>`).join('');
+  const v = studyVideo(info.video);
+  const video = !v ? '' : v.embed ? `<div class="ug-video"><iframe src="${esc(v.embed)}" title="${esc(u.ko)} 소개 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`
+    : `<div class="ug-video"><video src="${esc(v.file)}" controls preload="metadata" style="width:100%;display:block;"></video></div>`;
+  const depts = deptList().filter(d => d.univ === cn);
+  const onCmp = univCompareList().includes(cn);
   document.getElementById('univGuideBody').innerHTML = `
     <div class="ug-head">
       <div class="univ-logo ug-logo">${esc(u.cn.charAt(0))}</div>
@@ -7225,16 +7305,30 @@ function openUnivGuide(cn) {
           <span><i class="fas fa-map-marker-alt"></i> ${esc(u.region)}</span><span>${esc(u.strength)}</span>${adm ? `<span>${esc(adm.course)} · ${esc(adm.method)}</span>` : ''}</div>
       </div>
     </div>
-    ${links ? `<div class="ug-links">${links}</div>` : ''}
+    ${info.photo ? `<img class="ug-photo" src="${esc(info.photo)}" alt="${esc(u.ko)}">` : ''}
+    ${info.intro ? `<p class="ug-intro">${escBr(info.intro)}</p>` : ''}
+    ${video}
+    <div class="ug-links">${links}
+      <button class="ug-link ug-cmp-btn" id="ugCmpBtn" data-cmp-toggle="${esc(cn)}">${onCmp ? '<i class="fas fa-check"></i> 비교함에 담음' : '<i class="fas fa-balance-scale"></i> 비교함에 담기'}</button>
+      <button class="ug-link" onclick="univToScore('${esc(cn)}')"><i class="fas fa-clipboard-check"></i> 내 성적으로 점검</button>
+    </div>
     <table class="ug-table">${rows}</table>
+    ${depts.length ? `<div class="ug-sub" style="margin-top:18px;"><i class="fas fa-book-open" style="color:#2db4a8;"></i> 이 사이트에 등록된 전공 ${depts.length}개</div><div class="ug-depts">${depts.map(d => `<span title="${esc(d.cn)}">${esc(d.ko)}${d.lang === '영어' ? ' · 영어' : ''}</span>`).join('')}</div>` : ''}
     <div class="ug-basis"><i class="fas fa-clock"></i> ${escBr(st.guideBasis || '')}</div>
     <div class="ug-notice">${escBr(st.guideNotice || '')}</div>`;
   document.getElementById('univGuideOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+function univToScore(cn) {
+  if (!SCORE.basic.targets.includes(cn)) SCORE.basic.targets = SCORE.basic.targets.concat(cn);
+  scoreSave();
+  closeUnivGuide();
+  closeUnivCompare();
+  openPageAt('gradeOverlay', 'sc-result');
+}
 function closeUnivGuide() {
   document.getElementById('univGuideOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  if (!document.getElementById('univCmpOverlay').classList.contains('open')) document.body.style.overflow = '';
 }
 
 /* ====== CMS (메뉴편집) : 필요할 때만 불러옴 ====== */
@@ -7277,7 +7371,7 @@ function renderPagination(containerId, current, total, callback) {
 }
 
 /* ====== 페이지 전환 헬퍼 ====== */
-const ALL_PAGES = ['univOverlay','deptOverlay','admOverlay','gradeOverlay','dataOverlay','compOverlay','consultOverlay','univGradeOverlay','loginOverlay','cscaOverlay','admGuideOverlay','customOverlay','studyOverlay'];
+const ALL_PAGES = ['univOverlay','deptOverlay','admOverlay','gradeOverlay','dataOverlay','compOverlay','consultOverlay','loginOverlay','cscaOverlay','admGuideOverlay','customOverlay','studyOverlay'];
 
 function showPage(id) {
   document.getElementById('mainWrap').style.display = 'none';
