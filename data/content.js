@@ -2624,6 +2624,120 @@ window.SITE_CONTENT = {
    "explain": "주말(토·일)에는 오후 5시까지만 엽니다. 토요일 오후 6시에는 이미 문을 닫았습니다(已经关门了). 평일 운영 시간(밤 10시)과 헷갈리지 않도록 조건을 끝까지 읽으세요."
   }
  ],
+ "scholarships": [
+  {
+   "enabled": true,
+   "name": "중국정부장학금 A형",
+   "cn": "国别双边项目",
+   "type": "csc",
+   "route": "embassy",
+   "cover": "",
+   "csca": "required",
+   "univ": "",
+   "who": "국가 간 교류 프로그램 · 자국 파견기관이 선발·추천",
+   "benefit": "",
+   "period": "",
+   "apply": "각국 파견기관(대사관 등)을 통해 신청 · Campus China에서 신청서 작성",
+   "link": "https://www.campuschina.org/",
+   "note": "학부 지원자는 CSCA 수학 + 전문 중국어 성적이 필요합니다."
+  },
+  {
+   "enabled": true,
+   "name": "중국정부장학금 B형",
+   "cn": "中国高校自主招生项目",
+   "type": "csc",
+   "route": "univ",
+   "cover": "",
+   "csca": "required",
+   "univ": "",
+   "who": "중국정부장학금 B형을 모집하는 지정 대학 지원자",
+   "benefit": "",
+   "period": "",
+   "apply": "지정된 중국 대학에 직접 신청 (대학 추천 프로그램) · 대학별 모집 공지와 마감일 확인 필수",
+   "link": "https://www.campuschina.org/",
+   "note": "학부 모집 여부는 대학마다 다릅니다. 지원 대학의 유학생 입학처 공지를 확인하세요."
+  },
+  {
+   "enabled": true,
+   "name": "상하이시 정부장학금",
+   "cn": "上海市外国留学生政府奖学金",
+   "type": "local",
+   "route": "univ",
+   "cover": "",
+   "csca": "",
+   "univ": "同济大学",
+   "who": "상하이 소재 대학 유학생 지원자",
+   "benefit": "",
+   "period": "퉁지대학교 2026.01.10 ~ 03.20 (자비 · 상하이시 정부장학금 · 우수 장학금 같은 기간)",
+   "apply": "대학 유학생 입학 지원과 함께 신청",
+   "link": "https://study.tongji.edu.cn/info/1013/1183.htm",
+   "note": "다른 상하이 소재 대학도 모집요강에서 신청 기간을 확인하세요."
+  },
+  {
+   "enabled": true,
+   "name": "퉁지대학교 우수 장학금",
+   "cn": "",
+   "type": "univ",
+   "route": "univ",
+   "cover": "",
+   "csca": "",
+   "univ": "同济大学",
+   "who": "퉁지대학교 학부 유학생 지원자",
+   "benefit": "",
+   "period": "2026.01.10 ~ 03.20",
+   "apply": "입학 지원과 함께 신청",
+   "link": "https://study.tongji.edu.cn/info/1013/1183.htm",
+   "note": ""
+  },
+  {
+   "enabled": true,
+   "name": "톈진대학교 장학금",
+   "cn": "",
+   "type": "univ",
+   "route": "univ",
+   "cover": "",
+   "csca": "",
+   "univ": "天津大学",
+   "who": "톈진대학교 학부 유학생 지원자",
+   "benefit": "",
+   "period": "장학금 신청 마감 2026.04.01 (자비 지원은 모집요강 확인)",
+   "apply": "유학생 입학처 온라인 지원",
+   "link": "http://sie.tju.edu.cn",
+   "note": ""
+  },
+  {
+   "enabled": true,
+   "name": "산둥대학교 우수 국제학생 장학금",
+   "cn": "",
+   "type": "univ",
+   "route": "univ",
+   "cover": "",
+   "csca": "",
+   "univ": "山东大学",
+   "who": "산둥대학교 학부 유학생 지원자",
+   "benefit": "",
+   "period": "~ 2026.04.01",
+   "apply": "온라인 신청 (종이 서류 우편 제출 불필요)",
+   "link": "https://istudy.sdu.edu.cn/info/1282/3968.htm",
+   "note": ""
+  },
+  {
+   "enabled": true,
+   "name": "상하이재경대학교 장학금",
+   "cn": "",
+   "type": "univ",
+   "route": "univ",
+   "cover": "",
+   "csca": "",
+   "univ": "上海财经大学",
+   "who": "상하이재경대학교 학부 유학생 지원자",
+   "benefit": "",
+   "period": "2단계(장학금) 2026.04.01 ~ 04.30 · 자비는 3단계 2026.05.01 ~ 05.31",
+   "apply": "단계별 온라인 지원 · 문의 ices@sufe.edu.cn",
+   "link": "https://intlstu.sufe.edu.cn/ch/f8/21/c12480a260129/page.htm",
+   "note": ""
+  }
+ ],
  "blocks": {},
  "navItems": [
   {
@@ -2813,6 +2927,11 @@ window.SITE_CONTENT = {
     {
      "text": "장학금 안내",
      "link": "page:admGuideOverlay#ag-scholar",
+     "wide": false
+    },
+    {
+     "text": "장학금 찾기",
+     "link": "page:admGuideOverlay#ag-scholar-find",
      "wide": false
     }
    ]

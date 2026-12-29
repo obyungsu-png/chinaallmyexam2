@@ -90,7 +90,7 @@
     ['page:studyOverlay', 'CSCA·HSK 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#hsk', '학습센터 · HSK'], ['page:studyOverlay#mock', 'CSCA 모의고사'],
     ['page:cscaOverlay', 'CSCA 시험 안내'], ['page:admGuideOverlay', '입시 핵심가이드'], ['page:admGuideOverlay#ag-schedule', '전형일정'],
     ['page:admGuideOverlay#ag-lang', '어학 기준'], ['page:admGuideOverlay#ag-nation', '국적 심사'], ['page:admGuideOverlay#ag-sites', '공식 사이트 모음'],
-    ['page:admGuideOverlay#ag-scholar', '장학금'], ['page:univOverlay', '대학정보'], ['page:deptOverlay', '학과정보'], ['page:admOverlay', '전형정보'],
+    ['page:admGuideOverlay#ag-scholar', '장학금'], ['page:admGuideOverlay#ag-scholar-find', '장학금 찾기'], ['page:univOverlay', '대학정보'], ['page:deptOverlay', '학과정보'], ['page:admOverlay', '전형정보'],
     ['page:gradeOverlay', '성적입력'], ['page:gradeOverlay#sc-result', '대학별 요건 점검'], ['page:dataOverlay', '유학자료실'], ['page:compOverlay', '서류·면접 상담'],
     ['page:consultOverlay', '온라인 유학상담'], ['page:loginOverlay', '로그인'], ['page:admGuideOverlay#ag-top', '명문대 전형 비교'], ['home:', '홈'],
   ];
@@ -229,6 +229,26 @@
         { path: 'lang', label: '어학기준', type: 'textarea', rows: 2 },
         { path: 'langEn', label: '영어 성적 기준 (파란 배지)', type: 'checkbox' },
         { path: 'period', label: '원서접수', type: 'text' },
+      ] },
+    { id: 'scholarships', key: 'scholarships', type: 'list', label: '장학금', icon: 'fa-award',
+      help: '입시가이드 "장학금 찾기"의 카드입니다. 금액·인원·마감은 공식 공지에서 확인한 것만 적고, 모르면 비워 두세요(사이트에 "공식 공지 확인"으로 보입니다). 대학을 고르면 카드에 모집요강 버튼이 생기고, 학생이 고른 목표 대학 기준으로 걸러 볼 수 있습니다.',
+      title: x => x.name, sub: x => shown(x) + ({ csc: '중국정부', local: '지방정부', univ: '대학', etc: '기타' }[x.type] || '') + (x.univ ? ' · ' + x.univ : ''),
+      create: () => ({ enabled: true, name: '새 장학금', cn: '', type: 'univ', route: 'univ', cover: '', csca: '', univ: '', who: '', benefit: '', period: '', apply: '', link: '', note: '' }),
+      fields: [
+        { path: 'enabled', label: '공개', type: 'checkbox' },
+        { path: 'name', label: '장학금 이름', type: 'text' },
+        { path: 'cn', label: '中文 이름 (선택)', type: 'text' },
+        { path: 'type', label: '주는 곳', type: 'select', options: [['csc', '중국정부 (CSC)'], ['local', '지방정부'], ['univ', '대학'], ['etc', '기타']] },
+        { path: 'route', label: '신청 경로', type: 'select', options: [['univ', '대학에 직접'], ['embassy', '대사관·파견기관 경유'], ['etc', '기타'], ['', '표시 안 함']] },
+        { path: 'cover', label: '지원 범위', type: 'select', options: [['', '모름 (표시 안 함)'], ['full', '전액'], ['partial', '일부'], ['check', '공지 확인']], hint: '하나라도 전액/일부를 고르면 사이트에 "지원 범위" 필터가 나타납니다.' },
+        { path: 'csca', label: 'CSCA', type: 'select', options: [['', '표시 안 함'], ['required', 'CSCA 필수'], ['none', 'CSCA 불필요']] },
+        { path: 'univ', label: '대학 (특정 대학 장학금일 때)', type: 'univ' },
+        { path: 'who', label: '대상', type: 'textarea', rows: 2 },
+        { path: 'benefit', label: '혜택', type: 'textarea', rows: 2, hint: '예: 학비 전액 · 기숙사 · 생활비 (공식 공지 기준)' },
+        { path: 'period', label: '신청 시기', type: 'textarea', rows: 2 },
+        { path: 'apply', label: '신청 방법', type: 'textarea', rows: 2 },
+        { path: 'link', label: '공식 안내 링크', type: 'link' },
+        { path: 'note', label: '참고', type: 'textarea', rows: 2 },
       ] },
     { id: 'resources', key: 'resources', type: 'list', label: '유학자료실', icon: 'fa-database',
       help: '유학자료실 카드입니다. 파일을 올리면 카드의 파일 이름을 눌러 받을 수 있습니다.',
@@ -456,7 +476,7 @@
     ['CSCA·HSK 학습센터', ['courses', 'study', 'tests', 'questions']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],
-    ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'resources']],
+    ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'scholarships', 'resources']],
     ['페이지 · 문구', ['blocks', 'pages', 'settings']],
     ['파일 · 게시', ['media', 'github']],
   ];
@@ -1080,6 +1100,7 @@
     });
     (content.admissions || []).forEach(a => { if (!cns.has(a.univ)) problems.push(`전형정보 "${a.univ || '(대학 미선택)'} · ${a.course}"의 대학을 찾을 수 없습니다.`); });
     (content.depts || []).forEach(d => { if (!cns.has(d.univ)) problems.push(`학과정보 "${d.ko}"의 대학을 찾을 수 없습니다.`); });
+    (content.scholarships || []).forEach(x => { if (x.univ && !cns.has(x.univ)) problems.push(`장학금 "${x.name}"의 대학(${x.univ})을 찾을 수 없습니다.`); });
     const courseIds = new Set((content.courses || []).map(c => c.id));
     const testIds = new Set((content.tests || []).map(t => t.id));
     (content.tests || []).forEach(t => { if (!courseIds.has(t.cat)) problems.push(`모의고사 "${t.title}"의 과목(${t.cat || '없음'})을 찾을 수 없습니다.`); });

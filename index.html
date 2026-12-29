@@ -3088,6 +3088,7 @@ function scoreRecalc() {
         <a href="#" onclick="scrollToSection('ag-schedule');return false;"><i class="fas fa-calendar-alt"></i> 지원 일정</a>
         <a href="#" onclick="scrollToSection('ag-sites');return false;"><i class="fas fa-globe"></i> 공식 사이트·플랫폼</a>
         <a href="#" onclick="scrollToSection('ag-scholar');return false;"><i class="fas fa-award"></i> 장학금</a>
+        <a href="#" onclick="scrollToSection('ag-scholar-find');return false;"><i class="fas fa-search-dollar"></i> 장학금 찾기</a>
         <a href="#" onclick="scrollToSection('ag-tips');return false;"><i class="fas fa-lightbulb"></i> 실전 조언</a>
       </div>
       <button class="bookmark-btn" onclick="openPage('cscaOverlay')">CSCA 시험 안내</button>
@@ -3328,6 +3329,20 @@ function scoreRecalc() {
         <div class="cg-note">※ 중국정부장학금으로 학부에 지원하려면 CSCA 성적이 반드시 필요합니다. 장학금 종류와 신청 절차는 campuschina.org에서 미리 파악해 두세요.</div>
       </div>
 
+      <div class="cg-section" id="ag-scholar-find">
+        <div class="cg-section-title"><i class="fas fa-search-dollar"></i> 장학금 찾기 <span class="cn">奖学金查询</span></div>
+        <div class="sf-filters">
+          <input type="text" id="sfSearch" class="sf-search" placeholder="장학금·대학 이름" oninput="SF.q = this.value.trim().toLowerCase(); renderScholarFinder()">
+          <div class="sf-row"><span class="sf-label">주는 곳</span><div class="uf-chips" id="sfType"></div></div>
+          <div class="sf-row"><span class="sf-label">신청 경로</span><div class="uf-chips" id="sfRoute"></div></div>
+          <div class="sf-row" id="sfCoverRow"><span class="sf-label">지원 범위</span><div class="uf-chips" id="sfCover"></div></div>
+          <label class="uf-check sf-mine"><input type="checkbox" id="sfMine" onchange="SF.mine = this.checked; renderScholarFinder()"> <span id="sfMineText">내 목표 대학 장학금만</span></label>
+        </div>
+        <div class="sf-count" id="sfCount"></div>
+        <div class="sf-list" id="sfList"></div>
+        <div class="cg-note">※ 금액·인원·마감은 해마다 바뀝니다. 신청 전 반드시 각 장학금의 공식 공지와 대학 모집요강 원문을 확인하세요. 중국정부장학금으로 학부에 지원하면 CSCA 성적이 필요합니다.</div>
+      </div>
+
       <div class="cg-section" id="ag-tips" data-cms-block="ag-tips" data-cms-label="입시가이드 · 실전 조언">
         <div class="cg-section-title"><i class="fas fa-lightbulb"></i> 한국 학생을 위한 실전 조언</div>
         <div class="cg-cards">
@@ -3353,6 +3368,39 @@ function scoreRecalc() {
   </div>
 </div>
 
+
+<style>
+/* 장학금 찾기 */
+.sf-filters { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; display: grid; gap: 12px; margin-bottom: 14px; }
+.sf-search { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; background: #fafafa; }
+.sf-row { display: flex; gap: 10px; align-items: flex-start; }
+.sf-label { flex: 0 0 64px; font-size: 12px; font-weight: 700; color: #455a64; padding-top: 6px; }
+.sf-mine { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #37474f; cursor: pointer; }
+.sf-mine input { accent-color: #2db4a8; width: 16px; height: 16px; }
+.sf-mine.off { color: #90a4ae; cursor: default; }
+.sf-count { font-size: 13px; color: #546e7a; margin-bottom: 10px; }
+.sf-count strong { color: #2db4a8; }
+.sf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.sf-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.sf-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sf-type { font-size: 11px; font-weight: 800; border-radius: 10px; padding: 2px 9px; }
+.sf-type.csc { background: #ffebee; color: #c62828; }
+.sf-type.local { background: #e8f5e9; color: #2e7d32; }
+.sf-type.univ { background: #e3f2fd; color: #1565c0; }
+.sf-type.etc { background: #f3e5f5; color: #6a1b9a; }
+.sf-route { font-size: 11px; color: #607d8b; background: #eceff1; border-radius: 10px; padding: 2px 9px; }
+.sf-name { font-size: 15px; font-weight: 800; color: #222; line-height: 1.4; }
+.sf-name small { display: block; font-size: 12px; color: #888; font-weight: 500; font-family: 'Noto Sans SC', sans-serif; }
+.sf-dl { display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; font-size: 12.5px; line-height: 1.6; margin: 0; }
+.sf-dl dt { color: #00796b; font-weight: 700; }
+.sf-dl dd { margin: 0; color: #37474f; }
+.sf-dl .ug-empty { color: #a0a0a0; }
+.sf-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.sf-actions a, .sf-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid #2db4a8; border-radius: 16px; background: #fff; color: #2db4a8; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.sf-actions a:hover, .sf-actions button:hover { background: #2db4a8; color: #fff; }
+.sf-empty { grid-column: 1 / -1; padding: 30px; text-align: center; color: #999; background: #fff; border: 1px dashed #ccc; border-radius: 10px; font-size: 13px; }
+@media (max-width: 760px) { .sf-list { grid-template-columns: 1fr; } .sf-row { flex-direction: column; gap: 6px; } .sf-label { padding-top: 0; } }
+</style>
 
 <!-- ===== CSCA·HSK 학습센터 : 첫 화면(다섯 가지 구성 · 과목 찾기) + 과목 화면(단원·주제 · 다섯 가지 탭) + AI 튜터 ===== -->
 <style>
@@ -6778,7 +6826,7 @@ document.write('<script src="data/content.js?v=' + Math.floor(Date.now() / 60000
 /* ====== 사이트 콘텐츠 : data/content.js (CMS 임시저장본이 있으면 미리보기로 표시) ====== */
 const CMS_DRAFT_KEY = 'cms.draft.v1';
 const CMS_PREVIEW_KEY = 'cms.preview';
-const CMS_ASSET_VERSION = '20260927';
+const CMS_ASSET_VERSION = '20261229';
 
 function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
@@ -7226,6 +7274,7 @@ function renderSite() {
   if (document.getElementById('studyOverlay').classList.contains('open')) renderStudyPage();
   renderStudyHome();
   renderHskUnivTable();
+  renderScholarFinder();
   updatePreviewBar();
 }
 function setSiteContent(content) {
@@ -7331,6 +7380,59 @@ function closeUnivGuide() {
   if (!document.getElementById('univCmpOverlay').classList.contains('open')) document.body.style.overflow = '';
 }
 
+/* ====== 장학금 찾기 (SITE.scholarships · CMS "장학금") ====== */
+const SF = { q: '', type: '', route: '', cover: '', mine: false };
+const SF_TYPE = [['', '전체'], ['csc', '중국정부'], ['local', '지방정부'], ['univ', '대학'], ['etc', '기타']];
+const SF_ROUTE = [['', '전체'], ['embassy', '대사관·파견기관 경유'], ['univ', '대학에 직접'], ['etc', '기타']];
+const SF_COVER = [['', '전체'], ['full', '전액'], ['partial', '일부'], ['check', '공지 확인']];
+const sfLabel = (list, v) => (list.find(x => x[0] === v) || ['', ''])[1];
+const scholarList = () => siteList('scholarships').filter(x => x && x.enabled !== false && x.name);
+function renderScholarFinder() {
+  const box = document.getElementById('sfList');
+  if (!box) return;
+  const all = scholarList();
+  const chips = (id, list, key) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = list.map(([v, l]) => `<button class="uf-chip${SF[key] === v ? ' on' : ''}" data-sf="${key}:${v}">${esc(l)}</button>`).join('');
+  };
+  chips('sfType', SF_TYPE.filter(([v]) => !v || all.some(x => x.type === v)), 'type');
+  chips('sfRoute', SF_ROUTE.filter(([v]) => !v || all.some(x => x.route === v)), 'route');
+  const hasCover = all.some(x => x.cover && x.cover !== 'check');
+  document.getElementById('sfCoverRow').style.display = hasCover ? '' : 'none';
+  if (hasCover) chips('sfCover', SF_COVER, 'cover');
+  const targets = new Set((SCORE.basic && SCORE.basic.targets) || []);
+  const mine = document.getElementById('sfMine');
+  mine.disabled = !targets.size;
+  if (!targets.size) SF.mine = false;
+  mine.checked = SF.mine;
+  mine.closest('label').classList.toggle('off', !targets.size);
+  document.getElementById('sfMineText').textContent = targets.size
+    ? `내 목표 대학(${targets.size}곳) 장학금 + 공통 장학금만` : '내 목표 대학 장학금만 (성적입력에서 목표 대학을 고르면 켤 수 있어요)';
+  const list = all.filter(x => (!SF.type || x.type === SF.type)
+    && (!SF.route || x.route === SF.route)
+    && (!SF.cover || (x.cover || 'check') === SF.cover)
+    && (!SF.mine || !x.univ || targets.has(x.univ))
+    && (!SF.q || [x.name, x.cn, x.univ, x.univ ? univKo(x.univ) : '', x.who, x.benefit].join(' ').toLowerCase().includes(SF.q)));
+  document.getElementById('sfCount').innerHTML = `장학금 <strong>${list.length}</strong>개${list.length !== all.length ? ` / 전체 ${all.length}개` : ''}`;
+  const row = (label, v, empty) => v ? `<dt>${label}</dt><dd>${escBr(v)}</dd>` : empty ? `<dt>${label}</dt><dd class="ug-empty">${empty}</dd>` : '';
+  box.innerHTML = list.map(x => {
+    const csca = x.csca === 'required' ? '<span class="csca-badge must">CSCA 필수</span>' : x.csca === 'none' ? '<span class="csca-badge none">CSCA 불필요</span>' : '';
+    const cover = x.cover === 'full' ? '<span class="csca-badge sel">전액</span>' : x.cover === 'partial' ? '<span class="csca-badge sel">일부</span>' : '';
+    return `<div class="sf-card">
+      <div class="sf-top"><span class="sf-type ${esc(x.type || 'etc')}">${esc(sfLabel(SF_TYPE, x.type || 'etc'))}</span>${x.route ? `<span class="sf-route">${esc(sfLabel(SF_ROUTE, x.route))}</span>` : ''}${cover}${csca}</div>
+      <div class="sf-name">${esc(x.name)}${x.cn ? `<small>${esc(x.cn)}</small>` : ''}</div>
+      <dl class="sf-dl">${row('대학', x.univ ? univKo(x.univ) : '')}${row('대상', x.who)}${row('혜택', x.benefit, '지원 항목·금액은 공식 공지 확인')}${row('신청 시기', x.period, '공식 공지 확인')}${row('신청 방법', x.apply)}${row('참고', x.note)}</dl>
+      <div class="sf-actions">${x.link ? (isSiteLink(x.link) ? `<button data-link="${esc(x.link)}"><i class="fas fa-arrow-right"></i> 안내 보기</button>` : `<a href="${esc(x.link)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> 공식 안내</a>`) : ''}${x.univ && univByCn(x.univ) ? `<button data-link="univ:${esc(x.univ)}"><i class="fas fa-file-alt"></i> 모집요강</button>` : ''}</div>
+    </div>`;
+  }).join('') || '<div class="sf-empty">조건에 맞는 장학금이 없습니다. 조건을 바꿔 보세요.</div>';
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-sf]');
+  if (!c) return;
+  const [k, v] = c.dataset.sf.split(':');
+  SF[k] = v; renderScholarFinder();
+});
+
 /* ====== CMS (메뉴편집) : 필요할 때만 불러옴 ====== */
 function openCms() {
   if (window.CMS) { window.CMS.open(); return; }
@@ -7399,6 +7501,7 @@ function openPage(id) {
   if(id==='cscaOverlay') updateCscaFinder();
   if(id==='gradeOverlay') renderScorePage();
   if(id==='studyOverlay') renderStudyPage();
+  if(id==='admGuideOverlay') renderScholarFinder();
 }
 
 /* 페이지를 연 뒤 특정 섹션으로 이동 */
@@ -7415,7 +7518,7 @@ function scrollToSection(sectionId) {
 const SEARCH_ROUTES = [
   { re: /강의|인강|기출|모의|문제|교재|학습/i, go: () => openStudy('') },
   { re: /csca|수학|물리|화학|전문\s*중국어|专业中文/i, go: () => openPage('cscaOverlay') },
-  { re: /장학|csc|campus|奖学金/i, go: () => openPageAt('admGuideOverlay', 'ag-scholar') },
+  { re: /장학|csc|campus|奖学金/i, go: () => openPageAt('admGuideOverlay', 'ag-scholar-find') },
   { re: /국적|거주|退籍|户口/i, go: () => openPageAt('admGuideOverlay', 'ag-nation') },
   { re: /일정|마감|접수/i, go: () => openPageAt('admGuideOverlay', 'ag-schedule') },
   { re: /hsk|ielts|toefl|어학/i, go: () => openPageAt('admGuideOverlay', 'ag-lang') },
