@@ -2476,9 +2476,8 @@ function scoreSchoolStats() {
 /* CSCA 필요 과목 (CSCA 과목 찾기와 같은 규칙) */
 function scoreCscaNeeds() {
   const { lang, field } = SCORE.basic;
-  const hsk4 = SCORE.hsk.sys === '2.0' && num(SCORE.hsk.level) >= 4 && num(SCORE.hsk.total) >= 180;
   const needs = [{ key: 'math', name: '수학' }];
-  if (lang === 'zh' && !(field === 'chn' && hsk4)) needs.push({ key: 'chn', name: field === 'sci' ? '전문 중국어(이과)' : '전문 중국어(문과)' });
+  if (lang === 'zh') needs.push({ key: 'chn', name: field === 'sci' ? '전문 중국어(이과)' : '전문 중국어(문과)' });
   if (field === 'sci') needs.push({ key: 'physchem', name: '물리 또는 화학' });
   return needs;
 }
@@ -2588,7 +2587,7 @@ function scoreRecalc() {
   // CSCA 필요 과목
   const needs = scoreCscaNeeds();
   document.getElementById('scoreCscaNeed').innerHTML = `내 수업언어·계열 기준 CSCA 과목: ${needs.map(n => `<span class="sc-need${scoreCscaHas(n.key) ? '' : ' opt'}">${n.name}${scoreCscaHas(n.key) ? ' ✓' : ''}</span>`).join('')}`
-    + ` <span style="font-size:11px;color:#888;">(최종 과목은 대학·전공별 CSCA 과목표 기준)</span>`;
+    + ` <span style="font-size:11px;color:#888;">(중국정부장학금 지원자는 수업언어와 관계없이 전문 중국어도 필수 · 최종 과목은 대학·전공별 CSCA 과목표 기준)</span>`;
   // 대학별 점검
   const targets = SCORE.basic.targets.map(scoreUniv).filter(Boolean);
   const res = document.getElementById('scoreResult');
@@ -2948,6 +2947,11 @@ function scoreRecalc() {
     <div class="info-filter">
       <div class="cg-finder">
         <div class="cg-finder-title"><i class="fas fa-search"></i> 내 CSCA 응시과목 찾기</div>
+        <label for="cscaType">지원 유형</label>
+        <select id="cscaType" onchange="updateCscaFinder()">
+          <option value="self">자비(일반) 지원</option>
+          <option value="csc">중국정부장학금(CSC) 지원</option>
+        </select>
         <label for="cscaLang">수업언어</label>
         <select id="cscaLang" onchange="updateCscaFinder()">
           <option value="zh">중국어 授课</option>
@@ -2959,7 +2963,6 @@ function scoreRecalc() {
           <option value="sci">이공·농학·의학</option>
           <option value="chn">한어언(중국어) 계열 전공</option>
         </select>
-        <label class="cg-check"><input type="checkbox" id="cscaHsk4" onchange="updateCscaFinder()"> 유효한 HSK 4급 이상 보유</label>
         <div class="cg-finder-result" id="cscaFinderResult"></div>
       </div>
       <button class="bookmark-btn" onclick="window.open('https://www.csca.cn','_blank')">CSCA 공식 사이트 (csca.cn) <i class="fas fa-external-link-alt" style="font-size:11px;"></i></button>
@@ -2967,33 +2970,35 @@ function scoreRecalc() {
         <div class="cg-nav-title">바로가기</div>
         <a href="#" onclick="scrollToSection('csca-about');return false;"><i class="fas fa-info-circle"></i> 시험 개요</a>
         <a href="#" onclick="scrollToSection('csca-subjects');return false;"><i class="fas fa-list-ol"></i> 시험 과목</a>
-        <a href="#" onclick="scrollToSection('csca-exempt');return false;"><i class="fas fa-user-check"></i> 면제 기준</a>
-        <a href="#" onclick="scrollToSection('csca-apply');return false;"><i class="fas fa-calendar-alt"></i> 일정·응시료·접수</a>
-        <a href="#" onclick="scrollToSection('csca-prep');return false;"><i class="fas fa-pencil-alt"></i> 준비 전략</a>
+        <a href="#" onclick="scrollToSection('csca-exempt');return false;"><i class="fas fa-user-check"></i> 응시 과목 정하기</a>
+        <a href="#" onclick="scrollToSection('csca-format');return false;"><i class="fas fa-laptop-house"></i> 시험 방식 · 시간표</a>
+        <a href="#" onclick="scrollToSection('csca-apply');return false;"><i class="fas fa-calendar-alt"></i> 접수 · 성적 · 규정</a>
+        <a href="#" onclick="scrollToSection('csca-prep');return false;"><i class="fas fa-pencil-alt"></i> 준비 전략 · 공식 자료</a>
         <a href="#" onclick="openPage('admGuideOverlay');return false;"><i class="fas fa-compass"></i> 입시 핵심가이드</a>
       </div>
     </div>
 
     <div class="info-table-area">
       <div class="cg-alert" data-cms-block="csca-alert" data-cms-label="CSCA · 상단 안내">
-        <strong>학부 입시의 새 기준, CSCA</strong> 2026년부터 중국정부장학금(CSC)으로 학부에 지원하는 유학생은 CSCA가 필수이고, 푸단대·중산대·난징대처럼 자비생에게도 요구하는 대학이 빠르게 늘고 있습니다. 2028년에는 모든 학부 지원자로 확대될 예정입니다.
-        베이징대·칭화대처럼 자체 입학시험이나 SAT·IB 등 국제공인성적으로 평가하는 트랙이 있는 대학도 있으니, 목표 대학 모집요강(招生简章)에서 요구 여부와 과목을 꼭 확인하세요.
+        <strong>학부 입시의 새 기준, CSCA</strong> CSCA 성적은 중국 대학 학부 입학 심사의 중요한 근거이자 <strong>중국정부장학금(CSC) 심사에 반드시 필요한 서류</strong>입니다. 자비생에게도 요구하는 대학이 늘고 있으니,
+        목표 대학 모집요강(招生简章)에서 요구 여부와 과목을 꼭 확인하세요. 베이징대·칭화대처럼 자체 시험이나 SAT·IB 등 국제공인성적으로 평가하는 트랙이 있는 대학도 있습니다.
       </div>
 
       <div class="cg-section" id="csca-about" data-cms-block="csca-about" data-cms-label="CSCA · 시험 개요">
         <div class="cg-section-title"><i class="fas fa-info-circle"></i> 시험 개요</div>
         <div class="consult-stats">
-          <div class="consult-stat"><div class="stat-label">시행 횟수</div><div class="stat-value">연 5회</div></div>
-          <div class="consult-stat"><div class="stat-label">시행 월</div><div class="stat-value black">1·3·4·6·12월</div></div>
+          <div class="consult-stat"><div class="stat-label">시행 횟수</div><div class="stat-value">연 6회</div></div>
+          <div class="consult-stat"><div class="stat-label">시행 월</div><div class="stat-value black">1·3·4·6·11·12월</div></div>
           <div class="consult-stat"><div class="stat-label">모든 응시자 필수</div><div class="stat-value">수학</div></div>
           <div class="consult-stat"><div class="stat-label">응시료</div><div class="stat-value black">450 / 700위안</div></div>
         </div>
         <div class="cg-text">
-          CSCA는 중국 대학 학부 과정에 지원하는 국제학생의 학업 수준을 평가하기 위해 도입된 표준화 시험입니다.
-          <strong>2025년 12월 첫 시험</strong>이 치러졌고, 2026년부터 매년 5회 정기 시행됩니다.
-          시험 접수, 일정 확인, 응시료 결제, 시험 대강(考试大纲)·모의 문제, 성적 조회를 모두 <span class="hl">www.csca.cn</span>에서 진행합니다.
+          CSCA(来华留学本科入学学业水平测试)는 중국에서 학부 학위 과정을 밟으려는 국제학생을 위한 표준화 시험입니다. <strong>중국 국가유학기금관리위원회(CSC)</strong>가 주관하고 중국 대학 전문가들과 함께 개발했으며,
+          어학 능력과 학업 기초를 평가합니다. 보통 <strong>1·3·4·6·11·12월</strong>에 시행되고, 한 회차는 <strong>이틀</strong>에 걸쳐 치러집니다.
+          접수·수험표·성적 조회는 모두 공식 사이트 <span class="hl">www.csca.cn</span>에서 합니다.
         </div>
-        <div class="cg-note">※ 성적 유효기간은 일반적으로 성적 발표일로부터 2년으로 안내되고 있으나, 회차별 공식 공지를 반드시 확인하세요.</div>
+        <div class="cg-note">※ 과목마다 <strong>100점 만점</strong>이며, 성적은 시험 후 <strong>10 근무일 이내</strong> 발표됩니다. 성적은 <strong>성적표 발급일로부터 2년</strong> 동안 유효하고, 응시 횟수 제한은 없습니다.
+          대학마다 요구 점수를 따로 정합니다. (csca.cn 운영: 국가유학기금관리위원회 산하 北京留金东方国际教育科技有限公司)</div>
       </div>
 
       <div class="cg-section" id="csca-subjects" data-cms-block="csca-subjects" data-cms-label="CSCA · 시험 과목">
@@ -3002,58 +3007,96 @@ function scoreRecalc() {
           <thead><tr><th>과목</th><th>응시 대상</th><th>시험 언어</th><th>시간</th><th>문항 수</th><th>출제 범위</th></tr></thead>
           <tbody>
             <tr><td class="name">수학<span class="cn">数学</span></td><td><span class="cg-badge must">모든 응시자 필수</span></td><td class="nw">중문 / 영문 선택</td><td class="nw">60분</td><td class="nw">48문항</td><td class="left">고교 수학 전반 (함수·삼각함수·수열·기하·확률통계 등)</td></tr>
-            <tr><td class="name">전문 중국어<span class="cn">专业中文 (文科 / 理科)</span></td><td><span class="cg-badge cond">중국어 授课 필수</span></td><td class="nw">중문만</td><td class="nw">90분</td><td class="nw">80문항</td><td class="left">한자·어휘·문장·독해 등. 지원 계열에 맞춰 문과 중국어 또는 이과 중국어 선택. 난이도는 HSK 5급 수준</td></tr>
-            <tr><td class="name">물리<span class="cn">物理</span></td><td rowspan="2"><span class="cg-badge sel">이공·농·의학 계열</span><br><span style="font-size:12px;color:#777;">최소 1과목 선택</span></td><td class="nw">중문 / 영문 선택</td><td class="nw">60분</td><td class="nw">48문항</td><td class="left">고교 물리 (역학·전자기·열·광학 등)</td></tr>
+            <tr><td class="name">전문 중국어<span class="cn">专业中文 · 文科中文 / 理科中文</span></td><td><span class="cg-badge cond">장학생 · 중국어 授课 필수</span></td><td class="nw">중문만</td><td class="nw">90분</td><td class="nw">80문항</td><td class="left">문과 중국어(文科中文)와 이과 중국어(理科中文) 중 지원 전공에 맞는 것을 봅니다. 한자·어휘·문장·독해, 난이도는 HSK 5급 수준</td></tr>
+            <tr><td class="name">물리<span class="cn">物理</span></td><td rowspan="2"><span class="cg-badge sel">전공이 요구할 때</span><br><span style="font-size:12px;color:#777;">주로 이공·농·의학</span></td><td class="nw">중문 / 영문 선택</td><td class="nw">60분</td><td class="nw">48문항</td><td class="left">고교 물리 (역학·전자기·열·광학 등)</td></tr>
             <tr><td class="name">화학<span class="cn">化学</span></td><td class="nw">중문 / 영문 선택</td><td class="nw">60분</td><td class="nw">48문항</td><td class="left">고교 화학 (물질 구조·반응·유기화학 등)</td></tr>
           </tbody>
         </table>
-        <div class="cg-note">※ 시간·문항 수는 공개된 시험 대강 기준이며 변경될 수 있습니다. 전문 중국어 문항 수는 자료에 따라 80~100문항으로 안내되므로 응시 전 csca.cn의 최신 대강을 확인하세요.<br>
-        ※ 물리·화학 중 어느 과목을 요구하는지는 대학·전공마다 다릅니다 (예: 화공·약학은 화학 지정). 모집요강의 전공별 CSCA 과목표를 확인하세요.</div>
+        <div class="cg-note">※ 모두 객관식 선택형이며 과목별 0~100점입니다. 수학·물리·화학은 <strong>과목마다 따로</strong> 중문 또는 영문을 고를 수 있습니다 (csca.cn 시험 소개 기준).<br>
+        ※ 한 회차에 응시할 수 있는 과목 수에는 제한이 없습니다. 물리·화학 중 무엇을 요구하는지는 대학·전공마다 다르니 모집요강의 전공별 CSCA 과목표를 확인하세요.</div>
       </div>
 
-      <div class="cg-section" id="csca-exempt" data-cms-block="csca-exempt" data-cms-label="CSCA · 면제 기준">
-        <div class="cg-section-title"><i class="fas fa-user-check"></i> 면제 기준</div>
+      <div class="cg-section" id="csca-exempt" data-cms-block="csca-exempt" data-cms-label="CSCA · 응시 과목 정하기">
+        <div class="cg-section-title"><i class="fas fa-user-check"></i> 응시 과목 정하기 (공식 기준)</div>
         <div class="cg-cards">
           <div class="cg-card">
-            <div class="cg-card-title">영어 授课 전공 <span class="sub">English-taught</span></div>
-            <div class="cg-card-desc"><strong>전문 중국어 면제</strong>. 수학은 필수이며, 이공·의학 계열이면 물리 또는 화학을 추가로 응시합니다.</div>
+            <div class="cg-card-title">중국정부장학금 지원자 <span class="sub">CSC 본과</span></div>
+            <div class="cg-card-desc"><strong>수학 + 전문 중국어 필수</strong> (문과/이과는 지원 전공 기준). 물리·화학은 지원 전공이 요구하면 응시합니다. 대상 대학은 CampusChina가 공개한 중국정부장학금 대학입니다.</div>
           </div>
           <div class="cg-card">
-            <div class="cg-card-title">한어언(중국어) 계열 전공 <span class="sub">汉语言 등</span></div>
-            <div class="cg-card-desc">유효한 <strong>HSK 4급 성적</strong>이 있으면 전문 중국어 면제. 수학은 필수입니다. (汉语言, 汉语国际教育, 翻译 등 대학이 지정한 전공)</div>
+            <div class="cg-card-title">자비(일반) 지원자 <span class="sub">非CSC 본과</span></div>
+            <div class="cg-card-desc"><strong>수학 필수</strong>. <strong>중국어 授课</strong> 과정에 지원하면 전문 중국어도 필수이고, 영어 授课라면 필요 없습니다. 물리·화학은 전공이 요구할 때 응시합니다.</div>
           </div>
           <div class="cg-card">
-            <div class="cg-card-title">预科(예과) 수료자</div>
-            <div class="cg-card-desc">일부 대학은 공식 预科 과정 수료 성적으로 CSCA를 대체 인정합니다. 인정 여부는 대학별로 확인하세요.</div>
+            <div class="cg-card-title">대학별 예외</div>
+            <div class="cg-card-desc">일부 대학은 한어언 계열 지원자의 전문 중국어를 HSK 성적으로 면제하거나, 공식 预科 수료 성적으로 CSCA를 대신 인정합니다. 공식 공통 규정이 아니라 <strong>대학별 기준</strong>이니 모집요강에서 확인하세요.</div>
           </div>
           <div class="cg-card">
             <div class="cg-card-title">꼭 확인하세요</div>
-            <div class="cg-card-desc">요구 여부·면제·최저 점수는 <strong>대학·전공별로 다릅니다</strong>. 베이징대(자비생)·칭화대는 자체 시험이나 SAT·IB 등으로 평가하는 트랙이 있고, 면제 대상이라도 HSK·IELTS 등 어학 성적은 따로 요구할 수 있습니다.</div>
+            <div class="cg-card-desc">요구 여부·과목·최저 점수는 <strong>대학·전공별로 다릅니다</strong>. 베이징대(자비생)·칭화대는 자체 시험이나 SAT·IB 등으로 평가하는 트랙이 있고, CSCA와 별도로 HSK·IELTS 등 어학 성적을 요구할 수 있습니다.</div>
           </div>
         </div>
       </div>
 
-      <div class="cg-section" id="csca-apply" data-cms-block="csca-apply" data-cms-label="CSCA · 일정·응시료·접수">
-        <div class="cg-section-title"><i class="fas fa-calendar-alt"></i> 일정 · 응시료 · 접수 절차</div>
+      <div class="cg-section" id="csca-format" data-cms-block="csca-format" data-cms-label="CSCA · 시험 방식·시간표">
+        <div class="cg-section-title"><i class="fas fa-laptop-house"></i> 시험 방식 · 시간표</div>
+        <div class="cg-cards">
+          <div class="cg-card">
+            <div class="cg-card-title">居家网考 · 집에서 보는 온라인 시험 <span class="sub">주된 방식</span></div>
+            <div class="cg-card-desc">내 컴퓨터(주 카메라)와 휴대폰·태블릿(보조 카메라)을 함께 쓰고, 원격 감독관이 실시간으로 감독합니다. 내용·시간·문항 유형은 시험장 시험과 똑같습니다.</div>
+          </div>
+          <div class="cg-card">
+            <div class="cg-card-title">集中机考 · 시험장 컴퓨터 시험</div>
+            <div class="cg-card-desc">지정 시험장에서 시험장 컴퓨터로 봅니다. <strong>현재 시험장은 중국 대륙에만</strong> 있고, 주요 국가에 차례로 늘릴 예정입니다. 종이 시험은 지금 시행하지 않습니다.</div>
+          </div>
+        </div>
+        <div class="cg-alert warn" style="margin:14px 0 16px;"><strong>한국에서 응시한다면</strong> 지금은 집에서 보는 온라인 시험(居家网考)으로 보게 됩니다. Windows 10/11 컴퓨터가 필요하고 <strong>Mac은 지원하지 않습니다</strong>.
+          혼자 있을 수 있는 조용한 닫힌 방, 720p 이상 카메라, 보조 카메라용 휴대폰·태블릿을 준비하고, 시험 전에 공식 클라이언트를 설치해 <strong>개인 테스트</strong>를 꼭 마치세요.</div>
+        <table class="cg-table">
+          <thead><tr><th>시행 월</th><th>첫째 날</th><th>둘째 날</th></tr></thead>
+          <tbody>
+            <tr><td class="name">1 · 3 · 4 · 11월</td><td class="left">전문 중국어 14:00–15:30 <span class="cn">(한국 15:00–16:30)</span><br>수학 17:00–18:00 <span class="cn">(한국 18:00–19:00)</span></td><td class="left">물리 14:00–15:00 <span class="cn">(한국 15:00–16:00)</span><br>화학 16:30–17:30 <span class="cn">(한국 17:30–18:30)</span></td></tr>
+            <tr><td class="name">6 · 12월</td><td class="left">전문 중국어 08:00–09:30 <span class="cn">(한국 09:00–10:30)</span><br>수학 11:00–12:00 <span class="cn">(한국 12:00–13:00)</span></td><td class="left">물리 08:00–09:00 <span class="cn">(한국 09:00–10:00)</span><br>화학 10:30–11:30 <span class="cn">(한국 11:30–12:30)</span></td></tr>
+          </tbody>
+        </table>
+        <div class="cg-note">※ 공식 사이트의 시간은 베이징 시간(UTC+8)이며, 한국 시간은 1시간 더합니다. 회차별 정확한 날짜와 시간은 수험표와 csca.cn 공지를 따르세요.</div>
+        <div class="cg-cards" style="margin-top:14px;">
+          <div class="cg-card">
+            <div class="cg-card-title">집에서 볼 때 지킬 것</div>
+            <div class="cg-card-desc">· 모니터 1대만, 원격 데스크톱·가상 머신 금지<br>· 방 구석에서 벽을 보고 앉고, 보조 카메라는 옆 뒤 45° · 1~1.5m<br>· 메모는 작은 화이트보드나 투명 파일 속 백지 + 지워지는 펜만, 끝나면 그 자리에서 지움<br>· 무선 이어폰·휴대폰 사용 금지, 카메라를 움직이거나 가리면 안 됨</div>
+          </div>
+          <div class="cg-card">
+            <div class="cg-card-title">시험장에서 볼 때 지킬 것</div>
+            <div class="cg-card-desc">· 시작 <strong>40분 전</strong> 도착, 시작 후에는 입장 불가<br>· <strong>종이 수험표 + 여권 원본 + 검은색 펜</strong> (휴대폰 화면의 수험표는 불가)<br>· 연습지는 시험장이 나눠 주고 끝나면 회수<br>· 일찍 제출하고 나갈 수 없고, 화장실은 감독관과 동행</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cg-section" id="csca-apply" data-cms-block="csca-apply" data-cms-label="CSCA · 접수·성적·규정">
+        <div class="cg-section-title"><i class="fas fa-calendar-alt"></i> 접수 · 성적 · 규정</div>
         <table class="cg-table" style="margin-bottom:18px;">
           <thead><tr><th>구분</th><th>내용</th></tr></thead>
           <tbody>
-            <tr><td class="name">시행 월</td><td class="left">매년 <strong>1월 · 3월 · 4월 · 6월 · 12월</strong> (회차별 시험일·접수기간은 csca.cn 공지)</td></tr>
-            <tr><td class="name">응시료</td><td class="left"><strong>1과목 450위안</strong> / <strong>2과목 이상 700위안</strong></td></tr>
-            <tr><td class="name">결제 수단</td><td class="left">알리페이 · 위챗페이 · 유니온페이 · VISA · MasterCard</td></tr>
-            <tr><td class="name">성적 활용</td><td class="left">csca.cn에서 성적 확인 후 지원 대학 온라인 지원시스템에 제출 (대학별 제출 방식 상이)</td></tr>
+            <tr><td class="name">응시 자격</td><td class="left">중국 대륙 대학 학부 과정에 지원하려는 <strong>중국 국적이 아닌</strong> 학생. 중국 여권이나 港澳台 거주증 소지자는 응시할 수 없습니다. 나이 제한은 없고, 만 18세 미만은 보호자 동의가 필요합니다.</td></tr>
+            <tr><td class="name">신분증</td><td class="left"><strong>여권만</strong> 인정됩니다. 시험 당일 유효한 여권 원본이 있어야 하고, 접수 때 쓴 여권과 같아야 합니다.</td></tr>
+            <tr><td class="name">접수</td><td class="left">csca.cn에서 본인 이메일로 가입 후 접수·결제 (한 계정에 한 사람). 시험 방식(집 / 시험장)과 과목, 과목별 시험 언어를 고릅니다.</td></tr>
+            <tr><td class="name">응시료</td><td class="left"><strong>1과목 450위안</strong> / <strong>2과목 이상 700위안</strong> · VISA·MasterCard·위챗페이·알리페이 등 (접수 페이지 공지 기준)</td></tr>
+            <tr><td class="name">정보 수정 · 환불</td><td class="left">제출한 접수 정보는 잠기며, 수험표가 만들어지기 <strong>전에만</strong> 정정 신청할 수 있습니다. 회차 변경은 안 되고, 수험표 발급 전까지만 환불을 신청할 수 있습니다.</td></tr>
+            <tr><td class="name">특수 배려</td><td class="left">시험일 <strong>30일 전</strong>까지 증빙과 함께 신청합니다. 제공이 어렵다면 접수를 취소하고 전액 환불받을 수 있습니다.</td></tr>
+            <tr><td class="name">성적</td><td class="left">시험 후 10 근무일 이내 발표 · csca.cn에서 받는 <strong>전자 성적표가 공식 문서</strong>로, 대학에 바로 제출합니다. 대학은 공식 시스템에서 진위와 <strong>전 세계 응시자 중 백분위</strong>를 확인합니다. 유효기간 2년 안의 가장 좋은 성적을 내는 것이 보통입니다 (대학 기준 확인).</td></tr>
+            <tr><td class="name">부정행위</td><td class="left">가벼우면 해당 회차 성적 취소, 무거우면 2년 응시 금지·전체 성적 취소·평생 응시 금지까지 처분됩니다.</td></tr>
           </tbody>
         </table>
         <div class="cg-steps">
-          <div class="cg-step"><div class="cg-step-num">STEP 1</div><div class="cg-step-title">회원가입</div><div class="cg-step-desc">csca.cn 가입,<br>여권 정보 입력</div></div>
-          <div class="cg-step"><div class="cg-step-num">STEP 2</div><div class="cg-step-title">회차·과목 선택</div><div class="cg-step-desc">시험 언어(中/英)<br>함께 선택</div></div>
+          <div class="cg-step"><div class="cg-step-num">STEP 1</div><div class="cg-step-title">회원가입</div><div class="cg-step-desc">이메일로 가입,<br>여권 정보 입력</div></div>
+          <div class="cg-step"><div class="cg-step-num">STEP 2</div><div class="cg-step-title">회차·방식·과목</div><div class="cg-step-desc">시험 방식과<br>과목별 언어 선택</div></div>
           <div class="cg-step"><div class="cg-step-num">STEP 3</div><div class="cg-step-title">응시료 결제</div><div class="cg-step-desc">1과목 450위안<br>2과목+ 700위안</div></div>
-          <div class="cg-step"><div class="cg-step-num">STEP 4</div><div class="cg-step-title">응시</div><div class="cg-step-desc">수험표·신분증<br>(여권) 지참</div></div>
-          <div class="cg-step"><div class="cg-step-num">STEP 5</div><div class="cg-step-title">성적 제출</div><div class="cg-step-desc">성적 조회 후<br>대학에 제출</div></div>
+          <div class="cg-step"><div class="cg-step-num">STEP 4</div><div class="cg-step-title">수험표 · 준비</div><div class="cg-step-desc">메일 안내 후 다운로드·인쇄<br>집 응시는 클라이언트 테스트</div></div>
+          <div class="cg-step"><div class="cg-step-num">STEP 5</div><div class="cg-step-title">응시 · 성적</div><div class="cg-step-desc">10 근무일 안에 발표<br>전자 성적표를 대학에 제출</div></div>
         </div>
         <div class="cg-alert warn" style="margin-top:18px;margin-bottom:0;">
           <strong>2027년 9월 입학 목표라면?</strong> 원서 마감 전에 성적이 나와야 하므로 <strong>2026년 12월</strong> 또는 <strong>2027년 1월</strong> 회차에 1차 응시하고,
-          필요하면 3월 회차에 재응시·추가 과목 응시를 계획하세요. 상위권 대학일수록 원서 마감(3~4월)이 빠릅니다.
+          필요하면 3·4월 회차에 재응시·추가 과목을 계획하세요. 상위권 대학일수록 원서 마감(3~4월)이 빠릅니다.
         </div>
       </div>
 
@@ -3077,12 +3120,14 @@ function scoreRecalc() {
           </div>
           <div class="cg-card">
             <div class="cg-card-icon"><i class="fas fa-file-download"></i></div>
-            <div class="cg-card-title">시험 대강 · 모의 문제</div>
-            <div class="cg-card-desc">과목별 시험 대강(考试大纲)과 모의 문제는 <strong>csca.cn</strong>에서 제공됩니다. 시험 형식에 익숙해지도록 실제 시간에 맞춰 풀어보세요.</div>
+            <div class="cg-card-title">공식 시험 대강 · 모의 문제</div>
+            <div class="cg-card-desc">csca.cn 「备考资源」에서 <strong>시험 대강(考试大纲) 2025版</strong>(수학 中文·English, 물리, 화학)을 받을 수 있고, 모의고사·样题는 접수 시스템에서 제공됩니다. 이 사이트의 CSCA 모의고사로 실제 시간에 맞춰 연습해 보세요.</div>
           </div>
         </div>
-        <button class="cg-btn solid" onclick="window.open('https://www.csca.cn','_blank')">CSCA 공식 사이트에서 접수·모의고사 확인 <i class="fas fa-external-link-alt"></i></button>
-        <button class="cg-btn" onclick="openPage('admGuideOverlay')">입시 핵심가이드 보기 <i class="fas fa-arrow-right"></i></button>
+        <button class="cg-btn solid" onclick="window.open('https://csca.cn/about/testprep','_blank')">공식 시험 대강 받기 (csca.cn) <i class="fas fa-external-link-alt"></i></button>
+        <button class="cg-btn solid" data-link="page:studyOverlay#mock">CSCA 모의고사 풀기 <i class="fas fa-stopwatch"></i></button>
+        <button class="cg-btn" onclick="window.open('https://csca.cn/about/examnotice','_blank')">공식 응시자 안내 <i class="fas fa-external-link-alt"></i></button>
+        <div class="cg-note" style="margin-top:14px;">출처: csca.cn 시험 소개·응시자 안내(考生须知) · 2026년 9~10월 게시 기준. 시험 일정·응시료·규정은 바뀔 수 있으니 접수 전에 공식 공지를 확인하세요.</div>
       </div>
     </div>
   </div>
@@ -3276,7 +3321,7 @@ function scoreRecalc() {
       <div class="cg-section" id="ag-schedule" data-cms-block="ag-schedule" data-cms-label="입시가이드 · 지원 일정">
         <div class="cg-section-title"><i class="fas fa-calendar-alt"></i> 지원 일정 <span class="cn">9월 입학 기준</span></div>
         <div class="cg-steps">
-          <div class="cg-step"><div class="cg-step-num">매년 1·3·4·6·12월</div><div class="cg-step-title">CSCA 응시</div><div class="cg-step-desc">원서 마감 전<br>성적 확보</div></div>
+          <div class="cg-step"><div class="cg-step-num">매년 1·3·4·6·11·12월</div><div class="cg-step-title">CSCA 응시</div><div class="cg-step-desc">원서 마감 전<br>성적 확보</div></div>
           <div class="cg-step"><div class="cg-step-num">전년 11월 ~ 3·4월</div><div class="cg-step-title">온라인 지원</div><div class="cg-step-desc">대학별<br>접수기간 상이</div></div>
           <div class="cg-step"><div class="cg-step-num">4 ~ 5월</div><div class="cg-step-title">서류 심사·면접</div><div class="cg-step-desc">일부 대학<br>자체 시험</div></div>
           <div class="cg-step"><div class="cg-step-num">5 ~ 6월</div><div class="cg-step-title">합격 발표</div><div class="cg-step-desc">录取通知书<br>JW202 수령</div></div>
@@ -6261,7 +6306,7 @@ function noviceStep(card, idx) {
         </div>
         <div class="docs-timeline-item">
           <div class="docs-timeline-period">전년 12월 ~ 이듬해 3월</div>
-          <div class="docs-timeline-title">CSCA 응시 (매년 1·3·4·6·12월 시행)</div>
+          <div class="docs-timeline-title">CSCA 응시 (매년 1·3·4·6·11·12월 시행)</div>
           <div class="docs-timeline-desc">csca.cn에서 접수·응시료 결제(1과목 450위안, 2과목 이상 700위안) 후 응시합니다. 원서 마감 전에 성적이 나오도록 12월 또는 1월 회차에 첫 응시하는 것이 안전합니다.</div>
         </div>
         <div class="docs-timeline-item">
@@ -6545,14 +6590,14 @@ function renderHskUnivTable() {
       <div class="w-pane active">
       <div data-cms-block="csca-w-0" data-cms-label="CSCA 가이드 · 한눈에 보기">
         <div class="docs-intro" style="margin:22px 0;">
-          CSCA는 중국 대학 학부(본과)에 지원하는 국제학생의 학업 수준을 평가하는 표준화 시험입니다. <strong>2025년 12월 첫 시험</strong> 이후 매년 5회 시행되며,
+          CSCA는 중국 대학 학부(본과)에 지원하는 국제학생의 학업 수준을 평가하는 표준화 시험입니다. <strong>2025년 12월 첫 시험</strong> 이후 보통 <strong>1·3·4·6·11·12월</strong>에 시행되며,
           <strong>2026년부터 중국정부장학금 학부 지원자는 필수</strong>, 자비생에게 요구하는 대학도 빠르게 늘어 <strong>2028년에는 모든 학부 지원자</strong>로 확대될 예정입니다.
         </div>
         <div class="consult-stats">
-          <div class="consult-stat"><div class="stat-label">시행</div><div class="stat-value">1·3·4·6·12월</div></div>
+          <div class="consult-stat"><div class="stat-label">시행</div><div class="stat-value">1·3·4·6·11·12월</div></div>
           <div class="consult-stat"><div class="stat-label">모든 응시자 필수</div><div class="stat-value black">수학</div></div>
           <div class="consult-stat"><div class="stat-label">응시료</div><div class="stat-value">450 / 700위안</div></div>
-          <div class="consult-stat"><div class="stat-label">성적 유효</div><div class="stat-value black">보통 2년</div></div>
+          <div class="consult-stat"><div class="stat-label">성적 유효</div><div class="stat-value black">2년</div></div>
         </div>
         <div class="docs-warning"><i class="fas fa-info-circle"></i><div class="docs-warning-content"><div class="docs-warning-title">접수·모의 문제·성적 조회는 csca.cn</div><div class="docs-warning-text">시험 대강(考试大纲)과 모의 문제, 회차별 시험일·접수기간은 공식 사이트 공지를 기준으로 확인하세요.</div></div></div>
       </div>
@@ -6565,12 +6610,12 @@ function renderHskUnivTable() {
           <thead><tr><th>과목</th><th>응시 대상</th><th>시험 언어</th><th>시간 · 문항</th></tr></thead>
           <tbody>
             <tr><td class="name">수학</td><td><span class="cg-badge must">모든 응시자</span></td><td>중문 / 영문</td><td>60분 · 48문항</td></tr>
-            <tr><td class="name">전문 중국어 (문과/이과)</td><td><span class="cg-badge cond">중국어 授课</span></td><td>중문만</td><td>90분 · 80문항</td></tr>
+            <tr><td class="name">전문 중국어 (문과/이과)</td><td><span class="cg-badge cond">장학생 · 중국어 授课</span></td><td>중문만</td><td>90분 · 80문항</td></tr>
             <tr><td class="name">물리</td><td rowspan="2"><span class="cg-badge sel">이공·농·의학</span><br><span style="font-size:12px;color:#777;">최소 1과목</span></td><td>중문 / 영문</td><td>60분 · 48문항</td></tr>
             <tr><td class="name">화학</td><td>중문 / 영문</td><td>60분 · 48문항</td></tr>
           </tbody>
         </table>
-        <div class="cg-note">※ 공개된 시험 대강 기준이며 변경될 수 있습니다 (전문 중국어는 자료에 따라 80~100문항).</div>
+        <div class="cg-note">※ csca.cn 시험 소개 기준 · 모두 객관식, 과목별 100점 만점. 수학·물리·화학은 과목마다 중문/영문을 고릅니다.</div>
         <div class="docs-tips">
           <div class="docs-tip-card"><div class="docs-tip-icon"><i class="fas fa-square-root-alt"></i></div><div class="docs-tip-title">수학</div><div class="docs-tip-desc">한국 고교 수준이지만 60분 48문항(문항당 약 75초)이라 속도가 관건입니다.</div></div>
           <div class="docs-tip-card"><div class="docs-tip-icon"><i class="fas fa-language"></i></div><div class="docs-tip-title">전문 중국어</div><div class="docs-tip-desc">HSK 5급 수준. 지원 계열에 맞춰 문과/이과 중국어 중 하나를 봅니다.</div></div>
@@ -6592,10 +6637,10 @@ function renderHskUnivTable() {
             <tr><td class="name">2028년 이후</td><td><span class="cg-badge cond">전면 확대 예정</span></td><td class="left">모든 국제학생 학부 지원자</td></tr>
           </tbody>
         </table>
-        <div class="docs-section-title" style="margin-top:22px;"><i class="fas fa-user-minus"></i> 면제 기준</div>
+        <div class="docs-section-title" style="margin-top:22px;"><i class="fas fa-user-minus"></i> 과목 정하기 (공식 기준)</div>
         <div class="docs-checklist">
-          <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-globe"></i></div><div class="docs-check-content"><div class="docs-check-name">영어 授课 전공</div><div class="docs-check-desc">전문 중국어 면제 (수학 필수, 이공·의학은 물리/화학 추가)</div></div></div>
-          <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-language"></i></div><div class="docs-check-content"><div class="docs-check-name">한어언 계열 전공 + HSK 4급</div><div class="docs-check-desc">전문 중국어 면제 (수학 필수)</div></div></div>
+          <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-globe"></i></div><div class="docs-check-content"><div class="docs-check-name">자비 · 영어 授课</div><div class="docs-check-desc">전문 중국어 불필요 (수학 필수, 전공이 요구하면 물리/화학)</div></div></div>
+          <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-language"></i></div><div class="docs-check-content"><div class="docs-check-name">중국정부장학금 지원자</div><div class="docs-check-desc">수학 + 전문 중국어 필수 (일부 대학의 HSK 면제 등은 대학별 기준)</div></div></div>
           <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-school"></i></div><div class="docs-check-content"><div class="docs-check-name">预科(예과) 수료자</div><div class="docs-check-desc">일부 대학은 공식 预科 성적으로 대체 인정</div></div></div>
           <div class="docs-check-item"><div class="docs-check-icon"><i class="fas fa-search"></i></div><div class="docs-check-content"><div class="docs-check-name">꼭 확인</div><div class="docs-check-desc">요구 여부·과목·최저 점수는 대학·전공별 모집요강 기준</div></div></div>
         </div>
@@ -6609,7 +6654,7 @@ function renderHskUnivTable() {
           <div class="cg-step"><div class="cg-step-num">STEP 1</div><div class="cg-step-title">회원가입</div><div class="cg-step-desc">csca.cn 가입,<br>여권 정보 입력</div></div>
           <div class="cg-step"><div class="cg-step-num">STEP 2</div><div class="cg-step-title">회차·과목 선택</div><div class="cg-step-desc">시험 언어(中/英)<br>함께 선택</div></div>
           <div class="cg-step"><div class="cg-step-num">STEP 3</div><div class="cg-step-title">응시료 결제</div><div class="cg-step-desc">1과목 450위안<br>2과목+ 700위안</div></div>
-          <div class="cg-step"><div class="cg-step-num">STEP 4</div><div class="cg-step-title">응시</div><div class="cg-step-desc">수험표·여권<br>지참</div></div>
+          <div class="cg-step"><div class="cg-step-num">STEP 4</div><div class="cg-step-title">응시</div><div class="cg-step-desc">한국에선 집에서 온라인<br>(Windows PC + 휴대폰)</div></div>
           <div class="cg-step"><div class="cg-step-num">STEP 5</div><div class="cg-step-title">성적 제출</div><div class="cg-step-desc">성적 조회 후<br>대학에 제출</div></div>
         </div>
         <div class="docs-section-title" style="margin-top:22px;"><i class="fas fa-flag-checkered"></i> 2027년 9월 입학 추천 일정</div>
@@ -6623,15 +6668,16 @@ function renderHskUnivTable() {
 
       <div class="w-pane">
       <div data-cms-block="csca-w-4" data-cms-label="CSCA 가이드 · 내 과목 찾기 안내">
-        <div class="docs-intro" style="margin:22px 0 14px;">수업언어와 지원 계열을 고르면 봐야 할 CSCA 과목과 예상 응시료를 알려 드립니다. 최종 과목은 지원 대학 모집요강의 <strong>전공별 CSCA 과목표</strong>를 따르세요.</div>
+        <div class="docs-intro" style="margin:22px 0 14px;">지원 유형·수업언어·지원 계열을 고르면 봐야 할 CSCA 과목과 예상 응시료를 알려 드립니다. 최종 과목은 지원 대학 모집요강의 <strong>전공별 CSCA 과목표</strong>를 따르세요.</div>
       </div>
       <div class="cg-finder csca-modal-finder">
         <div class="cg-finder-title"><i class="fas fa-search"></i> 내 CSCA 응시과목 찾기</div>
+        <label for="cscaMType">지원 유형</label>
+        <select id="cscaMType" onchange="updateCscaFinder('cscaM')"><option value="self">자비(일반) 지원</option><option value="csc">중국정부장학금(CSC) 지원</option></select>
         <label for="cscaMLang">수업언어</label>
         <select id="cscaMLang" onchange="updateCscaFinder('cscaM')"><option value="zh">중국어 授课</option><option value="en">영어 授课</option></select>
         <label for="cscaMField">지원 계열</label>
         <select id="cscaMField" onchange="updateCscaFinder('cscaM')"><option value="hum">인문·사회·상경·예술</option><option value="sci">이공·농학·의학</option><option value="chn">한어언(중국어) 계열 전공</option></select>
-        <label class="cg-check"><input type="checkbox" id="cscaMHsk4" onchange="updateCscaFinder('cscaM')"> 유효한 HSK 4급 이상 보유</label>
         <div class="cg-finder-result" id="cscaMFinderResult"></div>
       </div>
       </div>
@@ -7293,29 +7339,32 @@ function headerSearch() {
 /* ====== CSCA 응시과목 찾기 ====== */
 const CSCA_FEE_ONE = 450, CSCA_FEE_MULTI = 700;
 function updateCscaFinder(prefix) {
+  /* csca.cn 공식 기준: 수학은 모두 필수, 전문 중국어는 중국정부장학금 지원자와 중국어 授课 지원자 필수,
+     물리·화학은 지원 전공이 요구할 때. 문과/이과 중국어는 지원 전공에 맞춰 고름 */
   const p = typeof prefix === 'string' ? prefix : 'csca';
   if (!document.getElementById(p + 'Lang')) return;
+  const type = (document.getElementById(p + 'Type') || {}).value || 'self';
   const lang = document.getElementById(p + 'Lang').value;
   const field = document.getElementById(p + 'Field').value;
-  const hsk4 = document.getElementById(p + 'Hsk4').checked;
   const required = ['수학'];
   const notes = [];
   let pickOne = false;
-
-  if (lang === 'zh') {
-    if (field === 'chn' && hsk4) {
-      notes.push('한어언 계열 + HSK 4급 → 전문 중국어 면제');
-    } else {
-      required.push(field === 'sci' ? '전문 중국어(이과)' : '전문 중국어(문과)');
-      if (field === 'chn') notes.push('유효한 HSK 4급이 있으면 전문 중국어 면제');
-    }
+  const chn = field === 'sci' ? '전문 중국어 · 이과(理科中文)' : '전문 중국어 · 문과(文科中文)';
+  if (type === 'csc') {
+    required.push(chn);
+    notes.push('중국정부장학금 학부 지원자는 수학과 전문 중국어가 필수입니다');
+  } else if (lang === 'zh') {
+    required.push(chn);
+    notes.push('중국어 授课 지원자는 전문 중국어가 필수입니다');
   } else {
-    notes.push('영어 授课 → 전문 중국어 면제');
+    notes.push('영어 授课 자비 지원자는 전문 중국어가 필요 없습니다');
   }
   if (field === 'sci') {
     pickOne = true;
-    notes.push('물리·화학 중 최소 1과목 (전공별 지정 과목 확인)');
+    notes.push('물리·화학은 지원 전공이 요구하는 과목을 봅니다 (대학·전공별 지정)');
   }
+  if (field === 'chn' && required.length > 1) notes.push('일부 대학은 한어언 계열 지원자의 전문 중국어를 HSK 성적 등으로 면제합니다 — 모집요강 확인');
+  if (lang === 'en' || type === 'csc') notes.push('수학·물리·화학은 과목마다 中文 또는 English로 응시할 수 있습니다');
 
   const count = required.length + (pickOne ? 1 : 0);
   const fee = count >= 2 ? CSCA_FEE_MULTI : CSCA_FEE_ONE;
@@ -7324,7 +7373,7 @@ function updateCscaFinder(prefix) {
   if (pickOne) html += '<span class="subj opt">물리 또는 화학</span>';
   html += `<div class="fee">예상 응시료 : ${fee}위안 (${count}과목)</div>`;
   if (notes.length) html += '<div class="muted" style="margin-top:6px;">' + notes.map(n => '· ' + n).join('<br>') + '</div>';
-  html += '<div class="muted" style="margin-top:6px;">※ 최종 과목은 지원 대학 모집요강 기준</div>';
+  html += '<div class="muted" style="margin-top:6px;">※ csca.cn 공식 기준 · 최종 과목은 지원 대학 모집요강 기준</div>';
   document.getElementById(p + 'FinderResult').innerHTML = html;
 }
 
