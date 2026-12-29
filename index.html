@@ -1328,6 +1328,7 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
       <div class="study-home-actions">
         <button class="study-btn solid" data-link="page:studyOverlay#csca"><i class="fas fa-pen-alt"></i> CSCA 강의·자료</button>
         <button class="study-btn solid" data-link="page:studyOverlay#hsk"><i class="fas fa-language"></i> HSK 강의·자료</button>
+        <button class="study-btn solid" data-link="page:studyOverlay#mock"><i class="fas fa-stopwatch"></i> CSCA 모의고사</button>
         <button class="study-btn" data-link="page:studyOverlay">전체 보기 ›</button>
       </div>
     </div>
@@ -3762,6 +3763,7 @@ function scoreRecalc() {
           <button class="study-btn" data-link="https://www.chinesetest.cn">chinesetest.cn 공식 사이트 ↗</button>
         </div>
       </div>
+      <div id="studyMocks"></div>
       <div class="lc-courses" id="studyCourseGrid"></div>
       <div class="lc-bottom"></div>
     </div></section>
@@ -3884,7 +3886,7 @@ function studyUnits(c) {
 function studyCourseOpen(c) {
   if (c.status === 'open') return true;
   if (c.status === 'soon') return false;
-  return studyItems().some(x => x.cat === c.id && !studyIsLink(x));
+  return studyItems().some(x => x.cat === c.id && !studyIsLink(x)) || mockTests().some(t => t.cat === c.id && mockQuestions(t.id).length);
 }
 function studyCourseLabel(c) {
   if (!c) return '';
@@ -3964,6 +3966,7 @@ function renderStudyLanding() {
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
     return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${open ? `지금 볼 수 있어요${n ? ` · 자료 ${n}개` : ''}` : `${esc(c.desc ? c.desc.split(' · ')[0] + ' · ' : '')}준비 중`}</span></span><i class="fas fa-arrow-right"></i></div>`;
   }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
+  document.getElementById('studyMocks').innerHTML = mockListHtml(t => (studyCourse(t.cat) || {}).exam === st.exam, `${(STUDY_EXAMS[st.exam] || {}).name || ''} 실전 모의고사`);
   if (document.getElementById('studyOverlay').classList.contains('open')) aiStartPreviewTyping();
 }
 function renderStudyCourse() {
@@ -3980,7 +3983,8 @@ function renderStudyCourse() {
   const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!langs || studyLangOk(x)));
   document.getElementById('studyTabs').innerHTML = STUDY_PARTS.map(([k]) => {
     const p = studyPart(k);
-    return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${items.filter(x => studyPartOf(x) === k).length}</small></button>`;
+    const mocks = k === 'questions' ? studyCourseMocks(c).length : 0;
+    return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${items.filter(x => studyPartOf(x) === k).length + mocks}</small></button>`;
   }).join('')
     // 탭 줄 오른쪽 끝 : 시험 언어 (中文 → 중국어 자료·강의, English → 영어 자료·강의)
     + (langs ? '<div class="lc-lang"><span>시험 언어</span>' + [['', '전체'], ['zh', STUDY_LANGS.zh.label], ['en', STUDY_LANGS.en.label]]
@@ -4069,9 +4073,11 @@ function renderStudyList() {
   const u = st.unit ? studyUnits(c)[st.unit - 1] : null;
   const where = st.unit === null ? '전체 단원' : st.unit === 0 ? '과목 공통' : `${st.unit}단원 ${u ? u.title : ''}${st.topic ? ' · ' + st.topic : ''}`;
   document.getElementById('studyListHead').innerHTML = `${esc(p.title)} <small>${esc(p.sub)} · ${esc(where)} · ${list.length}개</small>`;
-  document.getElementById('studyGrid').innerHTML = list.length ? list.map(studyCardHtml).join('')
+  const mocks = st.part === 'questions' && st.unit === null ? studyCourseMocks(c).filter(t => !st.q || t.title.toLowerCase().includes(st.q)) : [];
+  document.getElementById('studyGrid').innerHTML = list.length || mocks.length ? mocks.map(mockCardHtml).join('') + list.map(studyCardHtml).join('')
     : `<div class="study-empty"><i class="${p.icon}"></i>${st.q ? '검색 결과가 없습니다.' : `<b>${esc(p.title)}</b> · ${esc(p.sub)}<br>아직 올라온 자료가 없습니다. 곧 업데이트됩니다.`}</div>`;
 }
+const studyCourseMocks = c => mockTests().filter(t => t.cat === c.id && mockQuestions(t.id).length);
 function renderStudyHome() {
   const box = document.getElementById('studyHomeParts');
   if (box) box.innerHTML = studyPartsHtml(studyItems().filter(x => !studyIsLink(x)));
@@ -4085,8 +4091,9 @@ function openStudy(target) {
   if (studyCourse(target)) { studyOpenCourse(target, 'notes'); return; }
   st.view = 'home';
   if (STUDY_EXAMS[target]) st.exam = target;
+  if (target === 'mock') st.exam = 'csca';
   openPage('studyOverlay');
-  if (STUDY_EXAMS[target]) setTimeout(() => scrollToSection('studySubjects'), 50);
+  if (STUDY_EXAMS[target] || target === 'mock') setTimeout(() => scrollToSection(target === 'mock' ? 'studyMocks' : 'studySubjects'), 50);
 }
 function studyOpenCourse(id, part) {
   Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '' });
@@ -4405,7 +4412,8 @@ function renderAiMsgs() {
     return `<div class="ai-line ${m.role}">${avatar}${bubble}</div>`;
   }).join('');
   box.scrollTop = box.scrollHeight;
-  const quick = AI.msgs.length ? [] : AI.ctx ? ['이 자료를 쉽게 설명해 줘', '핵심만 세 줄로 정리해 줘', '이 내용으로 연습 문제 하나 내 줘']
+  const quick = AI.msgs.length ? [] : AI.ctx && AI.ctx.kind === 'question' ? ['이 문제를 단계별로 풀어 줘', '내가 틀린 이유를 알려 줘', '비슷한 문제 하나 더 내 줘']
+    : AI.ctx ? ['이 자료를 쉽게 설명해 줘', '핵심만 세 줄로 정리해 줘', '이 내용으로 연습 문제 하나 내 줘']
     : ['CSCA 수학은 어떻게 준비해?', 'HSK 5급 쓰기 요령 알려 줘', '이차함수 꼭짓점 구하는 법'];
   document.getElementById('aiQuick').innerHTML = quick.map(q => `<button type="button" data-ai-quick="${esc(q)}">${esc(q)}</button>`).join('');
   document.getElementById('aiSend').disabled = AI.busy;
@@ -4499,6 +4507,362 @@ document.addEventListener('keydown', e => {
     else if (e.target.matches('.lc-doc[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
     else if (e.target.matches('[data-part-pick], [data-course-pick]')) studyPick(e.target);
   }
+});
+</script>
+
+<!-- ===== CSCA 모의고사 : 中文 / English 문항 · 제한 시간 · 자동 채점 · 해설 · AI 튜터 해설 ===== -->
+<style>
+.mk-overlay { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(15,23,42,0.6); align-items: center; justify-content: center; padding: 16px; }
+.mk-overlay.open { display: flex; }
+.mk-box { background: #fff; border-radius: 16px; width: min(1100px, 100%); height: min(820px, calc(100vh - 32px)); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.mk-head { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); color: #fff; flex-shrink: 0; }
+.mk-head h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.mk-sub { font-size: 12px; color: #7ee8f5; font-weight: 700; }
+.mk-head > div:first-child { margin-right: auto; }
+.mk-timer { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.12); border-radius: 10px; padding: 6px 12px; }
+.mk-timer:empty { display: none; }
+.mk-timer.warn { background: #ffb300; color: #1c2737; }
+.mk-langs { display: flex; gap: 2px; background: rgba(255,255,255,0.12); border-radius: 18px; padding: 3px; }
+.mk-langs:empty { display: none; }
+.mk-langs button { border: 0; background: none; color: #fff; border-radius: 14px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.mk-langs button.on { background: #7ee8f5; color: #0f172a; }
+.mk-close { background: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.mk-body { flex: 1; overflow-y: auto; }
+/* 시작 화면 */
+.mk-intro { max-width: 640px; margin: 0 auto; padding: 34px 24px; }
+.mk-intro h2 { font-size: 24px; font-weight: 800; color: #111827; }
+.mk-intro p { font-size: 14px; color: #6b7280; margin-top: 6px; line-height: 1.7; }
+.mk-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.mk-facts div { background: #f0fdff; border-radius: 12px; padding: 12px 14px; font-size: 12px; color: #6b7280; }
+.mk-facts b { display: block; font-size: 20px; color: #006d7a; margin-top: 2px; }
+.mk-pick { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 18px; }
+.mk-pick label { display: flex; align-items: center; gap: 8px; border: 2px solid #e5e7eb; border-radius: 12px; padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 700; color: #374151; }
+.mk-pick label.on { border-color: #00a5bb; background: #f0fdff; color: #006d7a; }
+.mk-pick input { accent-color: #00a5bb; }
+.mk-h { font-size: 13px; font-weight: 800; color: #374151; margin-top: 18px; }
+.mk-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.mk-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #00a5bb; background: #fff; color: #00838f; border-radius: 22px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.mk-btn:hover { background: #f0fdff; }
+.mk-btn.solid { background: #00a5bb; color: #fff; }
+.mk-btn.solid:hover { background: #00838f; }
+.mk-btn:disabled { opacity: 0.4; cursor: default; }
+.mk-recs { margin-top: 8px; font-size: 13px; color: #4b5563; }
+.mk-recs div { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
+.mk-recs b { color: #006d7a; min-width: 48px; }
+.mk-note { font-size: 12px; color: #9ca3af; margin-top: 16px; line-height: 1.6; }
+/* 시험 화면 */
+.mk-exam { display: flex; height: 100%; }
+.mk-q { flex: 1; min-width: 0; padding: 24px 28px; overflow-y: auto; display: flex; flex-direction: column; }
+.mk-qtop { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6b7280; }
+.mk-qno { font-size: 15px; font-weight: 800; color: #111827; }
+.mk-level { font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; background: #f1f5f9; color: #475569; }
+.mk-level.mid { background: #e0f7fa; color: #006d7a; }
+.mk-level.hard { background: #fff3e0; color: #e65100; }
+.mk-flag { margin-left: auto; border: 1px solid #e5e7eb; background: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12px; color: #6b7280; cursor: pointer; font-family: inherit; }
+.mk-flag.on { border-color: #ffb300; background: #fff8e1; color: #8d6e00; font-weight: 700; }
+.mk-stem { font-size: 17px; line-height: 1.8; color: #111827; margin: 16px 0 18px; }
+.mk-stem img { max-width: 100%; border-radius: 8px; }
+.mk-choices { display: flex; flex-direction: column; gap: 10px; }
+.mk-choice { display: flex; align-items: flex-start; gap: 12px; text-align: left; border: 2px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.6; color: #1f2937; cursor: pointer; font-family: inherit; }
+.mk-choice:hover { border-color: #80deea; }
+.mk-choice b { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #f1f5f9; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.mk-choice.on { border-color: #00a5bb; background: #f0fdff; }
+.mk-choice.on b { background: #00a5bb; color: #fff; }
+.mk-choice.right { border-color: #2e7d32; background: #e8f5e9; }
+.mk-choice.right b { background: #2e7d32; color: #fff; }
+.mk-choice.wrong { border-color: #c62828; background: #ffebee; }
+.mk-choice.wrong b { background: #c62828; color: #fff; }
+.mk-choice:disabled { cursor: default; }
+.mk-exp { margin-top: 16px; background: #f8fafc; border-left: 3px solid #00a5bb; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.75; color: #374151; }
+.mk-exp-h { font-weight: 800; margin-bottom: 4px; }
+.mk-exp-h.ok { color: #2e7d32; }
+.mk-exp-h.no { color: #c62828; }
+.mk-nav { display: flex; gap: 8px; margin-top: auto; padding-top: 22px; }
+.mk-nav .mk-btn:last-child { margin-left: auto; }
+.mk-side { width: 250px; flex-shrink: 0; border-left: 1px solid #eef2f6; padding: 20px 16px; overflow-y: auto; background: #fafcfd; }
+.mk-side-h { font-size: 12px; font-weight: 800; color: #6b7280; margin-bottom: 10px; }
+.mk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mk-cell { position: relative; aspect-ratio: 1; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 700; color: #6b7280; cursor: pointer; font-family: inherit; }
+.mk-cell.done { background: #00a5bb; border-color: #00a5bb; color: #fff; }
+.mk-cell.cur { box-shadow: 0 0 0 2px #0f172a; }
+.mk-cell.flag::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: #ffb300; }
+.mk-cell.right { background: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.mk-cell.wrong { background: #ffebee; border-color: #ef9a9a; color: #c62828; }
+.mk-side-sum { font-size: 12px; color: #6b7280; margin: 14px 0; line-height: 1.7; }
+.mk-side .mk-btn { width: 100%; justify-content: center; }
+/* 결과 화면 */
+.mk-result { max-width: 860px; margin: 0 auto; padding: 28px 24px 40px; }
+.mk-score { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; }
+.mk-score > div { flex: 1; min-width: 140px; background: #f0fdff; border-radius: 14px; padding: 16px 18px; font-size: 12px; color: #6b7280; }
+.mk-score b { display: block; font-size: 28px; color: #006d7a; margin-top: 2px; }
+.mk-score .mk-big { background: linear-gradient(135deg, #1c2737, #0e6b77); color: rgba(255,255,255,0.75); }
+.mk-score .mk-big b { color: #fff; font-size: 40px; }
+.mk-msg { font-size: 14px; color: #374151; margin: 16px 0 6px; line-height: 1.7; }
+.mk-rev { margin-top: 18px; }
+.mk-rev-item { border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.mk-rev-top { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.mk-rev-top .ok { color: #2e7d32; font-weight: 800; }
+.mk-rev-top .no { color: #c62828; font-weight: 800; }
+.mk-rev-stem { font-size: 14px; color: #1f2937; margin: 8px 0; line-height: 1.7; }
+.mk-rev-ans { font-size: 13px; color: #4b5563; }
+.mk-rev details { margin-top: 8px; }
+.mk-rev summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #00838f; }
+.mk-rev .mk-exp { margin-top: 8px; }
+.mk-mini { border: 1px solid #cfd8dc; background: #fff; border-radius: 14px; padding: 4px 10px; font-size: 12px; color: #455a64; cursor: pointer; font-family: inherit; margin-left: auto; }
+.mk-mini:hover { border-color: #00a5bb; color: #00838f; }
+/* 학습센터 목록 */
+.mk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 6px 0 22px; }
+.mk-list-h { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 800; color: #1f2937; margin: 6px 0 12px; }
+.mk-list-h small { font-size: 13px; font-weight: 500; color: #6b7280; }
+@media (max-width: 760px) {
+  .mk-exam { flex-direction: column; }
+  .mk-side { width: auto; border-left: 0; border-top: 1px solid #eef2f6; }
+  .mk-grid { grid-template-columns: repeat(10, 1fr); }
+  .mk-facts { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<div class="mk-overlay" id="mockOverlay" role="dialog" aria-modal="true" aria-labelledby="mkTitle">
+  <div class="mk-box">
+    <div class="mk-head">
+      <div><div class="mk-sub" id="mkSub"></div><h3 id="mkTitle"></h3></div>
+      <div class="mk-timer" id="mkTimer"></div>
+      <div class="mk-langs" id="mkLangs"></div>
+      <button class="mk-close" onclick="closeMock()"><i class="fas fa-times"></i> 닫기</button>
+    </div>
+    <div class="mk-body" id="mkBody"></div>
+  </div>
+</div>
+
+<script>
+/* ====== CSCA 모의고사 ======
+   시험 목록은 SITE.tests, 문항은 SITE.questions (메뉴편집 → CSCA·HSK 학습센터 → 모의고사 · 모의고사 문제).
+   문항마다 中文 · English 문제와 보기를 함께 넣으면 학생이 시험 언어를 골라 풉니다. 기록은 이 브라우저에만 저장됩니다. */
+const MOCK_KEY = 'mock.records.v1';
+const MOCK_LETTERS = 'ABCDE';
+const MOCK_LEVELS = { easy: ['기초', ''], mid: ['중급', 'mid'], hard: ['실전', 'hard'] };
+const MOCK = { test: null, qs: [], lang: 'zh', i: 0, ans: {}, flag: {}, mode: 'exam', view: 'intro', start: 0, used: 0, timer: 0, result: null };
+
+const mockTests = () => siteList('tests').filter(t => t && t.enabled !== false && t.id && t.title);
+const mockTest = id => mockTests().find(t => t.id === id);
+const mockQuestions = id => siteList('questions').filter(q => q && q.test === id && q.enabled !== false && (q.stem || q.stemEn) && MOCK_LETTERS.includes(q.answer || '?'))
+  .sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+const mockLangs = t => t.langs === 'zh' ? ['zh'] : t.langs === 'en' ? ['en'] : ['zh', 'en'];
+const MOCK_LANG_LABEL = { zh: '中文', en: 'English' };
+const mockStem = (q, lang) => (lang === 'en' && q.stemEn ? q.stemEn : q.stem) || q.stemEn || '';
+function mockChoices(q, lang) {
+  const raw = (lang === 'en' && q.choicesEn ? q.choicesEn : q.choices) || q.choicesEn || '';
+  return String(raw).split('\n').map(s => s.trim()).filter(Boolean).map(s => s.replace(/^[A-Ea-e]\s*[.)、．:：]\s*/, '')).slice(0, 5);
+}
+const mockText = html => { const d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+const mockFmt = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
+function mockRecords() { try { return JSON.parse(localStorage.getItem(MOCK_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function mockSaveRecord(id, rec) {
+  const all = mockRecords();
+  all[id] = [rec].concat(all[id] || []).slice(0, 10);
+  try { localStorage.setItem(MOCK_KEY, JSON.stringify(all)); } catch (e) { /* 저장 불가 브라우저 */ }
+}
+const mockBest = id => (mockRecords()[id] || []).filter(r => r.mode === 'exam').reduce((m, r) => Math.max(m, r.score), -1);
+
+/* 학습센터 카드 */
+function mockCardHtml(t) {
+  const c = studyCourse(t.cat), n = mockQuestions(t.id).length, best = mockBest(t.id);
+  return `<div class="st-card" data-mock-open="${esc(t.id)}" tabindex="0" role="button">`
+    + `<div class="st-thumb p-questions"><span class="st-type">모의고사</span>${best >= 0 ? `<span class="st-pin">최고 ${best}점</span>` : ''}<i class="fas fa-stopwatch"></i></div>`
+    + `<div class="st-body"><div class="st-cat">${esc(c ? studyCourseLabel(c) : '')}</div><div class="st-title">${esc(t.title)}</div>`
+    + `${t.desc ? `<div class="st-desc">${esc(t.desc)}</div>` : ''}<div class="st-meta">${n}문항 · ${Number(t.minutes) || 0}분 · ${mockLangs(t).map(l => MOCK_LANG_LABEL[l]).join(' / ')}</div></div>`
+    + `<div class="st-foot">시험 보기 <i class="fas fa-arrow-right"></i></div></div>`;
+}
+/* exam = 'csca' 처럼 시험 전체, course = 'csca:math' 처럼 한 과목 */
+function mockListHtml(filter, title) {
+  const list = mockTests().filter(filter).filter(t => mockQuestions(t.id).length);
+  if (!list.length) return '';
+  return `<div class="mk-list-h">${esc(title)} <small>제한 시간 · 자동 채점 · 해설 · AI 튜터 해설</small></div><div class="mk-list">${list.map(mockCardHtml).join('')}</div>`;
+}
+
+/* ---------- 열기 · 닫기 ---------- */
+function openMock(id) {
+  const t = mockTest(id);
+  if (!t) return;
+  Object.assign(MOCK, { test: t, qs: mockQuestions(id), i: 0, ans: {}, flag: {}, view: 'intro', mode: 'exam', result: null });
+  if (!mockLangs(t).includes(MOCK.lang)) MOCK.lang = mockLangs(t)[0];
+  document.getElementById('mockOverlay').classList.add('open');
+  renderMock();
+}
+function closeMock(force) {
+  if (!force && MOCK.view === 'exam' && MOCK.mode === 'exam' && Object.keys(MOCK.ans).length && !confirm('시험을 그만둘까요? 이번 기록은 저장되지 않습니다.')) return;
+  clearInterval(MOCK.timer);
+  document.getElementById('mockOverlay').classList.remove('open');
+  if (document.getElementById('studyOverlay').classList.contains('open')) renderStudyPage();
+}
+function mockStart(mode, only) {
+  MOCK.mode = mode;
+  MOCK.qs = only || mockQuestions(MOCK.test.id);
+  Object.assign(MOCK, { i: 0, ans: {}, flag: {}, view: 'exam', start: Date.now(), used: 0, result: null });
+  clearInterval(MOCK.timer);
+  MOCK.timer = setInterval(mockTick, 1000);
+  renderMock();
+}
+function mockLeft() { return (Number(MOCK.test.minutes) || 0) * 60 - (Date.now() - MOCK.start) / 1000; }
+function mockTick() {
+  if (MOCK.view !== 'exam') { clearInterval(MOCK.timer); return; }
+  if (MOCK.mode === 'exam' && Number(MOCK.test.minutes) && mockLeft() <= 0) { mockSubmit(true); return; }
+  renderMockTimer();
+}
+function renderMockTimer() {
+  const el = document.getElementById('mkTimer');
+  if (MOCK.view !== 'exam') { el.innerHTML = ''; el.className = 'mk-timer'; return; }
+  if (MOCK.mode === 'exam' && Number(MOCK.test.minutes)) {
+    const left = mockLeft();
+    el.innerHTML = `<i class="far fa-clock"></i> ${mockFmt(left)}`;
+    el.className = 'mk-timer' + (left <= 60 * Math.min(5, Number(MOCK.test.minutes) / 4) ? ' warn' : '');
+  } else {
+    el.innerHTML = `<i class="fas fa-stopwatch"></i> ${mockFmt((Date.now() - MOCK.start) / 1000)}`;
+    el.className = 'mk-timer';
+  }
+}
+
+/* ---------- 그리기 ---------- */
+function renderMock() {
+  const t = MOCK.test, c = studyCourse(t.cat);
+  document.getElementById('mkSub').textContent = [c ? studyCourseLabel(c) : '', MOCK.view === 'exam' && MOCK.mode === 'practice' ? '연습 모드' : '모의고사'].filter(Boolean).join(' · ');
+  document.getElementById('mkTitle').textContent = t.title;
+  const langs = mockLangs(t);
+  document.getElementById('mkLangs').innerHTML = langs.length > 1 && MOCK.view !== 'intro'
+    ? langs.map(l => `<button class="${MOCK.lang === l ? 'on' : ''}" data-mock-lang="${l}">${MOCK_LANG_LABEL[l]}</button>`).join('') : '';
+  renderMockTimer();
+  const body = document.getElementById('mkBody');
+  if (MOCK.view === 'intro') body.innerHTML = mockIntroHtml();
+  else if (MOCK.view === 'exam') body.innerHTML = mockExamHtml();
+  else body.innerHTML = mockResultHtml();
+  body.scrollTop = 0;
+}
+function mockIntroHtml() {
+  const t = MOCK.test, qs = mockQuestions(t.id), langs = mockLangs(t);
+  const recs = (mockRecords()[t.id] || []).slice(0, 5);
+  return `<div class="mk-intro"><h2>${esc(t.title)}</h2>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}`
+    + `<div class="mk-facts"><div>문항 수<b>${qs.length}</b></div><div>제한 시간<b>${Number(t.minutes) || '-'}분</b></div><div>최고 점수<b>${mockBest(t.id) >= 0 ? mockBest(t.id) + '점' : '-'}</b></div></div>`
+    + (langs.length > 1 ? `<div class="mk-h">시험 언어</div><div class="mk-pick">${langs.map(l => `<label class="${MOCK.lang === l ? 'on' : ''}"><input type="radio" name="mkLang" value="${l}" data-mock-lang="${l}"${MOCK.lang === l ? ' checked' : ''}> ${MOCK_LANG_LABEL[l]}</label>`).join('')}</div>` : '')
+    + `<div class="mk-actions"><button class="mk-btn solid" data-mock-start="exam"${qs.length ? '' : ' disabled'}><i class="fas fa-play"></i> 시험 시작</button>`
+    + `<button class="mk-btn" data-mock-start="practice"${qs.length ? '' : ' disabled'}>연습 모드 (시간 제한 없이 바로 채점)</button></div>`
+    + (recs.length ? `<div class="mk-h">최근 기록</div><div class="mk-recs">${recs.map(r => `<div><b>${r.score}점</b><span>${r.right}/${r.total}문항</span><span>${mockFmt(r.secs)}</span><span>${MOCK_LANG_LABEL[r.lang] || ''}</span><span>${r.mode === 'practice' ? '연습' : '시험'}</span><span style="margin-left:auto;color:#9ca3af;">${esc(r.date)}</span></div>`).join('')}</div>` : '')
+    + `<div class="mk-note">시간이 끝나면 자동으로 제출됩니다. 문제를 풀다가 다른 언어로 바꿔 볼 수 있고, 키보드 1~5(또는 A~E)로 답을, ← → 로 문제를 옮길 수 있습니다. 기록은 이 브라우저에만 저장됩니다.</div></div>`;
+}
+function mockLevelHtml(q) {
+  const lv = MOCK_LEVELS[q.level];
+  return lv ? `<span class="mk-level ${lv[1]}">${lv[0]}</span>` : '';
+}
+function mockExamHtml() {
+  const q = MOCK.qs[MOCK.i], n = MOCK.qs.length, lang = MOCK.lang;
+  const mine = MOCK.ans[MOCK.i], right = MOCK_LETTERS.indexOf(q.answer);
+  const reveal = MOCK.mode === 'practice' && mine !== undefined;
+  const choices = mockChoices(q, lang).map((txt, k) => {
+    const cls = reveal ? (k === right ? ' right' : k === mine ? ' wrong' : '') : (k === mine ? ' on' : '');
+    return `<button class="mk-choice${cls}" data-mock-ans="${k}"${reveal ? ' disabled' : ''}><b>${MOCK_LETTERS[k]}</b><span>${txt}</span></button>`;
+  }).join('');
+  const exp = reveal ? mockExplainHtml(q, mine) : '';
+  const answered = Object.keys(MOCK.ans).length;
+  const cells = MOCK.qs.map((x, k) => {
+    let cls = MOCK.ans[k] !== undefined ? ' done' : '';
+    if (MOCK.mode === 'practice' && MOCK.ans[k] !== undefined) cls = MOCK.ans[k] === MOCK_LETTERS.indexOf(x.answer) ? ' right' : ' wrong';
+    return `<button class="mk-cell${cls}${k === MOCK.i ? ' cur' : ''}${MOCK.flag[k] ? ' flag' : ''}" data-mock-go="${k}">${k + 1}</button>`;
+  }).join('');
+  return `<div class="mk-exam"><div class="mk-q">`
+    + `<div class="mk-qtop"><span class="mk-qno">문제 ${MOCK.i + 1}</span><span>/ ${n}</span>${mockLevelHtml(q)}<button class="mk-flag${MOCK.flag[MOCK.i] ? ' on' : ''}" data-mock-flag="1"><i class="fas fa-flag"></i> 나중에 다시 보기</button></div>`
+    + `<div class="mk-stem">${mockStem(q, lang)}</div><div class="mk-choices">${choices}</div>${exp}`
+    + `<div class="mk-nav"><button class="mk-btn" data-mock-go="${MOCK.i - 1}"${MOCK.i ? '' : ' disabled'}><i class="fas fa-arrow-left"></i> 이전</button>`
+    + (MOCK.i < n - 1 ? `<button class="mk-btn solid" data-mock-go="${MOCK.i + 1}">다음 <i class="fas fa-arrow-right"></i></button>` : `<button class="mk-btn solid" data-mock-submit="1">제출하고 채점</button>`)
+    + `</div></div><aside class="mk-side"><div class="mk-side-h">문제 목록</div><div class="mk-grid">${cells}</div>`
+    + `<div class="mk-side-sum">답한 문제 ${answered} / ${n}<br>${Object.values(MOCK.flag).filter(Boolean).length ? `다시 볼 문제 ${Object.values(MOCK.flag).filter(Boolean).length}개` : ''}</div>`
+    + `<button class="mk-btn solid" data-mock-submit="1">제출하고 채점</button></aside></div>`;
+}
+function mockExplainHtml(q, mine) {
+  const right = MOCK_LETTERS.indexOf(q.answer), ok = mine === right;
+  return `<div class="mk-exp"><div class="mk-exp-h ${ok ? 'ok' : 'no'}">${mine === undefined ? '' : ok ? '정답입니다!' : `오답입니다. 정답은 ${q.answer}`}</div>${q.explain || '<span style="color:#9ca3af;">해설이 아직 없습니다.</span>'}`
+    + (studyAiOn() ? `<div style="margin-top:10px;"><button class="mk-mini" style="margin-left:0;" data-mock-ai="${MOCK.qs.indexOf(q)}"><i class="fas fa-robot"></i> AI 튜터에게 이 문제 물어보기</button></div>` : '') + '</div>';
+}
+function mockSubmit(auto) {
+  const n = MOCK.qs.length, answered = Object.keys(MOCK.ans).length;
+  if (!auto && answered < n && !confirm(`아직 ${n - answered}문제를 풀지 않았습니다. 제출할까요?`)) return;
+  clearInterval(MOCK.timer);
+  const secs = Math.round((Date.now() - MOCK.start) / 1000);
+  const rows = MOCK.qs.map((q, k) => ({ q, k, mine: MOCK.ans[k], ok: MOCK.ans[k] === MOCK_LETTERS.indexOf(q.answer) }));
+  const right = rows.filter(r => r.ok).length;
+  const score = n ? Math.round(right / n * 100) : 0;
+  MOCK.result = { rows, right, score, secs, auto };
+  const d = new Date();
+  mockSaveRecord(MOCK.test.id, { score, right, total: n, secs, lang: MOCK.lang, mode: MOCK.mode, date: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` });
+  MOCK.view = 'result';
+  renderMock();
+}
+function mockResultHtml() {
+  const r = MOCK.result, n = MOCK.qs.length, lang = MOCK.lang;
+  const byLevel = Object.entries(MOCK_LEVELS).map(([k, [name]]) => {
+    const rows = r.rows.filter(x => x.q.level === k);
+    return rows.length ? `${name} ${rows.filter(x => x.ok).length}/${rows.length}` : '';
+  }).filter(Boolean).join(' · ');
+  const msg = r.score >= 90 ? '아주 좋아요! 실전 시간에 맞춰 한 번 더 풀어 보며 속도를 점검하세요.'
+    : r.score >= 70 ? '좋아요. 틀린 문제의 해설을 확인하고 같은 단원 강의로 빈틈을 채우세요.'
+    : r.score >= 40 ? '기본은 잡혀 있어요. 틀린 문제를 다시 풀고, 단원별 Key Notes부터 복습하세요.'
+    : '개념부터 차근차근 다시 보세요. 학습센터의 Key Notes와 강의를 먼저 보고 연습 모드로 풀어 보세요.';
+  const wrong = r.rows.filter(x => !x.ok).map(x => x.q);
+  const rev = r.rows.map(x => {
+    const ch = mockChoices(x.q, lang);
+    const mine = x.mine === undefined ? '풀지 않음' : `${MOCK_LETTERS[x.mine]}. ${mockText(ch[x.mine])}`;
+    const ans = MOCK_LETTERS.indexOf(x.q.answer);
+    return `<div class="mk-rev-item"><div class="mk-rev-top"><b>${x.k + 1}번</b>${mockLevelHtml(x.q)}<span class="${x.ok ? 'ok' : 'no'}">${x.ok ? '○ 정답' : '× 오답'}</span>`
+      + (studyAiOn() ? `<button class="mk-mini" data-mock-ai="${x.k}"><i class="fas fa-robot"></i> AI 해설</button>` : '') + '</div>'
+      + `<div class="mk-rev-stem">${mockStem(x.q, lang)}</div>`
+      + `<div class="mk-rev-ans">내 답: ${esc(mine)} &nbsp;·&nbsp; 정답: <b>${x.q.answer}. ${esc(mockText(ch[ans]))}</b></div>`
+      + `<details${x.ok ? '' : ' open'}><summary>해설 보기</summary><div class="mk-exp">${x.q.explain || '해설이 아직 없습니다.'}</div></details></div>`;
+  }).join('');
+  return `<div class="mk-result"><div class="mk-score"><div class="mk-big">점수<b>${r.score}점</b></div><div>맞힌 문제<b>${r.right} / ${n}</b></div><div>걸린 시간<b>${mockFmt(r.secs)}</b></div></div>`
+    + `<div class="mk-msg">${r.auto ? '<b>시간이 끝나 자동으로 제출했습니다.</b> ' : ''}${esc(msg)}${byLevel ? `<br><span style="color:#6b7280;font-size:13px;">난이도별: ${esc(byLevel)}</span>` : ''}</div>`
+    + `<div class="mk-actions">${wrong.length ? `<button class="mk-btn solid" data-mock-retry="wrong"><i class="fas fa-redo"></i> 틀린 문제 ${wrong.length}개 다시 풀기</button>` : ''}`
+    + `<button class="mk-btn" data-mock-retry="all">처음부터 다시</button><button class="mk-btn" onclick="closeMock(true)">닫기</button></div>`
+    + `<div class="mk-rev"><div class="mk-h">문제별 해설</div>${rev}</div></div>`;
+}
+
+/* AI 튜터에게 넘길 문제 내용 */
+function mockAiContext(k) {
+  const q = MOCK.qs[k], lang = MOCK.lang, ch = mockChoices(q, lang), mine = MOCK.ans[k];
+  const text = [`문제 (${MOCK_LANG_LABEL[lang]}): ${mockText(mockStem(q, lang))}`, ...ch.map((c, i) => `${MOCK_LETTERS[i]}. ${mockText(c)}`),
+    `정답: ${q.answer}`, `학생의 답: ${mine === undefined ? '풀지 않음' : MOCK_LETTERS[mine]}`, q.explain ? `해설: ${mockText(q.explain)}` : ''].filter(Boolean).join('\n');
+  return { title: `${MOCK.test.title} ${k + 1}번`, text, kind: 'question' };
+}
+
+/* ---------- 입력 ---------- */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-mock-open]');
+  if (open) { openMock(open.dataset.mockOpen); return; }
+  if (!e.target.closest('#mockOverlay')) return;
+  const el = e.target.closest('[data-mock-lang], [data-mock-start], [data-mock-ans], [data-mock-go], [data-mock-flag], [data-mock-submit], [data-mock-retry], [data-mock-ai]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.mockLang) { MOCK.lang = d.mockLang; renderMock(); }
+  else if (d.mockStart) mockStart(d.mockStart);
+  else if (d.mockAns !== undefined) {
+    if (MOCK.mode === 'practice' && MOCK.ans[MOCK.i] !== undefined) return;
+    MOCK.ans[MOCK.i] = +d.mockAns; renderMock();
+  }
+  else if (d.mockGo !== undefined) { const k = +d.mockGo; if (k >= 0 && k < MOCK.qs.length) { MOCK.i = k; renderMock(); } }
+  else if (d.mockFlag) { MOCK.flag[MOCK.i] = !MOCK.flag[MOCK.i]; renderMock(); }
+  else if (d.mockSubmit) mockSubmit(false);
+  else if (d.mockRetry) mockStart(d.mockRetry === 'wrong' ? 'practice' : MOCK.mode, d.mockRetry === 'wrong' ? MOCK.result.rows.filter(x => !x.ok).map(x => x.q) : null);
+  else if (d.mockAi !== undefined) openAiTutor(mockAiContext(+d.mockAi));
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('mockOverlay').classList.contains('open')) return;
+  if (e.target.closest && e.target.closest('input, textarea, #aiPanel')) return;
+  if (e.key === 'Escape') { closeMock(); return; }
+  if (MOCK.view !== 'exam') { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-mock-open]')) openMock(e.target.dataset.mockOpen); return; }
+  const k = '12345'.indexOf(e.key) >= 0 ? '12345'.indexOf(e.key) : MOCK_LETTERS.indexOf(e.key.toUpperCase());
+  if (k >= 0 && k < mockChoices(MOCK.qs[MOCK.i], MOCK.lang).length && !(MOCK.mode === 'practice' && MOCK.ans[MOCK.i] !== undefined)) { MOCK.ans[MOCK.i] = k; renderMock(); }
+  else if (e.key === 'ArrowRight' && MOCK.i < MOCK.qs.length - 1) { MOCK.i++; renderMock(); }
+  else if (e.key === 'ArrowLeft' && MOCK.i > 0) { MOCK.i--; renderMock(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-mock-open]') && !document.getElementById('mockOverlay').classList.contains('open')) openMock(e.target.dataset.mockOpen);
 });
 </script>
 

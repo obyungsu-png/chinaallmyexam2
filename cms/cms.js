@@ -257,6 +257,44 @@
           create: () => ({ title: '', weight: '', topics: '' }),
           sub: [{ key: 'title', ph: '단원 이름 (예: 함수)' }, { key: 'weight', ph: '비중 (선택)' }, { key: 'topics', ph: '주제 — 쉼표로 구분' }] },
       ] },
+    { id: 'tests', key: 'tests', type: 'list', label: '모의고사', icon: 'fa-stopwatch',
+      help: '학습센터의 CSCA 모의고사 목록입니다. 시험을 만든 뒤 "모의고사 문제"에서 이 시험을 골라 문제를 넣으세요. 학생은 시험 언어(中文/English)를 고르고, 제한 시간 안에 풀면 자동 채점과 해설, AI 튜터 해설을 볼 수 있습니다. 문제가 하나도 없는 시험은 사이트에 보이지 않습니다.',
+      title: t => t.title, sub: t => shown(t) + studyCat(t.cat) + ` · ${t.minutes || 0}분 · 문제 ${(draft.content.questions || []).filter(q => q.test === t.id).length}개`,
+      create: () => ({ enabled: true, id: 'test-' + Date.now().toString(36), cat: 'csca:math', title: '새 모의고사', minutes: 60, langs: 'both', desc: '' }),
+      fields: [
+        { path: 'enabled', label: '공개', type: 'checkbox' },
+        { path: 'title', label: '시험 이름', type: 'text', hint: '예: CSCA 수학 모의고사 2회' },
+        { path: 'cat', label: '과목', type: 'select', options: () => STUDY_CAT_OPTS() },
+        { path: 'minutes', label: '제한 시간 (분)', type: 'text', hint: '실제 시험: 수학·물리·화학 60분 48문항, 전문 중국어 90분 80문항' },
+        { path: 'langs', label: '시험 언어', type: 'select', options: [['both', '中文 + English (학생이 골라서 풂)'], ['zh', '中文만'], ['en', 'English만']] },
+        { path: 'desc', label: '설명', type: 'textarea', rows: 2 },
+        { path: 'id', label: '시험 코드', type: 'text', hint: '문제가 이 값으로 연결됩니다. 바꾸지 마세요' },
+      ] },
+    { id: 'questions', key: 'questions', type: 'list', label: '모의고사 문제', icon: 'fa-list-ol',
+      help: '모의고사 문제입니다. 문제와 보기는 <b>中文</b>과 <b>English</b>를 함께 넣으면 학생이 고른 언어로 보입니다 (한쪽만 넣으면 그 언어로만 보임). 보기는 한 줄에 하나씩, "A. …" 처럼 써도 되고 글자만 써도 됩니다. 문제와 해설에는 그림(&lt;img&gt;)과 x&lt;sup&gt;2&lt;/sup&gt; 같은 HTML을 쓸 수 있습니다.<br>'
+        + '직접 만든 문제나 사용 허락을 받은 문제만 올려 주세요. 다른 사이트·교재의 문제를 그대로 옮기면 저작권 문제가 생길 수 있습니다.',
+      title: q => `${testName(q.test)} ${q.no || ''}번`, sub: q => (q.enabled === false ? '숨김 · ' : '') + `정답 ${q.answer || '?'} · ` + stripTags(q.stem || q.stemEn).slice(0, 40),
+      create: () => {
+        const cur = currentItems()[state.index] || {};
+        const test = cur.test || ((draft.content.tests || [])[0] || {}).id || '';
+        const no = Math.max(0, ...(draft.content.questions || []).filter(q => q.test === test).map(q => Number(q.no) || 0)) + 1;
+        return { enabled: true, test, no, level: 'easy', stem: '', choices: 'A. \nB. \nC. \nD. ', stemEn: '', choicesEn: '', answer: 'A', explain: '' };
+      },
+      fields: [
+        { path: 'enabled', label: '공개', type: 'checkbox' },
+        { path: 'test', label: '모의고사', type: 'select', options: () => (draft.content.tests || []).map(t => [t.id, t.title]) },
+        { path: 'no', label: '문제 번호', type: 'text', hint: '이 순서대로 나옵니다' },
+        { path: 'level', label: '난이도', type: 'select', options: [['easy', '기초'], ['mid', '중급'], ['hard', '실전']] },
+        { path: 'answer', label: '정답', type: 'select', options: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E']] },
+        { heading: '中文' },
+        { path: 'stem', label: '문제 (中文)', type: 'html', rows: 4 },
+        { path: 'choices', label: '보기 (中文 · 한 줄에 하나)', type: 'textarea', rows: 5 },
+        { heading: 'English' },
+        { path: 'stemEn', label: '문제 (English)', type: 'html', rows: 4 },
+        { path: 'choicesEn', label: '보기 (English · 한 줄에 하나)', type: 'textarea', rows: 5 },
+        { heading: '해설' },
+        { path: 'explain', label: '해설 (한국어)', type: 'html', rows: 6 },
+      ] },
     { id: 'study', key: 'study', type: 'list', label: '강의 · 자료 · 링크', icon: 'fa-chalkboard-teacher',
       help: 'CSCA·HSK 학습센터에 올라가는 콘텐츠입니다. <b>과목 → 단원 → 주제</b>를 고르고, <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)과 <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요. 강의는 <b>강사</b>를 고르면 학생이 두 강사를 바꿔 들을 수 있습니다.<br>'
         + '· <b>자료 언어</b>: 수학·물리·화학처럼 중문/영문 중 골라 응시하는 과목은 같은 강의·자료를 中文판과 English판으로 각각 올리고 언어를 고르세요. 학생이 과목 화면에서 "시험 언어"를 고르면 그 언어 자료와 "공통" 자료만 보입니다. 한국어 해설처럼 두 언어 학생 모두 볼 자료는 "공통"으로 두세요.<br>'
@@ -329,6 +367,7 @@
   ];
   /* 학습센터 과목 · 단원 · 주제 · 구성 · 형식 (사이트의 STUDY_PARTS · STUDY_TYPES 와 같은 목록) */
   const EXAM_NAME = { csca: 'CSCA', hsk: 'HSK' };
+  const testName = id => ((draft.content.tests || []).find(t => t.id === id) || { title: id || '(시험 없음)' }).title;
   const STUDY_CAT_OPTS = () => (draft.content.courses || []).filter(c => c.id).map(c => [c.id, `${EXAM_NAME[c.exam] || ''} · ${c.name}`]);
   const courseOf = x => (draft.content.courses || []).find(c => c.id === x.cat);
   const unitsOf = c => ((c && c.units) || []).filter(u => u && u.title);
@@ -408,7 +447,7 @@
   );
   const GROUPS = [
     ['', ['dashboard']],
-    ['CSCA·HSK 학습센터', ['courses', 'study']],
+    ['CSCA·HSK 학습센터', ['courses', 'study', 'tests', 'questions']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],
     ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'resources']],
@@ -1036,6 +1075,14 @@
     (content.admissions || []).forEach(a => { if (!cns.has(a.univ)) problems.push(`전형정보 "${a.univ || '(대학 미선택)'} · ${a.course}"의 대학을 찾을 수 없습니다.`); });
     (content.depts || []).forEach(d => { if (!cns.has(d.univ)) problems.push(`학과정보 "${d.ko}"의 대학을 찾을 수 없습니다.`); });
     const courseIds = new Set((content.courses || []).map(c => c.id));
+    const testIds = new Set((content.tests || []).map(t => t.id));
+    (content.tests || []).forEach(t => { if (!courseIds.has(t.cat)) problems.push(`모의고사 "${t.title}"의 과목(${t.cat || '없음'})을 찾을 수 없습니다.`); });
+    (content.questions || []).forEach(q => {
+      const where = `모의고사 문제 "${(content.tests || []).find(t => t.id === q.test) ? (content.tests.find(t => t.id === q.test).title) : q.test} ${q.no}번"`;
+      if (!testIds.has(q.test)) problems.push(`${where}의 시험을 찾을 수 없습니다.`);
+      const n = Math.max(...['choices', 'choicesEn'].map(k => String(q[k] || '').split('\n').filter(x => x.trim()).length));
+      if ('ABCDE'.indexOf(q.answer) >= n) problems.push(`${where}: 정답 ${q.answer} 에 해당하는 보기가 없습니다.`);
+    });
     (content.study || []).forEach(x => { if (x.title && !courseIds.has(x.cat)) problems.push(`학습센터 자료 "${x.title}"의 과목(${x.cat || '없음'})을 찾을 수 없습니다.`); });
     const slugs = new Set();
     (content.pages || []).forEach(pg => {

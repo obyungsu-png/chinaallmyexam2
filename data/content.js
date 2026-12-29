@@ -1,7 +1,7 @@
 /* 사이트 콘텐츠 데이터 — '메뉴편집'(CMS)에서 편집·게시하면 이 파일이 갱신됩니다. 직접 수정 시 JSON 형식을 유지하세요. */
 window.SITE_CONTENT = {
  "version": 1,
- "updatedAt": "2026-12-04T05:00:00.000Z",
+ "updatedAt": "2026-12-29T03:00:00.000Z",
  "settings": {
   "logoMain": "중국대학",
   "logoSub": "One Stop",
@@ -2248,6 +2248,382 @@ window.SITE_CONTENT = {
    "date": "2026-12-04"
   }
  ],
+ "tests": [
+  {
+   "enabled": true,
+   "id": "csca-math-1",
+   "cat": "csca:math",
+   "title": "CSCA 수학 미니 모의고사 1회",
+   "minutes": 15,
+   "langs": "both",
+   "desc": "집합·이차함수·로그·삼각함수·수열·직선·확률·부등식·벡터 10문항. 실제 시험은 60분 48문항입니다."
+  },
+  {
+   "enabled": true,
+   "id": "csca-phys-1",
+   "cat": "csca:phys",
+   "title": "CSCA 물리 미니 모의고사 1회",
+   "minutes": 9,
+   "langs": "both",
+   "desc": "등가속도 운동·뉴턴 법칙·옴의 법칙·자유 낙하·병렬 저항·운동 에너지 6문항. 실제 시험은 60분 48문항입니다."
+  },
+  {
+   "enabled": true,
+   "id": "csca-chem-1",
+   "cat": "csca:chem",
+   "title": "CSCA 화학 미니 모의고사 1회",
+   "minutes": 9,
+   "langs": "both",
+   "desc": "순물질·몰질량·pH·주기율표·몰 계산·연소 반응 6문항. 실제 시험은 60분 48문항입니다."
+  },
+  {
+   "enabled": true,
+   "id": "csca-chn-1",
+   "cat": "csca:chn",
+   "title": "CSCA 전문 중국어 미니 모의고사 1회",
+   "minutes": 8,
+   "langs": "zh",
+   "desc": "어휘·접속사·반의어·이과 문장 이해·성어 표기·짧은 독해 6문항. 실제 시험은 90분 80문항입니다."
+  }
+ ],
+ "questions": [
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 1,
+   "level": "easy",
+   "stem": "已知集合 A = {1, 2, 3}，B = {2, 3, 4}，则 A ∩ B = （　）",
+   "choices": "A. {1}\nB. {2, 3}\nC. {1, 2, 3, 4}\nD. {4}",
+   "stemEn": "Given sets A = {1, 2, 3} and B = {2, 3, 4}, find A ∩ B.",
+   "choicesEn": "A. {1}\nB. {2, 3}\nC. {1, 2, 3, 4}\nD. {4}",
+   "answer": "B",
+   "explain": "교집합(∩)은 두 집합에 <b>모두</b> 들어 있는 원소입니다. A와 B에 함께 있는 원소는 2와 3이므로 {2, 3}입니다. {1, 2, 3, 4}는 합집합(∪)입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 2,
+   "level": "easy",
+   "stem": "函数 f(x) = x² − 4x + 3 的最小值是（　）",
+   "choices": "A. −1\nB. 0\nC. 1\nD. 3",
+   "stemEn": "What is the minimum value of f(x) = x² − 4x + 3?",
+   "choicesEn": "A. −1\nB. 0\nC. 1\nD. 3",
+   "answer": "A",
+   "explain": "완전제곱식으로 바꾸면 f(x) = (x − 2)² − 1 입니다. (x − 2)² ≥ 0 이므로 x = 2 일 때 최솟값 −1 을 가집니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 3,
+   "level": "easy",
+   "stem": "log₂8 + log₂(1/2) = （　）",
+   "choices": "A. −2\nB. 2\nC. 3\nD. 4",
+   "stemEn": "log₂8 + log₂(1/2) = ?",
+   "choicesEn": "A. −2\nB. 2\nC. 3\nD. 4",
+   "answer": "B",
+   "explain": "log₂8 = 3 (2³ = 8), log₂(1/2) = −1 (2⁻¹ = 1/2) 이므로 3 + (−1) = 2 입니다. 로그의 합으로 log₂(8 × 1/2) = log₂4 = 2 로 계산해도 됩니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 4,
+   "level": "easy",
+   "stem": "sin 30° · cos 60° = （　）",
+   "choices": "A. 1/2\nB. √3/4\nC. 1/4\nD. 3/4",
+   "stemEn": "sin 30° · cos 60° = ?",
+   "choicesEn": "A. 1/2\nB. √3/4\nC. 1/4\nD. 3/4",
+   "answer": "C",
+   "explain": "sin 30° = 1/2, cos 60° = 1/2 이므로 곱은 1/4 입니다. 특수각(30°, 45°, 60°)의 삼각비 값은 외워 두면 시간을 크게 아낄 수 있습니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 5,
+   "level": "mid",
+   "stem": "在等差数列 {aₙ} 中，a₁ = 2，公差 d = 3，则 a₁₀ = （　）",
+   "choices": "A. 27\nB. 29\nC. 30\nD. 32",
+   "stemEn": "In the arithmetic sequence {aₙ}, a₁ = 2 and the common difference d = 3. Find a₁₀.",
+   "choicesEn": "A. 27\nB. 29\nC. 30\nD. 32",
+   "answer": "B",
+   "explain": "등차수열의 일반항 aₙ = a₁ + (n − 1)d 에 넣으면 a₁₀ = 2 + 9 × 3 = 29 입니다. (n − 1) 대신 n 을 곱해 32 를 고르는 실수가 많습니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 6,
+   "level": "hard",
+   "stem": "在等比数列 {aₙ} 中，a₁ = 1，公比 q = 2，则前 5 项和 S₅ = （　）",
+   "choices": "A. 15\nB. 16\nC. 31\nD. 32",
+   "stemEn": "In the geometric sequence {aₙ}, a₁ = 1 and the common ratio q = 2. Find the sum of the first 5 terms, S₅.",
+   "choicesEn": "A. 15\nB. 16\nC. 31\nD. 32",
+   "answer": "C",
+   "explain": "등비수열의 합 Sₙ = a₁(qⁿ − 1)/(q − 1) 에 넣으면 S₅ = (2⁵ − 1)/(2 − 1) = 31 입니다. 직접 더해도 1 + 2 + 4 + 8 + 16 = 31 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 7,
+   "level": "mid",
+   "stem": "直线 y = 2x + 1 与直线 y = −x + 4 的交点坐标是（　）",
+   "choices": "A. (3, 1)\nB. (2, 5)\nC. (−1, −1)\nD. (1, 3)",
+   "stemEn": "Find the intersection point of the lines y = 2x + 1 and y = −x + 4.",
+   "choicesEn": "A. (3, 1)\nB. (2, 5)\nC. (−1, −1)\nD. (1, 3)",
+   "answer": "D",
+   "explain": "두 식을 같다고 놓으면 2x + 1 = −x + 4 → 3x = 3 → x = 1 이고, y = 2 × 1 + 1 = 3 입니다. 교점은 (1, 3) 입니다. (2, 5)는 첫 번째 직선 위의 점일 뿐입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 8,
+   "level": "easy",
+   "stem": "抛掷一枚质地均匀的骰子，朝上的点数为偶数的概率是（　）",
+   "choices": "A. 1/6\nB. 1/3\nC. 1/2\nD. 2/3",
+   "stemEn": "A fair die is rolled once. What is the probability that the number facing up is even?",
+   "choicesEn": "A. 1/6\nB. 1/3\nC. 1/2\nD. 2/3",
+   "answer": "C",
+   "explain": "전체 경우는 1~6 의 6가지, 짝수는 2·4·6 의 3가지이므로 확률은 3/6 = 1/2 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 9,
+   "level": "mid",
+   "stem": "不等式 x² − 5x + 6 < 0 的解集是（　）",
+   "choices": "A. {x | x < 2}\nB. {x | 2 < x < 3}\nC. {x | x > 3}\nD. {x | x < 2 或 x > 3}",
+   "stemEn": "Find the solution set of the inequality x² − 5x + 6 < 0.",
+   "choicesEn": "A. {x | x < 2}\nB. {x | 2 < x < 3}\nC. {x | x > 3}\nD. {x | x < 2 or x > 3}",
+   "answer": "B",
+   "explain": "인수분해하면 (x − 2)(x − 3) < 0 입니다. 두 근 2와 3 <b>사이</b>에서 값이 음수가 되므로 2 < x < 3 입니다. 부등호가 > 0 이면 D 가 답이 됩니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-math-1",
+   "no": 10,
+   "level": "mid",
+   "stem": "已知向量 a = (1, 2)，b = (3, −1)，则 a · b = （　）",
+   "choices": "A. 5\nB. −1\nC. 7\nD. 1",
+   "stemEn": "Given vectors a = (1, 2) and b = (3, −1), find a · b.",
+   "choicesEn": "A. 5\nB. −1\nC. 7\nD. 1",
+   "answer": "D",
+   "explain": "내적은 같은 성분끼리 곱해 더합니다: a · b = 1 × 3 + 2 × (−1) = 3 − 2 = 1 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 1,
+   "level": "easy",
+   "stem": "一个物体从静止开始做匀加速直线运动，加速度为 2 m/s²，则 3 s 末的速度为（　）",
+   "choices": "A. 3 m/s\nB. 5 m/s\nC. 9 m/s\nD. 6 m/s",
+   "stemEn": "An object starts from rest and moves in a straight line with a constant acceleration of 2 m/s². What is its speed at the end of 3 s?",
+   "choicesEn": "A. 3 m/s\nB. 5 m/s\nC. 9 m/s\nD. 6 m/s",
+   "answer": "D",
+   "explain": "처음 속도가 0 인 등가속도 운동에서 v = at 이므로 v = 2 × 3 = 6 m/s 입니다. 9 m/s 는 이동 거리 s = ½at² = 9 m 와 헷갈린 답입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 2,
+   "level": "easy",
+   "stem": "质量为 2 kg 的物体受到 10 N 的合力作用，它的加速度大小为（　）",
+   "choices": "A. 0.2 m/s²\nB. 5 m/s²\nC. 10 m/s²\nD. 20 m/s²",
+   "stemEn": "A net force of 10 N acts on an object of mass 2 kg. What is the magnitude of its acceleration?",
+   "choicesEn": "A. 0.2 m/s²\nB. 5 m/s²\nC. 10 m/s²\nD. 20 m/s²",
+   "answer": "B",
+   "explain": "뉴턴 제2법칙 F = ma 에서 a = F/m = 10/2 = 5 m/s² 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 3,
+   "level": "easy",
+   "stem": "某电阻的阻值为 10 Ω，两端电压为 5 V，通过它的电流为（　）",
+   "choices": "A. 0.5 A\nB. 2 A\nC. 15 A\nD. 50 A",
+   "stemEn": "A 10 Ω resistor has a voltage of 5 V across it. What is the current through it?",
+   "choicesEn": "A. 0.5 A\nB. 2 A\nC. 15 A\nD. 50 A",
+   "answer": "A",
+   "explain": "옴의 법칙 I = U/R 에서 I = 5/10 = 0.5 A 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 4,
+   "level": "mid",
+   "stem": "物体从 20 m 高处由静止自由下落，不计空气阻力，g 取 10 m/s²，物体落到地面所用的时间为（　）",
+   "choices": "A. 2 s\nB. 1 s\nC. √2 s\nD. 4 s",
+   "stemEn": "An object falls freely from rest from a height of 20 m. Ignore air resistance and take g = 10 m/s². How long does it take to reach the ground?",
+   "choicesEn": "A. 2 s\nB. 1 s\nC. √2 s\nD. 4 s",
+   "answer": "A",
+   "explain": "자유 낙하에서 h = ½gt² 이므로 20 = ½ × 10 × t² → t² = 4 → t = 2 s 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 5,
+   "level": "mid",
+   "stem": "阻值分别为 4 Ω 和 6 Ω 的两个电阻并联，并联后的总电阻为（　）",
+   "choices": "A. 10 Ω\nB. 2.4 Ω\nC. 5 Ω\nD. 24 Ω",
+   "stemEn": "Two resistors of 4 Ω and 6 Ω are connected in parallel. What is the equivalent resistance?",
+   "choicesEn": "A. 10 Ω\nB. 2.4 Ω\nC. 5 Ω\nD. 24 Ω",
+   "answer": "B",
+   "explain": "병렬 연결은 1/R = 1/4 + 1/6 = 5/12 이므로 R = 12/5 = 2.4 Ω 입니다 (곱/합 = 24/10). 10 Ω 은 직렬 연결일 때의 값입니다. 병렬 합성 저항은 가장 작은 저항보다 작아야 한다는 점으로 빠르게 검산할 수 있습니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-phys-1",
+   "no": 6,
+   "level": "easy",
+   "stem": "质量为 1 kg 的物体以 4 m/s 的速度运动，它的动能为（　）",
+   "choices": "A. 2 J\nB. 4 J\nC. 8 J\nD. 16 J",
+   "stemEn": "An object of mass 1 kg moves at 4 m/s. What is its kinetic energy?",
+   "choicesEn": "A. 2 J\nB. 4 J\nC. 8 J\nD. 16 J",
+   "answer": "C",
+   "explain": "운동 에너지 Eₖ = ½mv² = ½ × 1 × 4² = 8 J 입니다. ½ 을 빠뜨리면 16 J 이 됩니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 1,
+   "level": "easy",
+   "stem": "下列物质中，属于纯净物的是（　）",
+   "choices": "A. 空气\nB. 海水\nC. 蒸馏水\nD. 石油",
+   "stemEn": "Which of the following is a pure substance?",
+   "choicesEn": "A. Air\nB. Seawater\nC. Distilled water\nD. Petroleum",
+   "answer": "C",
+   "explain": "순물질은 한 가지 물질로만 이루어진 것입니다. 증류수(H₂O)는 순물질이고, 공기·바닷물·석유는 여러 물질이 섞인 혼합물입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 2,
+   "level": "easy",
+   "stem": "水（H₂O）的摩尔质量是（H：1，O：16）（　）",
+   "choices": "A. 18 g/mol\nB. 16 g/mol\nC. 17 g/mol\nD. 20 g/mol",
+   "stemEn": "What is the molar mass of water (H₂O)? (H: 1, O: 16)",
+   "choicesEn": "A. 18 g/mol\nB. 16 g/mol\nC. 17 g/mol\nD. 20 g/mol",
+   "answer": "A",
+   "explain": "1 × 2 + 16 = 18 이므로 18 g/mol 입니다. 몰질량의 단위는 g/mol 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 3,
+   "level": "easy",
+   "stem": "常温下，pH = 3 的溶液呈（　）",
+   "choices": "A. 中性\nB. 酸性\nC. 碱性\nD. 无法判断",
+   "stemEn": "At room temperature, a solution with pH = 3 is",
+   "choicesEn": "A. neutral\nB. acidic\nC. basic (alkaline)\nD. impossible to determine",
+   "answer": "B",
+   "explain": "상온에서 pH 7 이 중성이고, 7 보다 작으면 산성, 크면 염기성입니다. pH 3 은 산성입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 4,
+   "level": "easy",
+   "stem": "下列元素中，属于碱金属元素的是（　）",
+   "choices": "A. Mg\nB. Al\nC. Cl\nD. Na",
+   "stemEn": "Which of the following elements is an alkali metal?",
+   "choicesEn": "A. Mg\nB. Al\nC. Cl\nD. Na",
+   "answer": "D",
+   "explain": "알칼리 금속은 주기율표 1족(수소 제외)인 Li·Na·K 등입니다. Mg 은 2족(알칼리 토금속), Al 은 13족, Cl 은 17족(할로젠)입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 5,
+   "level": "mid",
+   "stem": "0.5 mol CO₂ 的质量是（C：12，O：16）（　）",
+   "choices": "A. 11 g\nB. 22 g\nC. 44 g\nD. 88 g",
+   "stemEn": "What is the mass of 0.5 mol of CO₂? (C: 12, O: 16)",
+   "choicesEn": "A. 11 g\nB. 22 g\nC. 44 g\nD. 88 g",
+   "answer": "B",
+   "explain": "CO₂ 의 몰질량은 12 + 16 × 2 = 44 g/mol 이므로 질량 = 0.5 × 44 = 22 g 입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chem-1",
+   "no": 6,
+   "level": "mid",
+   "stem": "甲烷（CH₄）在氧气中完全燃烧，生成物是（　）",
+   "choices": "A. CO 和 H₂\nB. C 和 H₂O\nC. CO₂ 和 H₂O\nD. CO₂ 和 H₂",
+   "stemEn": "When methane (CH₄) burns completely in oxygen, the products are",
+   "choicesEn": "A. CO and H₂\nB. C and H₂O\nC. CO₂ and H₂O\nD. CO₂ and H₂",
+   "answer": "C",
+   "explain": "완전 연소 반응식은 CH₄ + 2O₂ → CO₂ + 2H₂O 입니다. 탄소는 CO₂, 수소는 H₂O 가 됩니다. CO 나 C(그을음)는 산소가 부족한 불완전 연소에서 생깁니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 1,
+   "level": "easy",
+   "stem": "选词填空：我们明天早上八点在学校门口______。",
+   "choices": "A. 集合\nB. 结合\nC. 综合\nD. 符合",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "A",
+   "explain": "\"모이다\"는 <b>集合</b>(jíhé)입니다. 문장: 우리는 내일 아침 8시에 학교 정문에서 모인다. 结合(결합하다), 综合(종합하다), 符合(부합하다)는 뜻이 맞지 않습니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 2,
+   "level": "easy",
+   "stem": "选词填空：他学习非常努力，______取得了很好的成绩。",
+   "choices": "A. 虽然\nB. 但是\nC. 所以\nD. 因为",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "C",
+   "explain": "앞 절이 원인(열심히 공부했다), 뒤 절이 결과(좋은 성적을 얻었다)이므로 결과를 이끄는 <b>所以</b>(그래서)가 맞습니다. 因为는 원인 앞에 씁니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 3,
+   "level": "easy",
+   "stem": "下列词语中，与\"增加\"意思相反的是（　）",
+   "choices": "A. 减少\nB. 增长\nC. 提高\nD. 扩大",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "A",
+   "explain": "增加(증가하다)의 반의어는 <b>减少</b>(jiǎnshǎo, 감소하다)입니다. 增长·提高·扩大는 모두 \"늘다·높이다\"는 뜻으로 비슷한 말입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 4,
+   "level": "mid",
+   "stem": "\"实验结果表明，温度越高，反应速度越快。\"这句话的意思是（　）",
+   "choices": "A. 温度和反应速度没有关系\nB. 温度降低，反应变快\nC. 实验没有得出结果\nD. 温度升高，反应变快",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "D",
+   "explain": "\"越……越……\"는 \"~할수록 ~하다\"입니다. 문장: 실험 결과, 온도가 높을수록 반응 속도가 빠르다. 따라서 \"온도가 올라가면 반응이 빨라진다\"가 맞습니다. 이과 중국어에 자주 나오는 표현입니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 5,
+   "level": "mid",
+   "stem": "下列成语中，书写完全正确的一项是（　）",
+   "choices": "A. 再接再励\nB. 迫不急待\nC. 一如既往\nD. 谈笑风声",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "C",
+   "explain": "<b>一如既往</b>(예전과 다름없이)이 바른 표기입니다. 나머지의 바른 표기는 再接再<b>厉</b>, 迫不<b>及</b>待, 谈笑风<b>生</b> 입니다. 비슷한 발음의 한자를 구별하는 문제가 자주 나옵니다."
+  },
+  {
+   "enabled": true,
+   "test": "csca-chn-1",
+   "no": 6,
+   "level": "mid",
+   "stem": "阅读：图书馆周一至周五早上八点开门，晚上十点关门；周末只开放到下午五点。<br>问：星期六下午六点，图书馆（　）",
+   "choices": "A. 还开着\nB. 已经关门了\nC. 刚刚开门\nD. 晚上十点关门",
+   "stemEn": "",
+   "choicesEn": "",
+   "answer": "B",
+   "explain": "주말(토·일)에는 오후 5시까지만 엽니다. 토요일 오후 6시에는 이미 문을 닫았습니다(已经关门了). 평일 운영 시간(밤 10시)과 헷갈리지 않도록 조건을 끝까지 읽으세요."
+  }
+ ],
  "blocks": {},
  "navItems": [
   {
@@ -2350,6 +2726,11 @@ window.SITE_CONTENT = {
     {
      "text": "CSCA 강의·자료",
      "link": "page:studyOverlay#csca",
+     "wide": false
+    },
+    {
+     "text": "CSCA 모의고사",
+     "link": "page:studyOverlay#mock",
      "wide": false
     },
     {
