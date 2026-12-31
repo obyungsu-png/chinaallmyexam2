@@ -414,6 +414,7 @@
   const studyTypeName = t => (STUDY_TYPE_OPTS().find(x => x[0] === t) || ['', t || ''])[1];
   const TIER_LABEL_CMS = { '985': '985·211', '211': '211', 'dbl': '双一流', 'etc': '일반' };
   const shown = x => (x.enabled === false ? '숨김 · ' : '');
+  const NEWS_CAT_OPTS = ['9월 입학', 'CSCA', 'HSK·어학', '장학금', '경쟁률', '준비·서류', '2027 변화'].map(c => [c, c]);
   SECTIONS.push(
     { id: 'navItems', key: 'navItems', type: 'list', label: '상단 메뉴', icon: 'fa-th',
       help: '로고 아래 상단 메뉴입니다. 5개 안팎으로 유지하면 한눈에 보기 좋습니다. 마우스를 올리면 펼쳐지는 하위 메뉴는 <b>전체메뉴</b>에서 고른 분류의 링크를 그대로 씁니다 — 하위 메뉴를 고치려면 "전체메뉴"에서 그 분류를 편집하세요. "강조"를 켜면 색칠된 버튼으로 보입니다. 이 화면(메뉴편집)은 오른쪽 위 "메뉴편집" 글자로 엽니다.',
@@ -470,11 +471,39 @@
         { path: 'slug', label: '페이지 주소', type: 'text', hint: '영문 소문자·숫자·하이픈 (예: yearly-plan) → 링크는 custom:yearly-plan' },
         { path: 'html', label: '본문', type: 'html', rows: 16 },
       ] },
+    { id: 'newsArticles', key: 'newsArticles', type: 'list', label: '입시뉴스 기사', icon: 'fa-newspaper',
+      help: '입시뉴스 탭과 홈 화면에 보이는 기사입니다. <b>고유 ID</b>는 영문·숫자·하이픈으로, 비워 두면 새로 만들 때 자동으로 채워집니다. 본문은 HTML로 작성하며, 표·체크리스트 예시는 "입시뉴스" 안내를 참고하세요.',
+      title: a => a.title, sub: a => shown(a) + (a.cat || '분류 없음') + ' · ' + (a.date || '날짜 없음'),
+      create: () => ({ enabled: true, id: 'news-' + Date.now().toString(36), univ: '', cat: 'CSCA', date: '2026-12-31', status: '참고', title: '새 기사', lead: '', note: '', thumb: '|', facts: [], bodyHtml: '', sources: [] }),
+      fields: [
+        { path: 'enabled', label: '공개', type: 'checkbox' },
+        { path: 'title', label: '제목', type: 'text' },
+        { path: 'univ', label: '카드 제목 (짧은 이름)', type: 'text', hint: '상단 네모 카드·목록에 표시되는 짧은 이름 (예: CSCA, 칭화대, 장학금)' },
+        { path: 'cat', label: '분류', type: 'select', options: NEWS_CAT_OPTS },
+        { path: 'date', label: '날짜', type: 'text', hint: 'YYYY-MM-DD' },
+        { path: 'status', label: '상태 말머리', type: 'text', hint: '예: 2027 확정, 참고, 미발표' },
+        { path: 'lead', label: '리드 (한 줄 요약)', type: 'textarea', rows: 3 },
+        { path: 'note', label: '노트 (노란 안내 박스, 비워 두면 없음)', type: 'textarea', rows: 2 },
+        { path: 'thumb', label: '핵심 숫자 카드', type: 'text', hint: '"큰 글씨|작은 글씨" (예: 450위안|1과목)' },
+        { path: 'id', label: '고유 ID', type: 'text', hint: '영문·숫자·하이픈. 기사 주소로 쓰이므로 중복되지 않게' },
+        { heading: '핵심 요약' },
+        { path: 'facts', label: '핵심 요약 항목', type: 'sublist', addLabel: '항목 추가',
+          create: () => ({ label: '', value: '' }),
+          sub: [{ key: 'label', ph: '항목 (예: 응시료)' }, { key: 'value', ph: '내용' }] },
+        { heading: '본문' },
+        { path: 'bodyHtml', label: '본문 (HTML)', type: 'html', rows: 18,
+          hint: '<h3 class="art-title">소제목</h3> · <p class="art-p">문단</p> · 표는 <div class="art-table"><table>…</table></div> · 체크리스트 <ul class="art-check"> · 일반 목록 <ul class="art-list">' },
+        { heading: '출처' },
+        { path: 'sources', label: '출처', type: 'sublist', addLabel: '출처 추가',
+          create: () => ({ title: '', url: '', pages: '' }),
+          sub: [{ key: 'title', ph: '출처 이름' }, { key: 'url', type: 'link', ph: 'https://…' }, { key: 'pages', ph: '페이지 (예: 시험 안내)' }] },
+      ] },
   );
   const GROUPS = [
     ['', ['dashboard']],
     ['CSCA·HSK 학습센터', ['courses', 'study', 'tests', 'questions']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
+    ['입시뉴스', ['newsArticles']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],
     ['대학 · 입시 정보', ['univs', 'depts', 'admissions', 'scholarships', 'resources']],
     ['페이지 · 문구', ['blocks', 'pages', 'settings']],
