@@ -3614,7 +3614,7 @@ function scoreRecalc() {
 #studyOverlay { background: #fff; }
 .lc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 /* 첫 화면 */
-.lc-hero { background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); color: #fff; }
+.lc-hero { background: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85); color: #fff; }
 .lc-hero .lc-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
 .lc-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #7ee8f5; }
 .lc-title { font-size: clamp(21px, 3.2vw, 46px); font-weight: 800; line-height: 1.15; margin-top: 10px; white-space: nowrap; }
@@ -3798,14 +3798,14 @@ function scoreRecalc() {
 .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .st-card { position: relative; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
 .st-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
-/* 표지 색은 학습센터 상단(남색→청록)과 같은 계열로 맞춤 */
-.st-thumb { position: relative; height: 124px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #7ee8f5; background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77) center / cover no-repeat; }
-.st-thumb.p-notes { background-image: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); }
-.st-thumb.p-lecture { background-image: linear-gradient(135deg, #172033, #1e3a5f 60%, #24577a); }
-.st-thumb.p-class { background-image: linear-gradient(135deg, #1c2737, #25405a 55%, #2f6070); }
-.st-thumb.p-questions { background-image: linear-gradient(135deg, #1b2a3a, #145660 55%, #0b7f86); }
-.st-thumb.p-past { background-image: linear-gradient(135deg, #20283a, #2c3e50 55%, #3b5b6b); }
-.st-thumb.p-links { background-image: linear-gradient(135deg, #1c2737, #19506a 55%, #0f7a99); }
+/* 표지 색은 학습센터 상단(청록 계열)과 같은 계열로 맞춤 */
+.st-thumb { position: relative; height: 124px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #7ee8f5; background: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85) center / cover no-repeat; }
+.st-thumb.p-notes { background-image: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85); }
+.st-thumb.p-lecture { background-image: linear-gradient(135deg, #1a3a4a, #1c5570 60%, #1b7d92); }
+.st-thumb.p-class { background-image: linear-gradient(135deg, #183c48, #1f5a68 55%, #2a838c); }
+.st-thumb.p-questions { background-image: linear-gradient(135deg, #163f4d, #14636c 55%, #0d8a8f); }
+.st-thumb.p-past { background-image: linear-gradient(135deg, #1e3a44, #2a5560 55%, #3b7c85); }
+.st-thumb.p-links { background-image: linear-gradient(135deg, #163f4d, #175d73 55%, #12859c); }
 .st-thumb.has-img { color: #fff; }
 .st-thumb.has-img i { background: rgba(0,0,0,0.45); border-radius: 50%; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
 .st-type { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
@@ -3988,6 +3988,8 @@ function scoreRecalc() {
 .sl-side-unit[data-unit-pick] { cursor: pointer; }
 .sl-side-unit[data-unit-pick]:hover { border-color: #00a5bb; }
 .sl-side-unit.locked b { color: #9ca3af; font-weight: 600; }
+.sl-side-unit-head[data-fold-toggle] { cursor: pointer; border-radius: 8px; }
+.sl-side-unit.open .sl-side-unit-head[data-fold-toggle]:hover { background: #eef6f8; }
 .sl-side-topics { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
 .sl-side-topic { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: 12.5px; color: #4b5563; cursor: pointer; line-height: 1.45; }
 .sl-side-topic:hover { background: #eef6f8; color: #006d7a; }
@@ -4273,7 +4275,7 @@ const STUDY_INSTRUCTORS = {
   a: { label: '원어민 강사', language: '中文', desc: '원어민 강사가 중국어로 진행하는 개념 강의' },
   b: { label: 'Test Daily 강사', language: '한국어 해설', desc: 'Test Daily 강사가 한국어로 풀어 주는 해설 강의' },
 };
-const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '', lang: studyLoadLang(), diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {} };
+const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '', lang: studyLoadLang(), diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {}, slFold: false };
 /* 자료 언어 : '' = 공통(두 언어 모두에 보임) · zh = 中文 · en = English
    학생이 고른 시험 언어는 기억해 두고 모든 과목에 똑같이 적용 */
 const STUDY_LANGS = { zh: { label: '中文', badge: '中文', name: '중국어' }, en: { label: 'English', badge: 'EN', name: '영어' } };
@@ -4977,11 +4979,12 @@ function renderStudySection() {
   const unitWord = { notes: 'Key Notes', lecture: 'Videos', class: 'Files', questions: 'Questions', past: 'Analyses' }[part] || p.title;
   let side = `<div class="sl-side-title">${esc(p.title)}</div>`;
   if (units.length) {
-    side += `<div class="sl-side-unit open"><div class="sl-side-unit-head"><div><b>Unit ${unitNo}. ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas fa-chevron-up"></i></div>`
-      + '<div class="sl-side-topics">'
+    side += `<div class="sl-side-unit open${st.slFold ? ' folded' : ''}"><div class="sl-side-unit-head" data-fold-toggle role="button" tabindex="0" aria-expanded="${!st.slFold}" title="${st.slFold ? '펼치기' : '접기'}"><div><b>Unit ${unitNo}. ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas ${st.slFold ? 'fa-chevron-down' : 'fa-chevron-up'}"></i></div>`
+      + (st.slFold ? '' : '<div class="sl-side-topics">'
       + (topicAll ? `<div class="sl-side-topic${topicIdx < 0 ? ' on' : ''}" data-topic-pick=""><span class="sl-dot"></span>All topics</div>` : '')
       + topics.map((t, i) => `<div class="sl-side-topic${topicIdx === i ? ' on' : ''}" data-topic-pick="${esc(t)}"><span class="sl-dot"></span>${unitNo}.${i + 1} ${esc(t)}</div>`).join('')
-      + '</div></div>';
+      + '</div>')
+      + '</div>';
     units.filter(u => u.n !== unitNo).forEach(u => {
       const n = all.filter(x => studyPartOf(x) === part && studyUnitOf(x) === u.n).length;
       side += n
@@ -5123,6 +5126,11 @@ function studyPickDoc(i) {
   const box = document.getElementById('studyDoc');
   if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+/* 주제·단원·구성·강사 변경 시 콘텐츠가 화면 위쪽에 보이도록 스크롤 */
+function scrollStudyContent() {
+  const el = document.querySelector('#studyCourse .lc-cbody') || document.getElementById('studyCourse');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function renderStudyList() {
   const st = STUDY_STATE, c = studyCourse(st.course);
   if (!c) return;
@@ -5149,7 +5157,7 @@ function openStudy(target) {
   if (STUDY_EXAMS[target] || target === 'mock') setTimeout(() => scrollToSection(target === 'mock' ? 'studyMocks' : 'studySubjects'), 50);
 }
 function studyOpenCourse(id, part) {
-  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '', diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {} });
+  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '', diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {}, slFold: false });
   const c = studyCourse(id);
   if (c) STUDY_STATE.exam = c.exam;
   const s = document.getElementById('studySearch'); if (s) s.value = '';
@@ -5425,6 +5433,7 @@ function aiSyncFab() {
   const studyHome = document.getElementById('studyOverlay').classList.contains('open') && STUDY_STATE.view !== 'course';
   const show = studyAiOn() && !document.getElementById('aiPanel').classList.contains('open') && !studyHome;
   document.getElementById('aiFab').style.display = show ? '' : 'none';
+  if (window.studyToolsSync) window.studyToolsSync(show);
 }
 aiInitRobots();
 aiInitFab();
@@ -5449,7 +5458,7 @@ function setAiContext(ctx) {
 function openAiTutor(ctx) {
   if (ctx !== undefined) setAiContext(ctx);
   document.getElementById('aiPanel').classList.add('open');
-  document.getElementById('aiFab').style.display = 'none';
+  aiSyncFab();
   aiApplyDock();
   renderAiMsgs();
   setTimeout(() => document.getElementById('aiInput').focus(), 50);
@@ -5588,14 +5597,16 @@ document.addEventListener('click', e => {
   if (pick) { studyPick(pick); return; }
   const ex = e.target.closest('[data-exam-pick]');
   if (ex) { STUDY_STATE.exam = ex.dataset.examPick; renderStudyLanding(); return; }
+  const fold = e.target.closest('[data-fold-toggle]');
+  if (fold) { STUDY_STATE.slFold = !STUDY_STATE.slFold; renderStudyCourse(); return; }
   const tab = e.target.closest('[data-tab-pick]');
-  if (tab) { Object.assign(STUDY_STATE, { part: tab.dataset.tabPick, ins: '', topic: '', diff: 'easy', qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
+  if (tab) { Object.assign(STUDY_STATE, { part: tab.dataset.tabPick, ins: '', topic: '', diff: 'easy', qn: 0, pick: -1, shown: false, slFold: false }); renderStudyCourse(); scrollStudyContent(); return; }
   const un = e.target.closest('[data-unit-pick]');
-  if (un) { Object.assign(STUDY_STATE, { unit: un.dataset.unitPick === '' ? null : +un.dataset.unitPick, topic: '', qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
+  if (un) { Object.assign(STUDY_STATE, { unit: un.dataset.unitPick === '' ? null : +un.dataset.unitPick, topic: '', qn: 0, pick: -1, shown: false, slFold: false }); renderStudyCourse(); scrollStudyContent(); return; }
   const tp = e.target.closest('[data-topic-pick]');
-  if (tp) { Object.assign(STUDY_STATE, { topic: tp.dataset.topicPick, qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
+  if (tp) { Object.assign(STUDY_STATE, { topic: tp.dataset.topicPick, qn: 0, pick: -1, shown: false }); renderStudyCourse(); scrollStudyContent(); return; }
   const ins = e.target.closest('[data-ins-pick]');
-  if (ins) { STUDY_STATE.ins = ins.dataset.insPick; renderStudyCourse(); }
+  if (ins) { STUDY_STATE.ins = ins.dataset.insPick; renderStudyCourse(); scrollStudyContent(); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
@@ -5612,7 +5623,7 @@ document.addEventListener('keydown', e => {
 .mk-overlay { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(15,23,42,0.6); align-items: center; justify-content: center; padding: 16px; }
 .mk-overlay.open { display: flex; }
 .mk-box { background: #fff; border-radius: 16px; width: min(1100px, 100%); height: min(820px, calc(100vh - 32px)); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
-.mk-head { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: linear-gradient(135deg, #1c2737, #1b455c 55%, #0e6b77); color: #fff; flex-shrink: 0; }
+.mk-head { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85); color: #fff; flex-shrink: 0; }
 .mk-head h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
 .mk-sub { font-size: 12px; color: #7ee8f5; font-weight: 700; }
 .mk-head > div:first-child { margin-right: auto; }
@@ -5692,7 +5703,7 @@ document.addEventListener('keydown', e => {
 .mk-score { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; }
 .mk-score > div { flex: 1; min-width: 140px; background: #f0fdff; border-radius: 14px; padding: 16px 18px; font-size: 12px; color: #6b7280; }
 .mk-score b { display: block; font-size: 28px; color: #006d7a; margin-top: 2px; }
-.mk-score .mk-big { background: linear-gradient(135deg, #1c2737, #0e6b77); color: rgba(255,255,255,0.75); }
+.mk-score .mk-big { background: linear-gradient(135deg, #163f4d, #0f7e85); color: rgba(255,255,255,0.75); }
 .mk-score .mk-big b { color: #fff; font-size: 40px; }
 .mk-msg { font-size: 14px; color: #374151; margin: 16px 0 6px; line-height: 1.7; }
 .mk-rev { margin-top: 18px; }
@@ -8888,6 +8899,338 @@ document.getElementById('newsSearch').addEventListener('submit', function(e) {
   NEWS_STATE.page = 1;
   renderNewsPage();
 });
+
+/* ===== 학습센터 우측 도구 : 펜 기능 · 해설 · 분석 (AI 튜터 위) ===== */
+(function initStudyTools() {
+  const css = `
+#studyTools { position: fixed; right: 11px; bottom: 158px; z-index: 878; display: none; flex-direction: column; gap: 8px; }
+#studyTools.show { display: flex; }
+.st-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 62px; height: 62px; border-radius: 18px; background: #fff; color: #334155; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.07); cursor: pointer; font-family: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease, background .18s ease; }
+.st-tool i { font-size: 19px; }
+.st-tool span { font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
+.st-tool:hover { transform: translateY(-2px); color: #00838f; border-color: #00a5bb; box-shadow: 0 2px 4px rgba(15,23,42,.05), 0 10px 22px rgba(15,23,42,.10); }
+.st-tool.on { background: #e0f7fa; color: #00796b; border-color: #00a5bb; box-shadow: 0 0 0 3px rgba(0,165,187,.15), 0 8px 20px rgba(15,23,42,.10); }
+#penCanvas { position: fixed; inset: 0; z-index: 1050; display: none; touch-action: none; cursor: crosshair; }
+body.pen-on #penCanvas { display: block; }
+#penBar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 1051; display: none; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 8px 24px rgba(15,23,42,.16); }
+body.pen-on #penBar { display: flex; }
+#penBar button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; border-radius: 999px; padding: 8px 13px; font: 700 12.5px/1 'Noto Sans KR', sans-serif; color: #475569; cursor: pointer; white-space: nowrap; }
+#penBar button:hover { background: #f1f5f9; color: #0f172a; }
+#penBar button.on { background: #e0f7fa; color: #00796b; }
+#penBar .pen-sep { width: 1px; height: 20px; background: #e5e7eb; margin: 0 2px; }
+#stpShade { position: fixed; inset: 0; z-index: 1040; display: none; background: rgba(15,23,42,.35); }
+#stpShade.open { display: block; }
+#stpModal { position: fixed; inset: 0; margin: auto; z-index: 1041; display: none; flex-direction: column; width: min(560px, 92vw); max-height: 82vh; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(15,23,42,.28); overflow: hidden; }
+#stpModal.open { display: flex; }
+.stp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid #f1f5f9; }
+.stp-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #00a5bb; margin-bottom: 5px; }
+.stp-title { font-size: 18px; font-weight: 800; color: #111827; line-height: 1.4; }
+.stp-close { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; color: #64748b; cursor: pointer; }
+.stp-close:hover { background: #f8fafc; color: #111827; }
+.stp-body { padding: 18px 22px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.stp-block { background: #f8fafc; border: 1px solid #eef2f6; border-radius: 12px; padding: 14px 16px; }
+.stp-block h4 { font-size: 12.5px; font-weight: 800; color: #00838f; margin: 0 0 8px; letter-spacing: .01em; }
+.stp-block p { font-size: 14px; color: #374151; line-height: 1.75; margin: 0; }
+.stp-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.stp-steps li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: #1f2937; line-height: 1.65; }
+.stp-steps b { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1px solid #cbd5e1; color: #64748b; font-size: 11px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.stp-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+.stp-term { border: 1px solid #e5e7eb; background: #fff; border-radius: 8px; padding: 5px 9px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+.stp-term b { color: #111827; }
+.stp-tip { background: #fff8e1; border-color: #fde68a; }
+.stp-tip h4 { color: #8d6e00; }
+.stp-tip p { color: #5d4037; }
+.stp-ans { background: #e8f5e9; border-color: #c8e6c9; }
+.stp-ans h4 { color: #1b5e20; }
+.stp-ans p { color: #1b5e20; font-weight: 700; }
+.stp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stp-stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; }
+.stp-stat small { display: block; font-size: 11px; color: #94a3b8; font-weight: 600; margin-bottom: 3px; }
+.stp-stat b { font-size: 16px; font-weight: 800; color: #0f172a; }
+.stp-order { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.stp-order li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #475569; padding: 7px 10px; border-radius: 8px; background: #fff; border: 1px solid #eef2f6; }
+.stp-order li.on { background: #e0f7fa; border-color: #b2ebf2; color: #006d7a; font-weight: 700; }
+.stp-order li i { width: 16px; text-align: center; color: #94a3b8; }
+.stp-order li.on i { color: #00838f; }
+.stp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid #f1f5f9; }
+.stp-foot:empty { display: none; }
+@media (max-width: 640px) { .stp-stats { grid-template-columns: repeat(2, 1fr); } }
+`;
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  const tools = document.createElement('div');
+  tools.id = 'studyTools';
+  tools.innerHTML = `
+    <button type="button" class="st-tool" data-study-tool="pen" title="화면에 필기하기"><i class="fas fa-pen"></i><span>펜 기능</span></button>
+    <button type="button" class="st-tool" data-study-tool="exp" title="현재 자료 해설"><i class="fas fa-lightbulb"></i><span>해설</span></button>
+    <button type="button" class="st-tool" data-study-tool="ana" title="학습 분석"><i class="fas fa-search"></i><span>분석</span></button>`;
+  document.body.appendChild(tools);
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'penCanvas';
+  document.body.appendChild(canvas);
+  const bar = document.createElement('div');
+  bar.id = 'penBar';
+  bar.innerHTML = `
+    <button type="button" data-pen-tool="pen" class="on"><i class="fas fa-pen"></i> 펜</button>
+    <button type="button" data-pen-tool="mark"><i class="fas fa-highlighter"></i> 형광펜</button>
+    <button type="button" data-pen-tool="erase"><i class="fas fa-eraser"></i> 지우개</button>
+    <span class="pen-sep"></span>
+    <button type="button" data-pen-clear="1"><i class="fas fa-trash-can"></i> 전체 지우기</button>
+    <button type="button" data-pen-close="1"><i class="fas fa-xmark"></i> 닫기</button>`;
+  document.body.appendChild(bar);
+
+  const shade = document.createElement('div');
+  shade.id = 'stpShade';
+  document.body.appendChild(shade);
+  const modal = document.createElement('div');
+  modal.id = 'stpModal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.innerHTML = `<div class="stp-head"><div><span class="stp-kicker" id="stpKicker"></span><h3 class="stp-title" id="stpTitle"></h3></div><button type="button" class="stp-close" data-stp-close="1" aria-label="닫기"><i class="fas fa-times"></i></button></div><div class="stp-body" id="stpBody"></div><div class="stp-foot" id="stpFoot"></div>`;
+  document.body.appendChild(modal);
+
+  /* ---------- 동기화 : 학습센터에서는 우측 가이드 버튼 숨김, 과목 화면에서만 도구 표시 ---------- */
+  const PEN = { on: false, tool: 'pen', key: '', strokes: [], cur: null };
+  window.studyToolsSync = function (fabShow) {
+    const overlay = document.getElementById('studyOverlay');
+    const studyOpen = !!overlay && overlay.classList.contains('open');
+    const sf = document.getElementById('sideFloating');
+    if (sf) sf.style.display = studyOpen ? 'none' : '';
+    const inCourse = studyOpen && STUDY_STATE.view === 'course';
+    tools.classList.toggle('show', inCourse && !!fabShow);
+    if (!studyOpen && PEN.on) penClose();
+  };
+
+  /* ---------- 펜 기능 ---------- */
+  const ctx = canvas.getContext('2d');
+  function penKey() {
+    const st = STUDY_STATE;
+    return [st.course, st.part, st.unit || 1, st.topic || '', st.ins || '', st.diff || '', st.qn || 0].join('|');
+  }
+  function penLoad() {
+    PEN.key = penKey();
+    try { PEN.strokes = JSON.parse(localStorage.getItem('studyInk:' + PEN.key) || '[]') || []; } catch (e) { PEN.strokes = []; }
+  }
+  function penSave() {
+    try { localStorage.setItem('studyInk:' + PEN.key, JSON.stringify(PEN.strokes)); } catch (e) {}
+  }
+  function penResize() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    penRedraw();
+  }
+  function strokeStyleOf(s) {
+    if (s.t === 'erase') return { comp: 'destination-out', color: 'rgba(0,0,0,1)', w: 26 };
+    if (s.t === 'mark') return { comp: 'multiply', color: 'rgba(255,214,0,0.5)', w: 18 };
+    return { comp: 'source-over', color: '#e53935', w: 3 };
+  }
+  function penDrawStroke(s) {
+    if (!s.pts || !s.pts.length) return;
+    const st = strokeStyleOf(s);
+    ctx.save();
+    ctx.globalCompositeOperation = st.comp;
+    ctx.strokeStyle = st.color;
+    ctx.fillStyle = st.color;
+    ctx.lineWidth = st.w;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(s.pts[0][0], s.pts[0][1], st.w / 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+      for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function penRedraw() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    PEN.strokes.forEach(penDrawStroke);
+  }
+  function penOpen() {
+    PEN.on = true;
+    penLoad();
+    document.body.classList.add('pen-on');
+    penResize();
+    tools.querySelector('[data-study-tool="pen"]').classList.add('on');
+  }
+  function penClose() {
+    PEN.on = false;
+    PEN.cur = null;
+    document.body.classList.remove('pen-on');
+    const btn = tools.querySelector('[data-study-tool="pen"]');
+    if (btn) btn.classList.remove('on');
+  }
+  function penToggle() { if (PEN.on) penClose(); else penOpen(); }
+  canvas.addEventListener('pointerdown', e => {
+    if (!PEN.on) return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    PEN.cur = { t: PEN.tool, pts: [[e.clientX, e.clientY]] };
+    penDrawStroke(PEN.cur);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!PEN.on || !PEN.cur) return;
+    e.preventDefault();
+    const pts = PEN.cur.pts, last = pts[pts.length - 1];
+    if (Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]) < 1.5) return;
+    const prev = pts[pts.length - 1];
+    pts.push([e.clientX, e.clientY]);
+    const st = strokeStyleOf(PEN.cur);
+    ctx.save();
+    ctx.globalCompositeOperation = st.comp;
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.w;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(prev[0], prev[1]);
+    ctx.lineTo(e.clientX, e.clientY);
+    ctx.stroke();
+    ctx.restore();
+  });
+  const penEnd = () => {
+    if (!PEN.cur) return;
+    PEN.strokes.push(PEN.cur);
+    PEN.cur = null;
+    penSave();
+  };
+  canvas.addEventListener('pointerup', penEnd);
+  canvas.addEventListener('pointercancel', penEnd);
+  window.addEventListener('resize', () => { if (PEN.on) penResize(); });
+
+  /* ---------- 해설 · 분석 ---------- */
+  const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function curInfo() {
+    const c = studyCourse(STUDY_STATE.course);
+    const units = c ? studyUnits(c) : [];
+    const unitNo = STUDY_STATE.unit || 1;
+    const unit = units[unitNo - 1];
+    const subject = c ? studyCourseLabel(c) : '';
+    return { c, unitNo, unit, subject, title: [subject, unit ? `Unit ${unitNo} ${unit.title}` : '', STUDY_STATE.topic].filter(Boolean).join(' · ') };
+  }
+  function curCtx() {
+    if (slCur.note) return { title: slCur.note.title, text: slCur.note.text };
+    if (slCur.question) return { title: slCur.question.title, text: slCur.question.text, kind: slCur.question.kind };
+    if (slCur.lecture) return { title: slCur.lecture.title, text: slCur.lecture.text };
+    return studyAiCourseContext();
+  }
+  function linesOf() {
+    const src = slCur.note || slCur.question || slCur.lecture;
+    return src && src.text ? String(src.text).split('\n').map(s => s.trim()).filter(Boolean) : [];
+  }
+  const blockHtml = (head, inner, cls) => `<div class="stp-block${cls ? ' ' + cls : ''}">${head ? `<h4>${esc2(head)}</h4>` : ''}${inner}</div>`;
+  function renderExplain() {
+    const lines = linesOf();
+    let html = '';
+    if (slCur.question) {
+      const ans = lines.find(l => l.startsWith('정답:'));
+      const ex = lines.find(l => l.startsWith('해설:'));
+      const q = lines.find(l => l.startsWith('문제:'));
+      if (q) html += blockHtml('문제', `<p>${esc2(q.replace(/^문제:\s*/, ''))}</p>`);
+      if (ans) html += blockHtml('정답', `<p>${esc2(ans.replace(/^정답:\s*/, ''))}</p>`, 'stp-ans');
+      if (ex) html += blockHtml('해설', `<p>${esc2(ex.replace(/^해설:\s*/, ''))}</p>`);
+      if (!html && lines.length) html = blockHtml('내용', lines.map(l => `<p>${esc2(l)}</p>`).join(''));
+    } else if (slCur.note) {
+      const sum = lines[0] || '';
+      const steps = lines.filter(l => /^\d+\.\s/.test(l)).map(l => l.replace(/^\d+\.\s*/, ''));
+      const tip = lines.find(l => /^Exam tip:/.test(l));
+      const terms = lines.filter(l => l.includes(' — ') && !/^\d+\.\s/.test(l) && !/^Exam tip:/.test(l));
+      if (sum) html += blockHtml('한 줄 정리', `<p>${esc2(sum)}</p>`);
+      if (steps.length) html += blockHtml('풀이 단계', `<ol class="stp-steps">${steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc2(s)}</span></li>`).join('')}</ol>`);
+      if (terms.length) html += blockHtml('핵심 용어', `<div class="stp-terms">${terms.map(t => { const p = t.split(' — '); return `<span class="stp-term"><b>${esc2(p[0])}</b> — ${esc2(p.slice(1).join(' — '))}</span>`; }).join('')}</div>`);
+      if (tip) html += blockHtml('시험 팁', `<p>${esc2(tip.replace(/^Exam tip:\s*/, ''))}</p>`, 'stp-tip');
+    } else if (lines.length) {
+      html = blockHtml('내용', lines.map(l => `<p>${esc2(l)}</p>`).join(''));
+    }
+    if (!html) html = blockHtml('', '<p>지금 화면에 해설을 만들 자료가 없습니다. 자료를 열고 다시 눌러 주세요.</p>');
+    document.getElementById('stpBody').innerHTML = html;
+  }
+  function renderAnalysis() {
+    const info = curInfo();
+    const body = document.getElementById('stpBody');
+    if (!info.c) { body.innerHTML = blockHtml('', '<p>분석할 과목이 없습니다.</p>'); return; }
+    const st = STUDY_STATE;
+    const resVals = Object.values(st.res || {});
+    const right = resVals.filter(v => v === 'right').length;
+    const wrong = resVals.filter(v => v === 'wrong').length;
+    const seenN = Object.values(st.seen || {}).filter(Boolean).length;
+    const stats = `<div class="stp-stats">
+      <div class="stp-stat"><small>현재 단원 주제</small><b>${info.unit && info.unit.topics ? info.unit.topics.length : 0}개</b></div>
+      <div class="stp-stat"><small>읽음 체크</small><b>${seenN}개</b></div>
+      <div class="stp-stat"><small>연습문제</small><b>${right + wrong ? `${right}/${right + wrong}` : '—'}</b></div>
+    </div>`;
+    const parts = STUDY_PARTS.map(([k, name, , icon]) => `<li class="${k === st.part ? 'on' : ''}"><i class="${icon}"></i>${esc2(name)}<span style="margin-left:auto;color:#94a3b8;font-weight:600;">${studyPartCount(info.c, k)}</span></li>`).join('');
+    const lines = linesOf();
+    const tip = lines.find(l => /^Exam tip:/.test(l)) || lines.find(l => l.startsWith('해설:'));
+    const tipText = tip ? tip.replace(/^Exam tip:\s*/, '').replace(/^해설:\s*/, '') : 'Key Notes로 개념을 잡고 → Lectures로 보강 → Exam Questions로 확인 → Past Papers로 출제 경향을 파악하는 순서를 추천합니다.';
+    body.innerHTML = blockHtml('학습 현황', stats)
+      + blockHtml('출제 포인트', `<p>${esc2(tipText)}</p>`, 'stp-tip')
+      + blockHtml('추천 학습 순서', `<ol class="stp-order">${parts}</ol>`);
+  }
+  function openPanel(kind) {
+    const info = curInfo();
+    const src = slCur.note || slCur.question || slCur.lecture;
+    document.getElementById('stpKicker').textContent = kind === 'exp' ? '해설' : '분석';
+    document.getElementById('stpTitle').textContent = (src && src.title) || info.title || '학습 자료';
+    if (kind === 'exp') renderExplain(); else renderAnalysis();
+    document.getElementById('stpFoot').innerHTML = studyAiOn() ? `<button type="button" class="study-btn solid" data-stp-ai="${kind}"><i class="fas fa-robot"></i> AI 튜터에게 더 묻기</button>` : '';
+    shade.classList.add('open');
+    modal.classList.add('open');
+    tools.querySelectorAll('.st-tool').forEach(b => b.classList.toggle('on', b.dataset.studyTool === kind));
+  }
+  function closePanel() {
+    shade.classList.remove('open');
+    modal.classList.remove('open');
+    tools.querySelectorAll('.st-tool').forEach(b => b.classList.remove('on'));
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-study-tool]');
+    if (t) {
+      const kind = t.dataset.studyTool;
+      if (kind === 'pen') { closePanel(); penToggle(); return; }
+      if (modal.classList.contains('open') && t.classList.contains('on')) { closePanel(); return; }
+      openPanel(kind);
+      return;
+    }
+    const pt = e.target.closest('[data-pen-tool]');
+    if (pt) {
+      PEN.tool = pt.dataset.penTool;
+      bar.querySelectorAll('[data-pen-tool]').forEach(b => b.classList.toggle('on', b.dataset.penTool === PEN.tool));
+      return;
+    }
+    if (e.target.closest('[data-pen-clear]')) {
+      if (PEN.strokes.length) { PEN.strokes = []; penSave(); penRedraw(); }
+      return;
+    }
+    if (e.target.closest('[data-pen-close]')) { penClose(); return; }
+    if (e.target.closest('[data-stp-close]') || e.target === shade) { closePanel(); return; }
+    const aiBtn = e.target.closest('[data-stp-ai]');
+    if (aiBtn) {
+      const kind = aiBtn.dataset.stpAi;
+      const ctx2 = curCtx();
+      closePanel();
+      openAiTutor(ctx2 || undefined);
+      const inp = document.getElementById('aiInput');
+      if (inp) { inp.value = kind === 'exp' ? '지금 보고 있는 자료를 이해하기 쉽게 해설해줘.' : '지금 단원의 출제 포인트와 학습 우선순위를 분석해줘.'; inp.focus(); }
+      return;
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (PEN.on) { penClose(); return; }
+    if (modal.classList.contains('open')) closePanel();
+  });
+})();
 
 renderSite();
 
