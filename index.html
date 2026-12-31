@@ -3598,10 +3598,14 @@ function scoreRecalc() {
 .lc-exam-tab.on { background: #0f172a; color: #fff; }
 .lc-blurb { font-size: 14px; color: #6b7280; margin: 10px 0 16px; }
 .lc-courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; cursor: pointer; }
+.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; cursor: pointer; transition: border-color .15s, background .15s; }
 .lc-course:focus, .lc-course:focus-visible { outline: none; }
 .lc-course.open { background: #f0fdff; color: #1f2937; }
-.lc-course:hover { background: #f0fdff; }
+.lc-course:hover { background: #f0fdff; border-color: #00a5bb; }
+/* 실전 모의고사 : 과목 카드 아래 별도 영역 */
+#studyMocks { margin-top: 40px; }
+#studyMocks:empty { display: none; }
+#studyMocks .mk-list-h { font-size: 20px; margin: 0 0 14px; }
 .lc-course-emoji { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .lc-course:not(.open) .lc-course-emoji { filter: grayscale(1); background: #f9fafb; box-shadow: none; }
 .lc-course-name { display: block; font-size: 16px; font-weight: 700; }
@@ -3631,7 +3635,6 @@ function scoreRecalc() {
 .lc-lang button:hover { color: #00838f; }
 .lc-lang button.on { background: #0f172a; color: #fff; }
 .st-lang { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,0.95); color: #0f172a; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
-.lc-doc .lc-doc-lang { margin-left: 6px; color: #00838f; }
 .lc-tab { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border: none; background: none; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: #6b7280; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .lc-tab i { font-size: 15px; }
 .lc-tab small { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; border-radius: 8px; padding: 1px 7px; }
@@ -3669,12 +3672,16 @@ function scoreRecalc() {
 .lc-toc-unit.on .lc-unit-no { background: #00a5bb; color: #fff; }
 .lc-toc-unit small { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; border-radius: 8px; padding: 1px 7px; }
 .lc-toc-unit.on small { background: rgba(255,255,255,.2); color: #fff; }
-.lc-toc-docs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e5e7eb; }
-#studyCourse.is-guide .lc-doc { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border: 1px solid #e5e7eb; border-radius: 20px; background: #fff; font-size: 13px; line-height: 1.4; transition: all .15s; }
-#studyCourse.is-guide .lc-doc small { display: inline-block; font-size: 11px; font-weight: 700; color: #00838f; background: #e0f7fa; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
-#studyCourse.is-guide .lc-doc:hover { border-color: #00a5bb; background: #fff; }
-#studyCourse.is-guide .lc-doc.on { border-color: #00a5bb; background: #e0f7fa; }
-#studyCourse.is-guide .lc-doc.on small { background: #00a5bb; color: #fff; }
+/* 단원 자료 : 번호 목록형 목차 (2열) */
+.lc-toc-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px dashed #e5e7eb; }
+.lc-toc-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; font-size: 13.5px; color: #374151; cursor: pointer; line-height: 1.45; transition: all .15s; }
+.lc-toc-item:hover { border-color: #00a5bb; background: #f0fdff; }
+.lc-toc-item.on { border-color: #00a5bb; background: #e0f7fa; color: #006d7a; font-weight: 700; }
+.lc-toc-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; background: #f1f5f9; color: #64748b; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.lc-toc-item.on .lc-toc-num { background: #00a5bb; color: #fff; }
+.lc-toc-title { flex: 1; min-width: 0; }
+.lc-toc-part { flex-shrink: 0; font-size: 11px; font-weight: 600; color: #9ca3af; white-space: nowrap; }
+.lc-toc-item.on .lc-toc-part { color: #00838f; }
 #studyCourse.is-guide .lc-side-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; }
 #studyCourse.is-guide .lc-side-links .lc-units-h { margin-right: 4px; }
 #studyCourse.is-guide .lc-side-links .study-link { margin: 0; }
@@ -3689,11 +3696,8 @@ function scoreRecalc() {
   #studyCourse.is-guide .lc-doc-head { padding: 20px 18px 14px; }
   #studyCourse.is-guide .lc-doc-view .sv-body { padding: 16px 18px 22px; font-size: 14px; }
   #studyCourse.is-guide .lc-doc-foot { padding: 14px 18px 20px; }
+  .lc-toc-list { grid-template-columns: 1fr; }
 }
-.lc-doc { display: block; margin-left: 18px; padding: 7px 10px; border-left: 2px solid #eef2f5; font-size: 13px; color: #4b5563; cursor: pointer; line-height: 1.45; }
-.lc-doc small { display: block; font-size: 11px; color: #9ca3af; font-weight: 600; }
-.lc-doc:hover { color: #00838f; background: #f8fafc; }
-.lc-doc.on { color: #006d7a; font-weight: 700; background: #f0fdff; border-left-color: #00a5bb; }
 .lc-doc-view { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
 .lc-doc-head { padding: 22px 26px 18px; border-bottom: 1px solid #f1f5f9; }
 .lc-doc-cat { font-size: 12px; font-weight: 700; color: #9ca3af; }
@@ -3718,14 +3722,6 @@ function scoreRecalc() {
 .study-btn:hover { background: #2db4a8; color: #fff; }
 .study-btn.solid { background: #2db4a8; color: #fff; }
 .study-btn.solid:hover { background: #00897b; }
-.study-info { display: none; background: linear-gradient(135deg, #e0f2f1, #f1f8e9); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; }
-.study-info.on { display: block; }
-.study-info-text { font-size: 13px; color: #37474f; line-height: 1.75; }
-.study-info-text strong { color: #00695c; }
-.study-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.study-facts span { background: #fff; border-radius: 8px; padding: 5px 11px; font-size: 12px; color: #455a64; }
-.study-facts b { color: #00796b; }
-.study-info-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .study-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 12px; color: #78909c; }
 .study-links b { color: #455a64; margin-right: 2px; }
 .study-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 16px; background: #fff; border: 1px solid #cfd8dc; color: #37474f; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -3956,30 +3952,8 @@ function scoreRecalc() {
       <h2>과목 찾기</h2>
       <div class="lc-exam-tabs" id="studyExamTabs"></div>
       <p class="lc-blurb" id="studyExamBlurb"></p>
-      <div class="study-info" data-exam="csca">
-        <div data-cms-block="study-csca-info" data-cms-label="학습센터 · CSCA 안내">
-          <div class="study-info-text"><strong>CSCA(来华留学本科入学学业水平测试)</strong>는 중국 대학 학부 입학용 학업능력시험입니다. <strong>수학</strong>은 모든 지원자, <strong>전문 중국어</strong>는 중국어 授课 지원자, <strong>물리·화학</strong>은 이공·농·의학 계열 지원자가 봅니다. 중국정부장학금 지원자는 2026년부터 필수이고, 2028년까지 모든 학부 지원자로 확대될 예정입니다.</div>
-          <div class="study-facts"><span>수학 <b>60분 · 48문항</b></span><span>전문 중국어 <b>90분 · 80문항</b> (문과·이과)</span><span>물리 · 화학 <b>각 60분 · 48문항</b></span><span>응시료 <b>1과목 450위안 · 2과목 이상 700위안</b></span></div>
-        </div>
-        <div class="study-info-btns">
-          <button class="study-btn solid" data-link="page:cscaOverlay"><i class="fas fa-search"></i> 내 응시과목 찾기</button>
-          <button class="study-btn" data-link="modal:csca">CSCA 시험 안내</button>
-          <button class="study-btn" data-link="https://www.csca.cn">csca.cn 공식 사이트 ↗</button>
-        </div>
-      </div>
-      <div class="study-info" data-exam="hsk">
-        <div data-cms-block="study-hsk-info" data-cms-label="학습센터 · HSK 안내">
-          <div class="study-info-text"><strong>HSK(汉语水平考试)</strong>는 중국어 授课 학과에 지원하기 위한 기본 자격입니다. 명문대는 보통 <strong>HSK 5급 180~210점 이상</strong>, 일부 학과는 6급을 요구하고 쓰기 점수 기준을 따로 두기도 합니다. <strong>2026년 12월 13일 시험부터 HSK 3.0</strong>(3단계 9급, 3급부터 말하기 포함)으로 바뀝니다.</div>
-          <div class="study-facts"><span>1~2급 <b>200점 만점 · 120점 합격</b></span><span>3~6급 <b>300점 만점 · 180점 합격</b></span><span>성적 인정 <b>보통 응시일로부터 2년</b></span></div>
-        </div>
-        <div class="study-info-btns">
-          <button class="study-btn solid" data-link="modal:hsk#2"><i class="fas fa-university"></i> 대학별 HSK 기준</button>
-          <button class="study-btn" data-link="modal:hsk">HSK 준비 가이드</button>
-          <button class="study-btn" data-link="https://www.chinesetest.cn">chinesetest.cn 공식 사이트 ↗</button>
-        </div>
-      </div>
-      <div id="studyMocks"></div>
       <div class="lc-courses" id="studyCourseGrid"></div>
+      <div id="studyMocks"></div>
       <div class="lc-bottom"></div>
     </div></section>
   </div>
@@ -4224,12 +4198,14 @@ function renderStudyLanding() {
   document.getElementById('studyExamTabs').innerHTML = Object.entries(STUDY_EXAMS).map(([k, e]) =>
     `<button class="lc-exam-tab${st.exam === k ? ' on' : ''}" data-exam-pick="${k}">${e.name}</button>`).join('');
   document.getElementById('studyExamBlurb').textContent = (STUDY_EXAMS[st.exam] || {}).blurb || '';
-  document.querySelectorAll('#studyOverlay .study-info').forEach(el => el.classList.toggle('on', el.dataset.exam === st.exam));
   const list = studyCourses().filter(c => c.exam === st.exam);
   document.getElementById('studyCourseGrid').innerHTML = list.map(c => {
     const open = studyCourseOpen(c);
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
-    return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${open ? `지금 볼 수 있어요${n ? ` · 자료 ${n}개` : ''}` : `${esc(c.desc ? c.desc.split(' · ')[0] + ' · ' : '')}준비 중`}</span></span><i class="fas fa-arrow-right"></i></div>`;
+    const mk = studyCourseMocks(c).length;
+    const sub = open ? [n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '지금 볼 수 있어요'
+      : `${c.desc ? c.desc.split(' · ')[0] + ' · ' : ''}준비 중`;
+    return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${esc(sub)}</span></span><i class="fas fa-arrow-right"></i></div>`;
   }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
   document.getElementById('studyMocks').innerHTML = mockListHtml(t => (studyCourse(t.cat) || {}).exam === st.exam, `${(STUDY_EXAMS[st.exam] || {}).name || ''} 실전 모의고사`);
   if (document.getElementById('studyOverlay').classList.contains('open')) aiStartPreviewTyping();
@@ -4285,18 +4261,22 @@ function renderStudyGuide() {
   const st = STUDY_STATE, c = studyCourse(st.course);
   const all = studyGuideItems(c), list = all.filter(studyMatch);
   if (!all.some(x => x._i === st.doc)) st.doc = all.length ? all[0]._i : null;
-  // 가로 목차 : 1행 단원 탭 → 2행 그 단원의 자료 (현재 문서가 속한 단원이 열림)
+  // 가로 목차 : 1행 단원 탭 → 2행 그 단원의 자료 (번호 목록, 2열 — 현재 문서가 속한 단원이 열림)
   const units = studyUnits(c);
   const groups = [{ n: 0, title: '과목 공통' }].concat(units);
   const cur = list.find(y => y._i === st.doc) || list[0];
   const openN = cur ? studyUnitOf(cur) : null;
+  const openDocs = cur ? list.filter(x => studyUnitOf(x) === openN) : [];
   let side = `<div class="lc-units-h">목차</div><div class="lc-toc-units">`
     + groups.map(u => {
       const docs = list.filter(x => studyUnitOf(x) === u.n);
       if (!docs.length) return '';
       return `<div class="lc-toc-unit${u.n === openN ? ' on' : ''}"${u.n === openN ? '' : ` data-doc-pick="${docs[0]._i}"`} tabindex="0" role="button"><span class="lc-unit-no">${u.n || '·'}</span>${esc(u.title)}<small>${docs.length}</small></div>`;
     }).join('') + `</div>`
-    + `<div class="lc-toc-docs">${(cur ? list.filter(x => studyUnitOf(x) === openN) : []).map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}${studyLangOf(x) ? `<span class="lc-doc-lang">${STUDY_LANGS[studyLangOf(x)].label}</span>` : ''}</small><span>${esc(x.title)}</span></div>`).join('')}</div>`;
+    + (openDocs.length ? `<ol class="lc-toc-list">${openDocs.map((x, i) => {
+      const p = studyPart(studyPartOf(x)), lg = STUDY_LANGS[studyLangOf(x)];
+      return `<li class="lc-toc-item${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><span class="lc-toc-num">${String(i + 1).padStart(2, '0')}</span><span class="lc-toc-title">${esc(x.title)}</span><span class="lc-toc-part">${esc(p.title)}${lg ? ` · ${esc(lg.label)}` : ''}</span></li>`;
+    }).join('')}</ol>` : '');
   if (!list.length) side += `<div class="lc-doc-empty" style="padding:20px 10px;">검색 결과가 없습니다.</div>`;
   const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
   if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
@@ -4778,7 +4758,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
   if (e.key === 'Enter' && e.target.matches) {
     if (e.target.matches('.st-card[data-study]')) openStudyItem(+e.target.dataset.study);
-    else if (e.target.matches('.lc-doc[data-doc-pick], .lc-toc-unit[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
+    else if (e.target.matches('.lc-toc-item[data-doc-pick], .lc-toc-unit[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
     else if (e.target.matches('[data-part-pick], [data-course-pick]')) studyPick(e.target);
   }
 });
