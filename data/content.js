@@ -2742,10 +2742,28 @@ window.SITE_CONTENT = {
  "navItems": [
   {
    "enabled": true,
+   "label": "입시뉴스",
+   "icon": "fa-newspaper",
+   "link": "page:newsOverlay",
+   "menu": "입시뉴스",
+   "highlight": true,
+   "badge": ""
+  },
+  {
+   "enabled": true,
    "label": "CSCA·HSK 준비",
    "icon": "fa-pen-alt",
    "link": "page:studyOverlay",
    "menu": "CSCA·HSK 준비",
+   "highlight": false,
+   "badge": ""
+  },
+  {
+   "enabled": true,
+   "label": "HSK",
+   "icon": "fa-language",
+   "link": "page:hskOverlay",
+   "menu": "",
    "highlight": false,
    "badge": ""
   },
@@ -2828,6 +2846,17 @@ window.SITE_CONTENT = {
   }
  ],
  "fullMenu": [
+  {
+   "title": "입시뉴스",
+   "icon": "fa-newspaper",
+   "links": [
+    {
+     "text": "입시뉴스 전체",
+     "link": "page:newsOverlay",
+     "wide": false
+    }
+   ]
+  },
   {
    "title": "CSCA·HSK 준비",
    "icon": "fa-pen-alt",
@@ -3167,6 +3196,432 @@ window.SITE_CONTENT = {
    "title": "2027년 9월 입학 · 연간 준비 계획",
    "subtitle": "CSCA·HSK·모집요강·비자까지 월별로 정리한 준비 일정",
    "html": "<div class=\"cg-alert\"><strong>이 페이지는 '메뉴편집 &gt; 추가 페이지'에서 자유롭게 고치거나 새로 만들 수 있는 예시 페이지입니다.</strong> 날짜는 2026년 9월 입학 모집요강을 바탕으로 한 참고 일정이며, 대학별로 다를 수 있습니다.</div>\n<table class=\"cg-table\">\n<thead><tr><th>시기</th><th>할 일</th><th>체크</th></tr></thead>\n<tbody>\n<tr><td class=\"name\">2026년 10월</td><td class=\"left\">목표 대학군 정하기 (베이징대 본고사형 / 칭화대 서류·면접형 / 푸단대·상하이자오퉁대 CSCA·면접형), CSCA 12월 회차 접수 공지 확인</td><td>대학군 결정</td></tr>\n<tr><td class=\"name\">2026년 11월</td><td class=\"left\">HSK(2.0) 마지막 회차 응시 검토, 국적·거주요건 확인, 영문 기본·가족관계증명서와 출입국사실증명서 발급</td><td>서류 발급</td></tr>\n<tr><td class=\"name\">2026년 12월</td><td class=\"left\">CSCA 1차 응시, 고교 졸업예정·성적증명서 발급 후 아포스티유(E-아포스티유), 대학별 2027 모집요강 발표 확인 · HSK 3.0 전면 시행(12/13)</td><td>CSCA 응시</td></tr>\n<tr><td class=\"name\">2027년 1~2월</td><td class=\"left\">온라인 원서 접수 시작, 개인 진술서·추천서 준비, 필요하면 CSCA 1월 회차 재응시·추가 과목 응시</td><td>원서 제출</td></tr>\n<tr><td class=\"name\">2027년 3~4월</td><td class=\"left\">상위권 대학 원서 마감, 베이징대 입학시험(3월 말)·자체 평가 응시, CSCA 3월·4월 회차</td><td>마감 확인</td></tr>\n<tr><td class=\"name\">2027년 4~6월</td><td class=\"left\">서류 심사·면접(온라인/현장), 합격 발표, 录取通知书·JW202 수령</td><td>면접 대비</td></tr>\n<tr><td class=\"name\">2027년 7~8월</td><td class=\"left\">X1 학생비자 신청, 외국인 체격검사, 기숙사·항공권 준비, 보험 가입</td><td>비자 발급</td></tr>\n<tr><td class=\"name\">2027년 9월</td><td class=\"left\">입국 후 등록, 입국 30일 이내 거류허가(居留许可) 신청</td><td>거류허가</td></tr>\n</tbody></table>\n<div class=\"cg-note\">※ CSCA는 보통 매년 1·3·4·6·11·12월, HSK는 2026년 12월 13일 시험부터 HSK 3.0으로 시행됩니다. 목표 대학 모집요강 원문을 반드시 함께 확인하세요.</div>"
+  }
+ ],
+ "newsArticles": [
+  {
+   "id": "csca-expand-2028",
+   "univ": "CSCA",
+   "cat": "CSCA",
+   "date": "2026-12-26",
+   "status": "2028 확대",
+   "title": "CSCA 요구 대학 빠르게 확대, 2028년에는 모든 학부 지원자로",
+   "lead": "중국정부장학금 지원자부터 시작된 CSCA 요구가 자비생(自费生)에게까지 빠르게 확대되고 있습니다. 2028년 전면 시행을 앞두고 지금 준비해야 할 대상을 정리했습니다.",
+   "note": "베이징대·칭화대처럼 자체 입학시험이나 SAT·IB 등 국제공인성적으로 평가하는 트랙이 따로 있는 대학도 있습니다. 목표 대학 모집요강에서 요구 여부를 꼭 확인하세요.",
+   "thumb": "2028|전면 확대",
+   "facts": [
+    { "label": "현재", "value": "중국정부장학금(CSC) 학부 지원자 필수, 푸단대·중산대·난징대 등 자비생에게도 요구" },
+    { "label": "확대", "value": "2028년부터 모든 학부 지원자로 확대 예정" },
+    { "label": "예외", "value": "자체 시험·국제공인성적 트랙이 있는 대학은 별도 확인" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "어떻게 확대되고 있나",
+     "body": "CSCA는 원래 중국정부장학금 지원자를 중심으로 도입됐지만, 요구하는 대학이 빠르게 늘고 있습니다. 수학은 모든 응시자 필수이고, 전문 중국어는 중국어 授课 지원자, 물리·화학은 이공·농·의학 계열 지원자가 봅니다.",
+     "table": "구분 | CSCA 요구 | 확인 포인트\n중국정부장학금 지원자 | 필수 | 전공별 지정 과목 확인\n자비생 (요구 대학) | 대학별 | 푸단대·중산대·난징대 등\n자체 시험 트랙 대학 | 선택 | 베이징대·칭화대 등",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "지금 해야 할 일",
+     "body": "",
+     "table": "",
+     "text": "목표 대학이 CSCA를 요구하는지 먼저 확인\n요구한다면 전공별 지정 과목을 모집요강에서 확인\n12월 또는 1월 회차에 1차 응시 일정 잡기",
+     "kind": "check",
+     "refs": "1"
+    }
+   ],
+   "sources": [
+    { "title": "CSCA 공식 사이트 (csca.cn)", "url": "https://www.csca.cn", "pages": "시험 안내·공지" },
+    { "title": "Campus China (campuschina.org)", "url": "https://www.campuschina.org", "pages": "중국정부장학금 안내" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "csca-subjects-fee",
+   "univ": "CSCA",
+   "cat": "CSCA",
+   "date": "2026-12-24",
+   "status": "참고",
+   "title": "CSCA 응시과목과 응시료, 계열별 한눈에 보기",
+   "lead": "수업언어와 지원 계열에 따라 봐야 할 CSCA 과목이 달라집니다. 응시료와 과목 구성을 표로 정리했습니다.",
+   "note": "",
+   "thumb": "450위안|1과목",
+   "facts": [
+    { "label": "수학", "value": "모든 응시자 필수 · 60분 48문항" },
+    { "label": "전문 중국어", "value": "중국어 授课 필수 · 90분 80문항 (문과·이과)" },
+    { "label": "물리·화학", "value": "이공·농·의학 계열 최소 1과목 · 각 60분 48문항" },
+    { "label": "응시료", "value": "1과목 450위안 · 2과목 이상 700위안" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "계열별 응시 과목",
+     "body": "영어 授课이면 전문 중국어를 보지 않고, 중국어 授课이면 전문 중국어가 필요합니다. 이공·농·의학 계열은 물리·화학 중 최소 1과목을 추가로 봅니다.",
+     "table": "수업언어 | 지원 계열 | 응시 과목\n중국어 授课 | 인문·사회·상경·예술 | 수학 + 전문 중국어(문과)\n중국어 授课 | 이공·농·의학 | 수학 + 전문 중국어(이과) + 물리 또는 화학\n영어 授课 | 인문·사회·상경·예술 | 수학\n영어 授课 | 이공·농·의학 | 수학 + 물리 또는 화학\n중국어 授课 | 한어언 계열 | 수학 (유효한 HSK 4급이면 전문 중국어 면제)",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "응시료 절약 팁",
+     "body": "",
+     "table": "",
+     "text": "2과목 이상 볼 예정이라면 한 회차에 함께 접수해 700위안으로 묶기\n재응시는 점수가 부족한 과목만 골라서 응시\n성적은 보통 발표일로부터 2년 인정 (회차별 공지 확인)",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "CSCA 공식 사이트 (csca.cn)", "url": "https://www.csca.cn", "pages": "시험 과목·응시료" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "apply-deadline-2027",
+   "univ": "2027년 9월",
+   "cat": "9월 입학",
+   "date": "2026-12-22",
+   "status": "2027 확정",
+   "title": "2027년 9월 입학, 대학별 원서 마감일 한눈에 보기",
+   "lead": "상위권 대학일수록 원서 마감이 빠릅니다. 성적 확보와 서류 발급을 거꾸로 계산해 일정을 잡아야 합니다.",
+   "note": "마감일은 대학·전공·회차마다 다릅니다. 지원 전 모집요강 원문의 최신 일정을 반드시 확인하세요.",
+   "thumb": "3~4월|원서 마감",
+   "facts": [
+    { "label": "일반 마감", "value": "2027년 3~4월 (상위권은 3월이 빠름)" },
+    { "label": "일부 대학", "value": "사전합격 후 CSCA 성적을 6월 말까지 제출하는 트랙도 있음" },
+    { "label": "모집요강 발표", "value": "2026년 10~12월 집중 발표" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "마감일에서 거꾸로 계산하기",
+     "body": "원서 마감일에 CSCA·HSK 성적이 있어야 하므로, 성적 발표까지 걸리는 시간을 고려해 응시 회차를 정합니다.",
+     "table": "시기 | 할 일\n2026년 10~11월 | 목표 대학·전공 확정, CSCA 과목 확인\n2026년 12월~2027년 1월 | CSCA 1차 응시\n2027년 1~2월 | 온라인 원서 접수 시작, 서류 준비\n2027년 3~4월 | 대학별 원서 마감, 필요 시 CSCA 재응시\n2027년 4~6월 | 면접·합격 발표",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "대학별 모집 일정" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "csc-scholarship",
+   "univ": "CSC 장학금",
+   "cat": "장학금",
+   "date": "2026-12-20",
+   "status": "2027 확정",
+   "title": "중국정부장학금(CSC), CSCA 성적이 합격의 관건",
+   "lead": "중국정부장학금으로 학부에 지원하려면 CSCA 성적이 필수입니다. 장학금 종류와 준비 흐름을 정리했습니다.",
+   "note": "장학금 신청은 대학별 온라인 지원과 함께 진행하는 경우가 많습니다. campuschina.org에서 지원 자격과 마감일을 미리 확인하세요.",
+   "thumb": "CSC|정부장학금",
+   "facts": [
+    { "label": "필수", "value": "CSCA 성적 (학부 지원자)" },
+    { "label": "어학", "value": "중국어 授课은 HSK, 영어 授课은 IELTS·TOEFL" },
+    { "label": "서류", "value": "고교 성적·추천서·학업계획서 등" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "장학금 종류",
+     "body": "",
+     "table": "구분 | 주요 대상 | 비고\n중국정부장학금(CSC) | 전 학부·학위 과정 | CSCA 필수 (학부)\n성·시(省·市) 장학금 | 지역별 | 대학·지역별 별도 공고\n대학 자체 장학금 | 성적 우수자 | 대학별 기준 상이",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "준비 흐름",
+     "body": "",
+     "table": "",
+     "text": "campuschina.org에서 지원 자격 확인\nCSCA 12월·1월 회차 응시\n대학 온라인 지원과 장학금 신청 병행\n모집요강의 장학금 마감일 확인",
+     "kind": "check",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Campus China (campuschina.org)", "url": "https://www.campuschina.org", "pages": "중국정부장학금" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "hsk-3-0",
+   "univ": "HSK",
+   "cat": "HSK·어학",
+   "date": "2026-12-18",
+   "status": "2026 시행",
+   "title": "HSK 3.0 시행, 2027 입시생은 이렇게 대비하세요",
+   "lead": "2026년 12월 13일 시험부터 HSK 3.0(3단계 9급)으로 바뀝니다. 2027년 입시생이 챙겨야 할 변화를 정리했습니다.",
+   "note": "이미 취득한 HSK 2.0 성적도 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다. 대학별 인정 여부는 모집요강에서 확인하세요.",
+   "thumb": "3.0|9급 체계",
+   "facts": [
+    { "label": "체계", "value": "1~6급 → 초급(1~3)·중급(4~6)·고급(7~9)" },
+    { "label": "말하기", "value": "3급부터 필수 포함" },
+    { "label": "어휘", "value": "급수별 어휘 기준 재조정" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "무엇이 바뀌나",
+     "body": "",
+     "table": "항목 | HSK 2.0 | HSK 3.0\n체계 | 1~6급 | 3단계 9급\n말하기 | 별도(HSKK) | 3급부터 필수\n평가 | 분리형 | 실제 의사소통 과제 강화",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "2027 입시생 체크리스트",
+     "body": "",
+     "table": "",
+     "text": "2027 모집요강에서 HSK 2.0 성적 인정 여부 확인\n12월 이후 응시라면 HSK 3.0 형식에 맞춰 준비\n명문대는 쓰기 점수 기준을 따로 두는 경우도 있어 영역별 점수 확인",
+     "kind": "check",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "HSK 공식 사이트 (chinesetest.cn)", "url": "https://www.chinesetest.cn", "pages": "HSK 3.0 안내" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "competition-trend",
+   "univ": "경쟁률",
+   "cat": "경쟁률",
+   "date": "2026-12-16",
+   "status": "참고",
+   "title": "명문대 유학생 전형, 경쟁률보다 선발 방식이 갈림길",
+   "lead": "유학생 전형은 경쟁률만으로 합격을 가늠하기 어렵습니다. 서류·필기·면접 중 무엇이 변별력을 가르는지가 더 중요합니다.",
+   "note": "경쟁률은 대학·전공·연도마다 크게 다릅니다. 과거 통계보다 최신 모집요강의 선발 방식과 평가 요소를 확인하는 편이 정확합니다.",
+   "thumb": "서류·면접|선발 방식",
+   "facts": [
+    { "label": "서류형", "value": "고교 성적 + 국제공인성적·CSCA가 1차 관문" },
+    { "label": "필기형", "value": "일부 대학은 자체 입학시험 실시" },
+    { "label": "면접형", "value": "전공 적합성·언어 능력 최종 변별" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "대학군별 선발 방식",
+     "body": "",
+     "table": "유형 | 대표 대학 | 선발 방식\n본고사형 | 베이징대 등 | 자체 입학시험 + 면접\n서류·면접형 | 칭화대 등 | 서류 + 면접 종합\nCSCA·면접형 | 푸단대·상하이자오퉁대 | CSCA + HSK + 면접",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "전략",
+     "body": "",
+     "table": "",
+     "text": "본고사형을 노린다면 자체 시험 과목·범위를 먼저 확인\nCSCA·면접형은 12월·1월 CSCA 응시가 우선\n어느 대학군이든 HSK·국제공인성적은 기본 자격으로 준비",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "대학별 전형 정보" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "docs-checklist",
+   "univ": "서류",
+   "cat": "준비·서류",
+   "date": "2026-12-14",
+   "status": "참고",
+   "title": "중국 대학 유학, 서류 준비 체크리스트",
+   "lead": "중국 대학 원서는 서류 종류·양식·언어가 대학마다 다릅니다. 자주 요구되는 서류를 한 번에 정리했습니다.",
+   "note": "아포스티유(또는 영사 확인), 번역 공증 등 발급에 시간이 걸리는 서류는 여유 있게 준비하세요.",
+   "thumb": "아포스티유|공증 서류",
+   "facts": [
+    { "label": "학력 서류", "value": "고교 졸업(예정)·성적증명서 + 아포스티유" },
+    { "label": "어학·시험", "value": "HSK·CSCA·IELTS·TOEFL 성적표" },
+    { "label": "신분 서류", "value": "여권·국적·거주 증빙" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "자주 요구되는 서류",
+     "body": "",
+     "table": "구분 | 서류 | 비고\n학력 | 졸업(예정)증명서·성적증명서 | 아포스티유 필요\n어학 | HSK·IELTS·TOEFL | 유효기간 2년 확인\n시험 | CSCA 성적표 | 장학생 필수\n신분 | 여권 사본·국적 증명 | 한국 학생은 국적 심사 주의\n기타 | 학업계획서·추천서 | 양식은 대학별 상이",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "지원 서류 안내" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "changes-2027",
+   "univ": "2027 변화",
+   "cat": "2027 변화",
+   "date": "2026-12-12",
+   "status": "참고",
+   "title": "2027학년도, 달라지는 중국 대학 유학 입시 포인트",
+   "lead": "CSCA 요구 확대와 HSK 3.0 시행 등 2027학년도에 바뀌는 핵심을 정리했습니다.",
+   "note": "모집요강은 매년 10~12월에 발표됩니다. 지원 전 각 대학의 최신 요강을 반드시 확인하세요.",
+   "thumb": "2027|달라진 점",
+   "facts": [
+    { "label": "CSCA", "value": "요구 대학 확대 (2028년 전면 예정)" },
+    { "label": "HSK", "value": "HSK 3.0 시행 (2026. 12. 13.)" },
+    { "label": "일정", "value": "상위권 대학 마감 여전히 3~4월 집중" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "달라지는 점",
+     "body": "",
+     "table": "항목 | 변화\nCSCA | 장학생 필수 → 요구 대학 확대\nHSK | 2.0 → 3.0 (9급 체계·말하기)\n선발 | 서류·면접 + CSCA·국제공인성적 활용 증가",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "CSCA 공식 사이트 (csca.cn)", "url": "https://www.csca.cn", "pages": "공지" },
+    { "title": "HSK 공식 사이트 (chinesetest.cn)", "url": "https://www.chinesetest.cn", "pages": "HSK 3.0" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "top-univ-compare",
+   "univ": "명문대",
+   "cat": "9월 입학",
+   "date": "2026-12-10",
+   "status": "참고",
+   "title": "베이징대·칭화대·푸단대·상하이자오퉁대 전형 비교",
+   "lead": "중국 명문대 유학생 전형은 대학마다 방식이 크게 다릅니다. 네 대학의 선발 방식을 비교해 봤습니다.",
+   "note": "아래는 일반적인 특징을 정리한 것으로, 실제 기준은 대학별 모집요강 원문을 따르세요.",
+   "thumb": "4개 대학|전형 비교",
+   "facts": [
+    { "label": "베이징대", "value": "자체 입학시험·자체 평가 트랙" },
+    { "label": "칭화대", "value": "서류·면접 + 국제공인성적 선택" },
+    { "label": "푸단대·상하이자오퉁대", "value": "CSCA·면접 중심" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "대학별 선발 방식",
+     "body": "",
+     "table": "대학 | 선발 방식 | 핵심 준비\n베이징대 | 자체 입학시험·자체 평가 | 필기·면접 대비\n칭화대 | 서류·면접 | SAT·ACT·A-Level·AP·IB·CSCA 중 제출\n푸단대 | 서류 + CSCA + 면접 | CSCA·HSK\n상하이자오퉁대 | 서류 + CSCA(사전합격 후 제출) + 면접 | CSCA·면접",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    },
+    {
+     "title": "대학군 전략",
+     "body": "",
+     "table": "",
+     "text": "본고사형(베이징대)은 자체 시험 범위 확인 우선\n서류·면접형(칭화대)은 국제공인성적 준비\nCSCA·면접형(푸단대·상하이자오퉁대)은 12월·1월 CSCA 응시 우선",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "대학별 모집요강" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "tuition-scholarship",
+   "univ": "학비·장학금",
+   "cat": "장학금",
+   "date": "2026-12-08",
+   "status": "참고",
+   "title": "대학별 학비와 장학금, 한눈에 보기",
+   "lead": "중국 대학 학비는 지역·전공·수업언어에 따라 다릅니다. 장학금을 함께 고려해 예산을 잡아 보세요.",
+   "note": "학비는 매년 바뀔 수 있고, 전공(의학·공학 등)에 따라 높습니다. 대학별 모집요강의 최신 금액을 확인하세요.",
+   "thumb": "학비|장학금",
+   "facts": [
+    { "label": "학비", "value": "대학·전공별 상이 (인문계 < 의학·공학)" },
+    { "label": "기숙사", "value": "대학 기숙사 이용 시 별도 비용" },
+    { "label": "장학금", "value": "CSC·성시·대학 자체 장학금" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "예산 잡기",
+     "body": "",
+     "table": "항목 | 확인 방법\n학비 | 모집요강의 학비·등록비 항목\n기숙사·생활비 | 대학 국제학생 사무소 안내\n장학금 | campuschina.org·대학별 공고\n보험 | 대학 지정 유학생 보험",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Campus China (campuschina.org)", "url": "https://www.campuschina.org", "pages": "장학금" },
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "학비·생활" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "hsk-by-univ",
+   "univ": "HSK 기준",
+   "cat": "HSK·어학",
+   "date": "2026-12-06",
+   "status": "참고",
+   "title": "대학별 HSK 기준, 어디까지 요구할까",
+   "lead": "중국어 授课 학과는 HSK 5급 이상이 일반적이고, 명문대·일부 학과는 6급이나 쓰기 점수 기준을 요구합니다.",
+   "note": "대학·학과별 기준이 다르고, HSK 3.0 체계와의 대응도 확인해야 합니다.",
+   "thumb": "5급~6급|HSK 기준",
+   "facts": [
+    { "label": "일반", "value": "중국어 授课 HSK 5급 180점 이상" },
+    { "label": "명문대", "value": "5급 200~210점 이상, 일부 6급" },
+    { "label": "영어 授课", "value": "IELTS 6.5 / TOEFL 90 수준" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "영역별 점수까지 확인",
+     "body": "",
+     "table": "항목 | 내용\n총점 | 5급 180점 이상 (대학별 상향)\n쓰기 | 일부 대학은 쓰기 점수 별도 기준\n유효기간 | 보통 응시일로부터 2년",
+     "text": "",
+     "kind": "",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "HSK 공식 사이트 (chinesetest.cn)", "url": "https://www.chinesetest.cn", "pages": "성적·등급" }
+   ],
+   "news": ""
+  },
+  {
+   "id": "nationality-check",
+   "univ": "국적 심사",
+   "cat": "준비·서류",
+   "date": "2026-12-04",
+   "status": "참고",
+   "title": "한국 학생이 꼭 확인해야 할 국적·거주 요건",
+   "lead": "중국 국적 이력이 있는 한국 학생은 퇴적증명·호적말소와 해외 거주 요건을 함께 증빙해야 합니다.",
+   "note": "국적 요건은 대학별 기준이 다릅니다. 지원 전 대학 유학생 입학처에 정확한 서류를 확인하세요.",
+   "thumb": "국적|심사",
+   "facts": [
+    { "label": "국적", "value": "외국 국적 보유 (중국 국적 이력 시 퇴적·호적말소)" },
+    { "label": "거주", "value": "해외 거주 요건 증빙" },
+    { "label": "서류", "value": "출입국사실증명·가족관계증명서 등" }
+   ],
+   "charts": [],
+   "sections": [
+    {
+     "title": "확인해야 할 것",
+     "body": "",
+     "table": "",
+     "text": "중국 국적 이력 여부 (퇴적증명·호적말소 서류)\n외국 국적 취득·보유 기간\n해외 거주 기간과 출입국 기록\n대학이 요구하는 국적·거주 증빙 서류 목록",
+     "kind": "check",
+     "refs": ""
+    }
+   ],
+   "sources": [
+    { "title": "Study in China (studyinchina.edu.cn)", "url": "https://www.studyinchina.edu.cn", "pages": "지원 자격" }
+   ],
+   "news": ""
   }
  ],
  "hiddenBlocks": []

@@ -1218,6 +1218,142 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 }
 .nav-hamburger.active i { color: #2db4a8; }
 </style>
+
+<style>
+/* ===== 입시뉴스 (홈 · 목록 · 기사) ===== */
+.nw-all { margin-left: auto; font-size: 13px; color: #2db4a8; font-weight: 600; }
+.nw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+.nw-tabs button { padding: 8px 16px; border: 1px solid #dbe5e4; border-radius: 20px; background: #fff; color: #555; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.nw-tabs button:hover { border-color: #2db4a8; color: #00796b; }
+.nw-tabs button.active { background: #2db4a8; border-color: #2db4a8; color: #fff; }
+
+.nw-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; }
+.nw-body > .nw-msg { grid-column: 1 / -1; }
+.nw-lead { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; border-radius: 12px; background: linear-gradient(135deg, #e8f5f4 0%, #c9ebe7 100%); color: inherit; text-decoration: none; }
+.nw-lead-title { font-size: 20px; font-weight: 800; line-height: 1.45; color: #1d4f4a; word-break: keep-all; }
+.nw-lead-text { font-size: 13.5px; line-height: 1.65; color: #456b67; word-break: keep-all; }
+.nw-lead time, .nw-row time, .nw-item time { font-size: 12px; color: #76827f; white-space: nowrap; }
+.nw-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: inherit; }
+.nw-row:first-child { padding-top: 2px; }
+.nw-row:last-child { border-bottom: none; }
+.nw-row b { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nw-lead:hover .nw-lead-title, .nw-row:hover b, .nw-item:hover b, .nw-rank a:hover span, .nw-latest a:hover span { color: #1f8a80; }
+.notice-badge.nw-cat { background: #e8f5f4; color: #17756c; min-width: 56px; text-align: center; }
+
+.nw-card { position: relative; overflow: hidden; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; width: 148px; height: 112px; padding: 13px 14px; border-radius: 10px; border: 1px solid #d6e8e6; color: #55625f; background: linear-gradient(135deg, #fff 20%, #eefaf8); }
+.nw-card::after { content: ''; position: absolute; right: -26px; top: -26px; width: 86px; height: 86px; border-radius: 50%; border: 14px solid rgba(45,180,168,0.08); }
+.nw-card em { font-style: normal; font-size: 13px; font-weight: 700; color: #333; }
+.nw-card strong { font-size: 20px; font-weight: 800; color: var(--c); line-height: 1.2; letter-spacing: -.02em; word-break: keep-all; }
+.nw-card.long strong { font-size: 16px; }
+.nw-card small { font-size: 11.5px; }
+.nw-card em, .nw-card small { white-space: nowrap; }
+.nw-card.big { width: auto; height: 150px; padding: 18px 20px; }
+.nw-card.big em { font-size: 15px; }
+.nw-card.big strong { font-size: 30px; }
+.nw-card.big small { font-size: 13px; }
+
+.nw-msg { font-size: 14px; color: #6d7876; text-align: center; padding: 20px 0; }
+.nw-msg:empty { display: none; }
+.nw-rank, .nw-latest { list-style: none; margin: 0; padding: 0; }
+.nw-rank a, .nw-latest a { display: flex; gap: 12px; padding: 10px 0; text-decoration: none; color: #333; font-size: 13.5px; line-height: 1.5; }
+.nw-rank li + li, .nw-latest li + li { border-top: 1px solid #f0f0f0; }
+.nw-rank b { width: 16px; flex-shrink: 0; font-size: 16px; font-weight: 800; color: #9aa5a3; text-align: center; line-height: 1.3; }
+.nw-rank .top b { color: #1f9a8f; }
+.nw-rank span, .nw-latest span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+
+/* 뉴스 목록 페이지 */
+.nw-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 40px 40px; }
+.nw-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.nw-toolbar .nw-tabs { margin: 0; }
+.nw-search { position: relative; flex: 0 1 300px; }
+.nw-search input { width: 100%; padding: 10px 42px 10px 16px; border: 1px solid #d5e3e1; border-radius: 24px; font-size: 14px; outline: none; font-family: inherit; }
+.nw-search input:focus { border-color: #2db4a8; }
+.nw-search button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: none; background: none; cursor: pointer; color: #2db4a8; font-size: 15px; }
+.nw-cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.nw-aside { display: grid; gap: 16px; }
+.uc-card { background: #fff; border: 1px solid #e6eeee; border-radius: 14px; padding: 18px 20px; }
+.nw-side-title { font-size: 16px; font-weight: 800; color: #333; margin-bottom: 8px; }
+.nw-list { background: #fff; border: 1px solid #e6eeee; border-radius: 14px; padding: 4px 22px; }
+.nw-list:empty { display: none; }
+.nw-item { display: flex; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid #f0f0f0; text-decoration: none; color: inherit; }
+.nw-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.nw-item:last-child { border-bottom: none; }
+.nw-item-head { display: flex; align-items: center; gap: 10px; }
+.nw-item b { font-size: 16.5px; font-weight: 700; line-height: 1.45; color: #333; word-break: keep-all; }
+.nw-item-text { font-size: 13.5px; line-height: 1.6; color: #666; word-break: keep-all; }
+.nw-pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 22px 0 10px; }
+.nw-pages button { min-width: 40px; height: 40px; padding: 0 12px; border: 1px solid #d5e3e1; border-radius: 8px; background: #fff; color: #444; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.nw-pages button:hover:not(:disabled) { border-color: #1f8a80; color: #1f8a80; }
+.nw-pages button.on { background: #1f8a80; border-color: #1f8a80; color: #fff; }
+.nw-pages button:disabled { color: #a3adab; cursor: default; }
+
+/* 기사 상세 */
+.art-wrap { max-width: 860px; }
+.art { background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; overflow: hidden; padding: 0 32px 32px; min-width: 0; }
+.art-head { display: flex; align-items: center; gap: 28px; margin: 0 -32px 24px; padding: 32px; background: linear-gradient(135deg, #e8f5f4 0%, #c9ebe7 100%); }
+.art-head-text { flex: 1; min-width: 0; }
+.art-head .nw-card { width: 230px; height: 170px; }
+.art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #456b67; }
+.art-head h1 { margin: 14px 0 12px; font-size: 26px; font-weight: 800; line-height: 1.4; color: #1d4f4a; word-break: keep-all; }
+.art-head p { margin: 0; font-size: 15.5px; line-height: 1.75; color: #36534f; word-break: keep-all; }
+.art-by { margin-top: 14px; font-size: 13px; color: #456b67; }
+.art-title { margin: 30px 0 12px; font-size: 18px; font-weight: 800; color: #333; }
+.art-note { margin: 0 0 18px; padding: 13px 16px; background: #fff8e6; border: 1px solid #f3dfa6; border-radius: 10px; font-size: 14px; line-height: 1.65; color: #6b5210; word-break: keep-all; }
+.art-sum { margin-bottom: 18px; padding: 22px 26px; background: #f1faf9; border: 1px solid #bfe3df; border-radius: 14px; }
+.art-sum h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; color: #1d4f4a; }
+.art-sum ul { margin: 0; padding-left: 18px; }
+.art-sum li { font-size: 15px; line-height: 1.75; color: #333; word-break: keep-all; }
+.art-sum li::marker { color: #1f8a80; }
+.art-sum li b { color: #1d4f4a; }
+.art-p { margin: 0 0 12px; font-size: 15px; line-height: 1.8; color: #444; word-break: keep-all; }
+.art-table { overflow-x: auto; margin-bottom: 12px; border: 1px solid #dfe9e7; border-radius: 10px; }
+.art-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+.art-table th, .art-table td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf1f0; word-break: keep-all; }
+.art-table tbody tr:last-child > * { border-bottom: none; }
+.art-table thead th { background: #e8f5f4; color: #1d4f4a; font-weight: 700; white-space: nowrap; }
+.art-table tbody th { font-weight: 700; color: #333; min-width: 110px; }
+.art-check { list-style: none; margin: 0; padding: 16px 20px; background: #f8fbfa; border: 1px solid #dfe9e7; border-radius: 10px; }
+.art-check li { position: relative; padding: 5px 0 5px 28px; font-size: 14.5px; line-height: 1.6; color: #333; word-break: keep-all; }
+.art-check li::before { content: ''; position: absolute; left: 0; top: 9px; width: 15px; height: 15px; border: 2px solid #2a9d92; border-radius: 4px; }
+.art-list { margin: 0 0 12px; padding-left: 20px; }
+.art-list li { font-size: 14.5px; line-height: 1.7; color: #333; word-break: keep-all; }
+.art-rel { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.9; }
+.art-rel a { color: #1f7a71; }
+.art-src { margin-top: 34px; padding: 22px 24px; background: #f6f9f9; border-radius: 12px; font-size: 13.5px; line-height: 1.65; color: #555; }
+.art-src .art-title { margin: 0 0 8px; font-size: 16px; }
+.art-src p { margin: 0; }
+.art-src ol { margin: 12px 0; padding-left: 18px; }
+.art-src li + li { margin-top: 10px; }
+.art-src a { color: #1f8a80; font-weight: 600; }
+.art-src li span { display: block; font-size: 12.5px; color: #66706e; }
+.art-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.art-links a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.art-links a.primary { background: #2db4a8; color: #fff; }
+.art-links a.line { background: #fff; color: #2db4a8; border: 1px solid #2db4a8; }
+.sep-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; white-space: nowrap; background: #eee; color: #666; }
+.sep-badge.ok { background: #2a7d74; color: #fff; }
+.sep-badge.ref { background: #fff4d6; color: #7a5600; }
+.sep-badge.none { background: #eee; color: #666; }
+
+@media (max-width: 900px) {
+  .nw-cols, .nw-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .nw-lead-title { font-size: 18px; }
+  .nw-row b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .nw-list { padding: 2px 14px; }
+  .nw-item { gap: 14px; }
+  .nw-item .nw-card { width: 96px; height: 96px; padding: 10px; align-self: flex-start; }
+  .nw-item .nw-card::after { width: 52px; height: 52px; border-width: 10px; }
+  .nw-item .nw-card strong, .nw-item .nw-card.long strong { font-size: 14px; }
+  .nw-item .nw-card em { font-size: 12px; }
+  .art { padding: 0 18px 24px; }
+  .art-head { margin: 0 -18px 20px; padding: 24px 18px; flex-direction: column-reverse; align-items: stretch; gap: 18px; }
+  .art-head h1 { font-size: 22px; }
+  .art-head .nw-card { width: auto; height: 120px; }
+  .art-sum { padding: 18px; }
+}
+</style>
 </head>
 <body>
 
@@ -1315,6 +1451,22 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
         <button class="logout-btn" onclick="logoutUser()">로그아웃</button>
       </div>
     </div>
+  </div>
+
+  <!-- 입시뉴스 -->
+  <div class="section-row">
+    <section class="section-main" aria-label="입시뉴스">
+      <div class="section-header">
+        <span class="section-title">입시뉴스</span>
+        <a class="section-tab nw-all" data-link="page:newsOverlay">전체 기사 ›</a>
+      </div>
+      <div class="nw-tabs" id="homeNewsTabs" role="group" aria-label="기사 분류"></div>
+      <div class="nw-body" id="homeNews"></div>
+    </section>
+    <section class="section-side" aria-label="추천 뉴스">
+      <div class="side-title" id="homePopularTitle">추천 뉴스</div>
+      <ol class="nw-rank" id="homePopular"></ol>
+    </section>
   </div>
 
   <!-- CSCA·HSK 학습센터 (핵심 서비스) -->
@@ -3493,18 +3645,52 @@ function scoreRecalc() {
 .lc-side-links .study-link { display: flex; margin-bottom: 6px; }
 .lc-main { flex: 1; min-width: 0; }
 /* 안내형 과목(시험 안내·공통) : 탭·카드 없이 목차 + 본문 */
-.lc-toc-unit { font-size: 13px; font-weight: 800; color: #1f2937; padding: 12px 10px 4px; display: flex; gap: 8px; align-items: center; }
-.lc-toc-unit:first-of-type { padding-top: 0; }
-.lc-toc-unit .lc-unit-no { width: 20px; height: 20px; font-size: 11px; }
+/* 안내형 과목(시험 안내·공통) : 가로 목차 + 넓은 본문 — .is-guide 아래로만 묶어 다른 과목 화면과 겹치지 않게 */
+#studyCourse.is-guide .lc-wrap { max-width: 1440px; }
+#studyCourse.is-guide .lc-cbody { display: block; }
+#studyCourse.is-guide .lc-units { position: static; width: auto; margin-bottom: 20px; padding: 16px 18px; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 14px; }
+#studyCourse.is-guide .lc-units-h { padding: 0; }
+#studyCourse.is-guide .lc-units > .lc-units-h { margin-bottom: 10px; }
+.lc-toc-units { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-toc-unit { display: flex; align-items: center; gap: 8px; padding: 9px 12px 9px 9px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; font-size: 14px; font-weight: 700; color: #4b5563; cursor: pointer; white-space: nowrap; transition: all .15s; }
+.lc-toc-unit[data-doc-pick]:hover { border-color: #00a5bb; color: #00838f; }
+.lc-toc-unit.on { background: #0f172a; border-color: #0f172a; color: #fff; cursor: default; }
+.lc-toc-unit.on .lc-unit-no { background: #00a5bb; color: #fff; }
+.lc-toc-unit small { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #64748b; border-radius: 8px; padding: 1px 7px; }
+.lc-toc-unit.on small { background: rgba(255,255,255,.2); color: #fff; }
+.lc-toc-docs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e5e7eb; }
+#studyCourse.is-guide .lc-doc { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border: 1px solid #e5e7eb; border-radius: 20px; background: #fff; font-size: 13px; line-height: 1.4; transition: all .15s; }
+#studyCourse.is-guide .lc-doc small { display: inline-block; font-size: 11px; font-weight: 700; color: #00838f; background: #e0f7fa; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+#studyCourse.is-guide .lc-doc:hover { border-color: #00a5bb; background: #fff; }
+#studyCourse.is-guide .lc-doc.on { border-color: #00a5bb; background: #e0f7fa; }
+#studyCourse.is-guide .lc-doc.on small { background: #00a5bb; color: #fff; }
+#studyCourse.is-guide .lc-side-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; }
+#studyCourse.is-guide .lc-side-links .lc-units-h { margin-right: 4px; }
+#studyCourse.is-guide .lc-side-links .study-link { margin: 0; }
+#studyCourse.is-guide .lc-doc-head { padding: 26px 34px 18px; }
+#studyCourse.is-guide .lc-doc-title { font-size: 24px; }
+#studyCourse.is-guide .lc-doc-view .sv-body { padding: 22px 34px 28px; font-size: 15px; }
+#studyCourse.is-guide .lc-doc-foot { padding: 16px 34px 24px; }
+.lc-doc-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lc-doc-count { font-size: 12px; font-weight: 700; color: #9ca3af; white-space: nowrap; }
+@media (max-width: 700px) {
+  #studyCourse.is-guide .lc-units { padding: 12px; }
+  #studyCourse.is-guide .lc-doc-head { padding: 20px 18px 14px; }
+  #studyCourse.is-guide .lc-doc-view .sv-body { padding: 16px 18px 22px; font-size: 14px; }
+  #studyCourse.is-guide .lc-doc-foot { padding: 14px 18px 20px; }
+}
 .lc-doc { display: block; margin-left: 18px; padding: 7px 10px; border-left: 2px solid #eef2f5; font-size: 13px; color: #4b5563; cursor: pointer; line-height: 1.45; }
 .lc-doc small { display: block; font-size: 11px; color: #9ca3af; font-weight: 600; }
 .lc-doc:hover { color: #00838f; background: #f8fafc; }
 .lc-doc.on { color: #006d7a; font-weight: 700; background: #f0fdff; border-left-color: #00a5bb; }
 .lc-doc-view { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
-.lc-doc-head { padding: 22px 26px 16px; border-bottom: 1px solid #f1f5f9; }
-.lc-doc-cat { font-size: 12px; font-weight: 700; color: #00838f; }
-.lc-doc-title { font-size: 22px; font-weight: 800; color: #111827; margin-top: 4px; line-height: 1.35; }
-.lc-doc-desc { font-size: 14px; color: #6b7280; margin-top: 6px; line-height: 1.6; }
+.lc-doc-head { padding: 22px 26px 18px; border-bottom: 1px solid #f1f5f9; }
+.lc-doc-cat { font-size: 12px; font-weight: 700; color: #9ca3af; }
+.lc-doc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lc-doc-tag { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 12px; font-size: 11.5px; font-weight: 700; background: #f1f5f9; color: #64748b; }
+.lc-doc-tag.part { background: #e0f7fa; color: #00838f; }
+.lc-doc-title { font-size: 22px; font-weight: 800; color: #111827; margin-top: 12px; line-height: 1.35; }
+.lc-doc-desc { font-size: 14px; color: #6b7280; margin-top: 10px; line-height: 1.65; }
 .lc-doc-view .sv-body { padding: 18px 26px; }
 .lc-doc-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 26px 22px; border-top: 1px solid #f1f5f9; }
 .lc-doc-nav { margin-left: auto; display: flex; gap: 8px; }
@@ -3755,11 +3941,6 @@ function scoreRecalc() {
       </div>
     </section>
 
-    <section class="lc-sec"><div class="lc-wrap">
-      <h2 data-cms-block="study-parts-title" data-cms-label="학습센터 · 다섯 가지 구성 제목">모든 단원은 다섯 가지로 구성됩니다</h2>
-      <div class="study-parts" id="studyParts"></div>
-    </div></section>
-
     <section class="lc-sec" id="studySubjects"><div class="lc-wrap">
       <h2>과목 찾기</h2>
       <div class="lc-exam-tabs" id="studyExamTabs"></div>
@@ -3837,6 +4018,52 @@ function scoreRecalc() {
     <div class="sv-desc" id="svDesc"></div>
     <div class="sv-body" id="svBody"></div>
     <div class="sv-actions" id="svActions"></div>
+  </div>
+</div>
+
+<!-- ===== 입시뉴스 목록 ===== -->
+<div class="info-overlay" id="newsOverlay">
+  <div class="info-topbar">
+    <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
+    <span class="bc-sep">›</span><span class="bc-cur">입시뉴스</span>
+    <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
+  </div>
+  <div class="info-hero" data-cms-block="hero-newsOverlay" data-cms-label="입시뉴스 · 페이지 제목">
+    <h1>입시뉴스</h1>
+    <div class="hero-sub">중국 대학 유학 입시의 최신 뉴스와 핵심 정보를 한곳에</div>
+  </div>
+  <div class="nw-wrap">
+    <div class="nw-toolbar">
+      <div class="nw-tabs" id="newsPageTabs" role="group" aria-label="기사 분류"></div>
+      <form class="nw-search" id="newsSearch" role="search">
+        <input type="search" id="newsKeyword" placeholder="기사 검색 (예: CSCA, 장학금)" aria-label="기사 검색">
+        <button type="submit" aria-label="검색"><i class="fas fa-search"></i></button>
+      </form>
+    </div>
+    <div class="nw-cols">
+      <div class="nw-main">
+        <div class="nw-list" id="newsPageList"></div>
+        <p class="nw-msg" id="newsMsg" role="status"></p>
+        <nav class="nw-pages" id="newsPages" aria-label="기사 쪽 번호"></nav>
+      </div>
+      <aside class="nw-aside" aria-label="추천 뉴스와 최신뉴스">
+        <section class="uc-card"><h3 class="nw-side-title" id="popularTitle">추천 뉴스</h3><ol class="nw-rank" id="popularList"></ol></section>
+        <section class="uc-card"><h3 class="nw-side-title">최신뉴스</h3><ul class="nw-latest" id="newsLatest"></ul></section>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 입시뉴스 기사 상세 ===== -->
+<div class="info-overlay" id="articleOverlay">
+  <div class="info-topbar">
+    <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
+    <span class="bc-sep">›</span><a href="#" data-link="page:newsOverlay">입시뉴스</a>
+    <span class="bc-sep">›</span><span class="bc-cur" id="artCrumb">기사</span>
+    <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
+  </div>
+  <div class="nw-wrap art-wrap">
+    <div class="art" id="artBody"></div>
   </div>
 </div>
 
@@ -3978,7 +4205,6 @@ function renderStudyLanding() {
     const i = studyInstructor(k);
     return `<div><b>${esc(i.language)}</b><strong>${esc(i.label)}</strong><span>${esc(i.desc)}</span></div>`;
   }).join('');
-  document.getElementById('studyParts').innerHTML = studyPartsHtml(items.filter(x => !studyIsLink(x)));
   document.getElementById('studyExamTabs').innerHTML = Object.entries(STUDY_EXAMS).map(([k, e]) =>
     `<button class="lc-exam-tab${st.exam === k ? ' on' : ''}" data-exam-pick="${k}">${e.name}</button>`).join('');
   document.getElementById('studyExamBlurb').textContent = (STUDY_EXAMS[st.exam] || {}).blurb || '';
@@ -4001,6 +4227,7 @@ function renderStudyCourse() {
   document.getElementById('studyTabs').style.display = guide ? 'none' : '';
   ['studyListHead', 'studyFilters', 'studyGrid'].forEach(id => { document.getElementById(id).style.display = guide ? 'none' : ''; });
   document.getElementById('studyDoc').style.display = guide ? '' : 'none';
+  document.getElementById('studyCourse').classList.toggle('is-guide', guide);
   const langs = studyHasLangs(c);
   if (guide) { renderStudyGuide(); return; }
   const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!langs || studyLangOk(x)));
@@ -4042,21 +4269,23 @@ function renderStudyGuide() {
   const st = STUDY_STATE, c = studyCourse(st.course);
   const all = studyGuideItems(c), list = all.filter(studyMatch);
   if (!all.some(x => x._i === st.doc)) st.doc = all.length ? all[0]._i : null;
-  // 왼쪽 목차 : 단원 → 자료
+  // 가로 목차 : 1행 단원 탭 → 2행 그 단원의 자료 (현재 문서가 속한 단원이 열림)
   const units = studyUnits(c);
   const groups = [{ n: 0, title: '과목 공통' }].concat(units);
-  let side = `<div class="lc-units-h">목차</div>`;
-  groups.forEach(u => {
-    const docs = list.filter(x => studyUnitOf(x) === u.n);
-    if (!docs.length) return;
-    side += `<div class="lc-toc-unit"><span class="lc-unit-no">${u.n || '·'}</span>${esc(u.title)}</div>`
-      + docs.map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}${studyLangOf(x) ? `<span class="lc-doc-lang">${STUDY_LANGS[studyLangOf(x)].label}</span>` : ''}</small>${esc(x.title)}</div>`).join('');
-  });
+  const cur = list.find(y => y._i === st.doc) || list[0];
+  const openN = cur ? studyUnitOf(cur) : null;
+  let side = `<div class="lc-units-h">목차</div><div class="lc-toc-units">`
+    + groups.map(u => {
+      const docs = list.filter(x => studyUnitOf(x) === u.n);
+      if (!docs.length) return '';
+      return `<div class="lc-toc-unit${u.n === openN ? ' on' : ''}"${u.n === openN ? '' : ` data-doc-pick="${docs[0]._i}"`} tabindex="0" role="button"><span class="lc-unit-no">${u.n || '·'}</span>${esc(u.title)}<small>${docs.length}</small></div>`;
+    }).join('') + `</div>`
+    + `<div class="lc-toc-docs">${(cur ? list.filter(x => studyUnitOf(x) === openN) : []).map(x => `<div class="lc-doc${x._i === st.doc ? ' on' : ''}" data-doc-pick="${x._i}" tabindex="0" role="button"><small>${esc(studyPart(studyPartOf(x)).title)}${studyLangOf(x) ? `<span class="lc-doc-lang">${STUDY_LANGS[studyLangOf(x)].label}</span>` : ''}</small><span>${esc(x.title)}</span></div>`).join('')}</div>`;
   if (!list.length) side += `<div class="lc-doc-empty" style="padding:20px 10px;">검색 결과가 없습니다.</div>`;
   const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
   if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
   document.getElementById('studyUnits').innerHTML = side;
-  // 오른쪽 본문
+  // 본문
   const box = document.getElementById('studyDoc');
   const x = all.find(y => y._i === st.doc);
   if (!x) { box.innerHTML = `<div class="lc-doc-empty">아직 올라온 자료가 없습니다. 곧 업데이트됩니다.</div>`; return; }
@@ -4064,7 +4293,13 @@ function renderStudyGuide() {
   const type = studyType(x.type || studyPart(studyPartOf(x)).type);
   const inline = type[0] === 'article';
   const navBtn = (y, label) => y ? `<button class="study-btn" data-doc-pick="${y._i}" title="${esc(y.title)}">${label}</button>` : '';
-  box.innerHTML = `<div class="lc-doc-head"><div class="lc-doc-cat">${esc([studyItemPlace(x), studyPart(studyPartOf(x)).title, x.meta].filter(Boolean).join(' · '))}</div>`
+  const partInfo = studyPart(studyPartOf(x));
+  const langInfo = STUDY_LANGS[studyLangOf(x)];
+  const unitInfo = studyUnits(c)[studyUnitOf(x) - 1];
+  const docLoc = unitInfo ? `${unitInfo.n}단원 ${unitInfo.title}${x.topic ? ' · ' + x.topic : ''}` : (x.topic || '과목 공통');
+  const docTags = [`<span class="lc-doc-tag part">${esc(partInfo.title)}</span>`, x.meta ? `<span class="lc-doc-tag">${esc(x.meta)}</span>` : '', langInfo ? `<span class="lc-doc-tag">${esc(langInfo.label)}</span>` : ''].join('');
+  box.innerHTML = `<div class="lc-doc-head"><div class="lc-doc-top"><div class="lc-doc-cat">${esc(docLoc)}</div><span class="lc-doc-count">${k + 1} / ${all.length}</span></div>`
+    + `<div class="lc-doc-tags">${docTags}</div>`
     + `<div class="lc-doc-title">${esc(x.title)}</div>${x.desc ? `<div class="lc-doc-desc">${esc(x.desc)}</div>` : ''}</div>`
     + (inline ? `<div class="sv-body">${x.html || ''}</div>` : '')
     + `<div class="lc-doc-foot">`
@@ -4527,7 +4762,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
   if (e.key === 'Enter' && e.target.matches) {
     if (e.target.matches('.st-card[data-study]')) openStudyItem(+e.target.dataset.study);
-    else if (e.target.matches('.lc-doc[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
+    else if (e.target.matches('.lc-doc[data-doc-pick], .lc-toc-unit[data-doc-pick]')) studyPickDoc(+e.target.dataset.docPick);
     else if (e.target.matches('[data-part-pick], [data-course-pick]')) studyPick(e.target);
   }
 });
@@ -6759,6 +6994,26 @@ function renderHskUnivTable() {
   </div>
 </footer>
 
+<!-- ===== HSK 사이트 임베드 : 상단 cnuniv 탭 하나 + hsk.allmyexam.com (iframe) ===== -->
+<style>
+#hskSiteOverlay { display: none; position: fixed; inset: 0; z-index: 1100; background: #e6ebee; flex-direction: column; }
+#hskSiteOverlay.open { display: flex; }
+.hsk-embed-bar { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 6px; height: 44px; padding: 0 12px; background: #dde4e8; border-bottom: 1px solid #c9d3d8; box-sizing: border-box; }
+.hsk-embed-tab { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 20px 0 14px; border: 1px solid #c9d3d8; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; color: #00796b; font: 700 13px/1 'Noto Sans KR', 'Noto Sans SC', sans-serif; cursor: pointer; position: relative; top: 1px; }
+.hsk-embed-tab:hover { background: #f2fbfa; color: #005b52; }
+.hsk-embed-tab i { font-size: 12px; }
+.hsk-embed-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; display: block; background: #fff; }
+body.hsk-embed-open { overflow: hidden; }
+body.hsk-embed-open .ai-fab, body.hsk-embed-open .ai-panel, body.hsk-embed-open .ai-overlay,
+body.hsk-embed-open .side-floating, body.hsk-embed-open .scroll-top { display: none !important; }
+</style>
+<div id="hskSiteOverlay" role="dialog" aria-modal="true" aria-label="HSK 학습·시험 안내">
+  <div class="hsk-embed-bar">
+    <button type="button" class="hsk-embed-tab" onclick="closeHskSite()" title="cnuniv 메인 사이트로 돌아가기"><i class="fas fa-arrow-left"></i><span>cnuniv</span></button>
+  </div>
+  <iframe id="hskSiteFrame" class="hsk-embed-frame" title="HSK 학습·시험 안내" src="about:blank" data-src="https://hsk.allmyexam.com/" allow="autoplay; fullscreen; clipboard-write"></iframe>
+</div>
+
 <!-- SCROLL TOP -->
 <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <i class="fas fa-chevron-up"></i>
@@ -7154,6 +7409,7 @@ document.addEventListener('mouseout', e => {
 let CURRENT_PAGE = '';
 function linkPage(link) { const m = /^page:([^#]+)/.exec(String(link || '')); return m ? m[1] : ''; }
 function navGroupFor(pageId) {
+  if (pageId === 'articleOverlay') pageId = 'newsOverlay';
   const items = navList();
   return items.find(n => linkPage(n.link) === pageId) || items.find(n => navGroupLinks(n).some(l => linkPage(l.link) === pageId)) || null;
 }
@@ -7263,6 +7519,7 @@ function renderSite() {
   renderBanners();
   renderNotices();
   renderNews();
+  renderNewsHome();
   renderOfficialSites();
   renderAdmissions();
   renderResources();
@@ -7303,6 +7560,7 @@ function runLink(link) {
     return;
   }
   const [id, section] = (LEGACY_PAGES.get(arg) || arg).split('#');
+  if (id === 'hskOverlay') { openHskSite(); return; }
   if (!document.getElementById(id)) return;
   if (id === 'studyOverlay') { openStudy(section || ''); return; }     // 학습센터는 첫 화면 · 과목 탭 · 과목 화면으로
   if (section) openPageAt(id, section); else openPage(id);
@@ -7473,7 +7731,7 @@ function renderPagination(containerId, current, total, callback) {
 }
 
 /* ====== 페이지 전환 헬퍼 ====== */
-const ALL_PAGES = ['univOverlay','deptOverlay','admOverlay','gradeOverlay','dataOverlay','compOverlay','consultOverlay','loginOverlay','cscaOverlay','admGuideOverlay','customOverlay','studyOverlay'];
+const ALL_PAGES = ['univOverlay','deptOverlay','admOverlay','gradeOverlay','dataOverlay','compOverlay','consultOverlay','loginOverlay','cscaOverlay','admGuideOverlay','customOverlay','studyOverlay','newsOverlay','articleOverlay'];
 
 function showPage(id) {
   document.getElementById('mainWrap').style.display = 'none';
@@ -7493,6 +7751,49 @@ function showHome() {
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
+/* ====== HSK 사이트 : 메인 사이트 안에서 iframe으로 열기 (상단 cnuniv 탭으로 복귀) ====== */
+let hskPrevView = null;
+function openHskSite() {
+  const overlay = document.getElementById('hskSiteOverlay');
+  if (!overlay || overlay.classList.contains('open')) return;
+  const frame = document.getElementById('hskSiteFrame');
+  hskPrevView = {
+    page: CURRENT_PAGE,
+    mainHidden: document.getElementById('mainWrap').style.display === 'none',
+    scrollY: window.scrollY || 0
+  };
+  if (typeof closeMenu === 'function') closeMenu();
+  if (typeof closeAiTutor === 'function') closeAiTutor();
+  if (frame && (!frame.getAttribute('src') || frame.getAttribute('src') === 'about:blank')) frame.src = frame.dataset.src;
+  overlay.classList.add('open');
+  document.body.classList.add('hsk-embed-open');
+  try { history.pushState({ hskOpen: true }, '', location.href); } catch (e) {}
+}
+function closeHskSite() {
+  const overlay = document.getElementById('hskSiteOverlay');
+  if (!overlay || !overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  document.body.classList.remove('hsk-embed-open');
+  const prev = hskPrevView || { page: '', mainHidden: false, scrollY: 0 };
+  hskPrevView = null;
+  ALL_PAGES.forEach(p => { const el = document.getElementById(p); if (el) el.classList.remove('open'); });
+  if (prev.page) {
+    document.getElementById('mainWrap').style.display = 'none';
+    const el = document.getElementById(prev.page);
+    if (el) el.classList.add('open');
+  } else {
+    document.getElementById('mainWrap').style.display = prev.mainHidden ? 'none' : '';
+  }
+  CURRENT_PAGE = prev.page || '';
+  markActiveNav(); aiSyncFab();
+  document.querySelector('footer.footer').style.display = '';
+  window.scrollTo(0, prev.scrollY);
+}
+window.addEventListener('popstate', function() {
+  const overlay = document.getElementById('hskSiteOverlay');
+  if (overlay && overlay.classList.contains('open')) closeHskSite();
+});
+
 /* ====== 대학정보 / 학과정보 ====== */
 function openPage(id) {
   showPage(id);
@@ -7502,6 +7803,7 @@ function openPage(id) {
   if(id==='gradeOverlay') renderScorePage();
   if(id==='studyOverlay') renderStudyPage();
   if(id==='admGuideOverlay') renderScholarFinder();
+  if(id==='newsOverlay') renderNewsPage();
 }
 
 /* 페이지를 연 뒤 특정 섹션으로 이동 */
@@ -7585,6 +7887,7 @@ function closeJobModal() { showHome(); }
 /* ESC → 모집요강 창 닫기, 그 외에는 홈으로 (CMS 편집 중에는 무시) */
 document.addEventListener('keydown', function(e){
   if(e.key!=='Escape' || document.body.classList.contains('cms-open')) return;
+  if(document.getElementById('hskSiteOverlay').classList.contains('open')){ closeHskSite(); return; }
   if(document.getElementById('univGuideOverlay').classList.contains('open')){ closeUnivGuide(); return; }
   const openWidgetEl = Object.values(WIDGET_IDS).map(id => document.getElementById(id)).find(m => m && m.classList.contains('open'));
   if(openWidgetEl){ closeWidget(openWidgetEl.id); return; }
@@ -7636,6 +7939,167 @@ function resetSlideTimer() {
   clearInterval(slideInterval);
   if (slideCount() > 1) slideInterval = setInterval(bannerNext, 5000);
 }
+
+/* ====== 입시뉴스 (홈 · 목록 · 기사 상세) ====== */
+const NEWS_CATS = ['전체', '9월 입학', 'CSCA', 'HSK·어학', '장학금', '경쟁률', '준비·서류', '2027 변화'];
+const NEWS_PER_PAGE = 8;
+const NEWS_RECOMMENDED = ['csca-expand-2028', 'apply-deadline-2027', 'csca-subjects-fee', 'hsk-3-0', 'csc-scholarship', 'top-univ-compare', 'docs-checklist', 'changes-2027'];
+const NEWS_COLORS = {
+  'CSCA': '#0d7a6b', 'HSK': '#b84a0b', 'HSK 기준': '#b84a0b', 'CSC 장학금': '#a1730a', '학비·장학금': '#6a3f9c',
+  '명문대': '#1d3b78', '경쟁률': '#b84a0b', '서류': '#17756c', '국적 심사': '#24478f',
+  '2027 변화': '#6a3f9c', '2027년 9월': '#1d5f9b',
+  '9월 입학': '#1d5f9b', 'HSK·어학': '#b84a0b', '장학금': '#a1730a', '준비·서류': '#17756c'
+};
+const newsArticles = () => siteList('newsArticles').filter(a => a && a.id && a.title);
+const newsCatOf = a => a.cat || '';
+const newsDay = a => `<time datetime="${esc(a.date || '')}">${esc(String(a.date || '').replace(/-/g, '.'))}</time>`;
+const newsBadge = a => `<span class="notice-badge nw-cat">${esc(newsCatOf(a))}</span>`;
+const newsArticleAttr = a => `data-article="${esc(a.id)}"`;
+
+function newsCard(a, cls) {
+  const [big, small] = String(a.thumb || '').split('|');
+  const len = (big || '').length > 9 ? ' long' : '';
+  const c = NEWS_COLORS[a.univ] || NEWS_COLORS[a.cat] || '#17756c';
+  return `<span class="nw-card${len} ${cls || ''}" style="--c:${c}" aria-hidden="true"><em>${esc(a.univ || '')}</em><strong>${esc(big || '')}</strong><small>${esc(small || '')}</small></span>`;
+}
+function newsFind(cat, search) {
+  const words = String(search || '').toLowerCase().split(/\s+/).filter(Boolean);
+  return newsArticles().filter(a => (!cat || a.cat === cat) && words.every(w => JSON.stringify(a).toLowerCase().includes(w)));
+}
+function newsTabsHtml(active) {
+  return NEWS_CATS.map((c, i) => `<button type="button" data-cat="${i}" class="${i === active ? 'active' : ''}" aria-pressed="${i === active}">${esc(c)}</button>`).join('');
+}
+function drawPopular(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const list = [...NEWS_RECOMMENDED.map(id => newsArticles().find(a => a.id === id)).filter(Boolean), ...newsArticles()];
+  const unique = [...new Set(list)].slice(0, 8);
+  el.innerHTML = unique.map((a, i) => `<li${i < 3 ? ' class="top"' : ''}><a href="#" ${newsArticleAttr(a)}><b>${i + 1}</b><span>${esc(a.title)}</span></a></li>`).join('');
+}
+
+/* 홈 : 대표 기사 + 목록 + 추천 */
+let HOME_NEWS_CAT = 0;
+function renderNewsHome(cat) {
+  if (typeof cat === 'number') HOME_NEWS_CAT = cat;
+  const tabs = document.getElementById('homeNewsTabs');
+  const box = document.getElementById('homeNews');
+  if (tabs) tabs.innerHTML = newsTabsHtml(HOME_NEWS_CAT);
+  const [lead, ...rest] = newsFind(HOME_NEWS_CAT ? NEWS_CATS[HOME_NEWS_CAT] : '');
+  if (box) box.innerHTML = !lead ? '<p class="nw-msg">표시할 기사가 없어요.</p>' : `
+    <a class="nw-lead" href="#" ${newsArticleAttr(lead)}>
+      ${newsCard(lead, 'big')}
+      <span class="nw-lead-title">${esc(lead.title)}</span>
+      <span class="nw-lead-text">${esc(lead.lead)}</span>
+      ${newsDay(lead)}</a>
+    <div class="nw-side">${rest.slice(0, 7).map(a => `<a class="nw-row" href="#" ${newsArticleAttr(a)}>${newsBadge(a)}<b>${esc(a.title)}</b>${newsDay(a)}</a>`).join('')}</div>`;
+  drawPopular('homePopular');
+}
+
+/* 목록 페이지 : 분류 탭 · 검색 · 쪽 번호 */
+const NEWS_STATE = { cat: 0, page: 1, search: '' };
+function newsListItem(a) {
+  return `<a class="nw-item" href="#" ${newsArticleAttr(a)}><span class="nw-item-body"><span class="nw-item-head">${newsBadge(a)}${newsDay(a)}</span><b>${esc(a.title)}</b><span class="nw-item-text">${esc(a.lead)}</span></span>${newsCard(a)}</a>`;
+}
+function newsPageNumbers(page, pages) {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const keep = [...new Set([1, page - 1, page, page + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+  return keep.flatMap((n, i) => (i && n - keep[i - 1] > 1 ? [0, n] : [n]));
+}
+function drawNewsPages(pages) {
+  const el = document.getElementById('newsPages');
+  if (!el) return;
+  if (pages < 2) { el.innerHTML = ''; return; }
+  const step = (label, to) => `<button type="button" data-page="${to}"${to < 1 || to > pages ? ' disabled' : ''}>${label}</button>`;
+  el.innerHTML = step('이전', NEWS_STATE.page - 1) + newsPageNumbers(NEWS_STATE.page, pages).map(n => (n
+    ? `<button type="button" data-page="${n}" aria-label="${n}쪽"${n === NEWS_STATE.page ? ' class="on" aria-current="page"' : ''}>${n}</button>`
+    : '<span>…</span>')).join('') + step('다음', NEWS_STATE.page + 1);
+}
+function renderNewsPage() {
+  const found = newsFind(NEWS_STATE.cat ? NEWS_CATS[NEWS_STATE.cat] : '', NEWS_STATE.search);
+  const pages = Math.ceil(found.length / NEWS_PER_PAGE) || 1;
+  if (NEWS_STATE.page > pages) NEWS_STATE.page = pages;
+  const tabs = document.getElementById('newsPageTabs');
+  if (tabs) tabs.innerHTML = newsTabsHtml(NEWS_STATE.cat);
+  const list = document.getElementById('newsPageList');
+  if (list) list.innerHTML = found.slice((NEWS_STATE.page - 1) * NEWS_PER_PAGE, NEWS_STATE.page * NEWS_PER_PAGE).map(newsListItem).join('');
+  const msg = document.getElementById('newsMsg');
+  if (msg) msg.textContent = found.length ? '' : '조건에 맞는 기사가 없어요. 다른 낱말로 찾아보세요.';
+  drawNewsPages(pages);
+  drawPopular('popularList');
+  const latest = document.getElementById('newsLatest');
+  if (latest) latest.innerHTML = newsArticles().slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 6)
+    .map(a => `<li><a href="#" ${newsArticleAttr(a)}><span>${esc(a.title)}</span></a></li>`).join('');
+}
+
+/* 기사 상세 */
+function newsRelated(a) {
+  return [...newsArticles().filter(x => x !== a && x.univ === a.univ), ...newsArticles().filter(x => x !== a && x.univ !== a.univ && x.cat === a.cat)].slice(0, 4);
+}
+function renderArticle(a) {
+  const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const statusBadge = /작년/.test(a.status || '') ? 'ref' : /미발표/.test(a.status || '') ? 'none' : 'ok';
+  const table = (text, title) => {
+    const [head, ...rows] = lines(text).map(l => l.split('|').map(c => esc(c.trim())));
+    if (!head) return '';
+    return `<div class="art-table" tabindex="0" role="region" aria-label="${esc(title)} 표"><table><thead><tr>${head.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  };
+  const section = s => {
+    const items = lines(s.text).map(l => `<li>${esc(l)}</li>`).join('');
+    return `<h2 class="art-title">${esc(s.title)}</h2>`
+      + lines(s.body).map(p => `<p class="art-p">${esc(p)}</p>`).join('')
+      + table(s.table, s.title)
+      + (items ? `<ul class="${s.kind === 'check' ? 'art-check' : 'art-list'}">${items}</ul>` : '');
+  };
+  return `
+    <header class="art-head">
+      <div class="art-head-text">
+        <div class="art-meta"><span class="sep-badge ${statusBadge}">${esc(a.status || '')}</span><span>${esc(a.univ || '')}</span><span>${esc(a.cat || '')}</span></div>
+        <h1>${esc(a.title)}</h1>
+        <p>${esc(a.lead)}</p>
+        <div class="art-by">중국대학 One Stop 서비스 · 자료 확인 ${newsDay(a)}</div>
+      </div>
+      ${newsCard(a, 'big')}
+    </header>
+    <section class="art-sum"><h2>핵심 요약</h2><ul>${(a.facts || []).map(x => `<li><b>${esc(x.label)}</b>: ${esc(x.value)}</li>`).join('')}</ul></section>
+    ${a.note ? `<div class="art-note">${esc(a.note)}</div>` : ''}
+    ${(a.sections || []).map(section).join('')}
+    <h2 class="art-title">함께 읽을 기사</h2>
+    <ul class="art-rel">${newsRelated(a).map(x => `<li><a href="#" ${newsArticleAttr(x)}>${esc(x.title)}</a></li>`).join('')}</ul>
+    <section class="art-src">
+      <h2 class="art-title">출처 및 자료 확인</h2>
+      <p>대학과 공공기관이 공개한 자료를 바탕으로 정리했습니다. 지원하기 전에 원문을 꼭 확인하세요.</p>
+      <ol>${(a.sources || []).map(x => `<li>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<span>${esc(x.pages || '')}</span></li>`).join('')}</ol>
+    </section>
+    <div class="art-links"><a class="primary" href="#" data-link="page:newsOverlay">뉴스 목록</a><a class="line" href="#" data-link="page:cscaOverlay">CSCA 시험 안내</a></div>`;
+}
+function openArticle(id) {
+  const a = newsArticles().find(x => x.id === id);
+  const body = document.getElementById('artBody');
+  if (body) body.innerHTML = a ? renderArticle(a) : '<p class="nw-msg">기사를 찾을 수 없어요. <a href="#" data-link="page:newsOverlay">뉴스 목록으로 가기</a></p>';
+  const crumb = document.getElementById('artCrumb');
+  if (crumb) crumb.textContent = a ? (a.univ || '기사') : '기사';
+  showPage('articleOverlay');
+}
+
+/* 입시뉴스 상호작용 (분류 탭 · 검색 · 쪽 번호 · 기사 열기) */
+document.addEventListener('click', function(e) {
+  const article = e.target.closest('[data-article]');
+  if (article) { e.preventDefault(); openArticle(article.dataset.article); return; }
+  const cat = e.target.closest('[data-cat]');
+  if (cat) {
+    if (cat.closest('#homeNewsTabs')) renderNewsHome(Number(cat.dataset.cat));
+    else if (cat.closest('#newsPageTabs')) { NEWS_STATE.cat = Number(cat.dataset.cat); NEWS_STATE.page = 1; renderNewsPage(); }
+    return;
+  }
+  const pg = e.target.closest('[data-page]');
+  if (pg) { NEWS_STATE.page = Number(pg.dataset.page); renderNewsPage(); document.getElementById('newsPageTabs').scrollIntoView({ block: 'start' }); }
+}, true);
+document.getElementById('newsSearch').addEventListener('submit', function(e) {
+  e.preventDefault();
+  NEWS_STATE.search = document.getElementById('newsKeyword').value.trim();
+  NEWS_STATE.page = 1;
+  renderNewsPage();
+});
 
 renderSite();
 
