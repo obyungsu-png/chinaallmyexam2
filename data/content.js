@@ -312,9 +312,9 @@ window.SITE_CONTENT = {
    "strength": "공학·컴퓨터·농학",
    "guide": {
     "site": "https://iczu.zju.edu.cn/admissions/",
-    "brochure": "https://iczu.zju.edu.cn/admissions/2024/1029/c68714a2981384/page.htm",
+    "brochure": "https://iczu.zju.edu.cn/admissions/2026/1027/c94185a3219716/page.htm",
     "apply": "",
-    "period": "매년 2월 말 마감 (일부 전공 5월 말까지 · 2025년 모집 기준)",
+    "period": "~ 2027.02.28 마감 (일부 전공 ~ 2027.05.31 · 2027년 모집요강 기준)",
     "lang": "",
     "csca": "요구 여부·지정 과목은 모집요강 확인 (중국정부장학금 지원자는 필수) · 보통 수학 + 전문 중국어, 이공·의학 계열은 물리/화학 추가",
     "selection": "",
