@@ -3975,38 +3975,45 @@ function scoreRecalc() {
 
 /* ===== 과목 화면 : 참고 사이트와 같은 다섯 가지 구성 (Key Notes · Lectures · Class Notes · Exam Questions · Past Papers) ===== */
 #studyCourse.is-ref .lc-wrap { max-width: 1180px; }
-#studyCourse.is-ref .lc-cbody { gap: 26px; padding-top: 18px; }
-#studyCourse.is-ref .lc-units { width: 232px; }
-/* 왼쪽 : 구성 이름 + 현재 단원(주제 목록) + 준비 중 단원 */
-.sl-side-title { font-size: 19px; font-weight: 800; color: #111827; padding: 0 2px 12px; }
-/* 왼쪽 목차 접기/펼치기 */
-.sl-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 12px; }
-.sl-side-head .sl-side-title { padding: 0; }
-.sl-side-fold { flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #64748b; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all .15s; }
-.sl-side-fold:hover { border-color: #00a5bb; color: #00838f; background: #f0fdff; }
-.sl-side-open { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; border: 1px solid #e5e7eb; background: #fff; color: #4b5563; border-radius: 18px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s; }
-.sl-side-open:hover { border-color: #00a5bb; color: #00838f; background: #f0fdff; }
+#studyCourse.is-ref .lc-cbody { gap: 0; padding-top: 18px; }
+#studyCourse.is-ref .lc-main { position: relative; padding-left: 44px; }
+/* 왼쪽 목차 접기 버튼 : 목차와 본문 경계에 떠 있는 동그란 버튼 (누르면 목차가 사라지고 본문이 넓어짐) */
+.lc-side-toggle { position: absolute; left: 0; top: 14px; transform: translateX(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; color: #00838f; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(15,23,42,0.08); transition: background .15s; font-family: inherit; }
+.lc-side-toggle:hover { background: #e0f7fa; }
+.lc-side-toggle i { transition: transform .15s; }
+.lc-side-toggle.folded i { transform: rotate(180deg); }
+.lc-side-toggle::after { content: attr(data-tip); position: absolute; left: 44px; top: 50%; transform: translateY(-50%); background: #111827; color: #fff; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.lc-side-toggle:hover::after { opacity: 1; }
 #studyCourse.is-ref.side-folded .lc-units { display: none; }
-.sl-side-unit { background: #f8fafc; border: 1px solid #eef2f6; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
-.sl-side-unit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.sl-side-unit-head b { display: block; font-size: 13.5px; font-weight: 700; color: #111827; line-height: 1.45; }
-.sl-side-unit-head span { display: block; font-size: 11.5px; color: #9ca3af; margin-top: 2px; }
-.sl-side-unit-head > i { color: #9ca3af; font-size: 11px; margin-top: 4px; flex-shrink: 0; }
+#studyCourse.is-ref .lc-units { width: 260px; }
+/* 왼쪽 : 구성 이름 + 현재 단원(주제 목록) + 준비 중 단원 */
+.sl-side-title { font-size: 24px; font-weight: 500; color: #111827; padding: 0 2px 16px; letter-spacing: -0.01em; }
+.sl-side-unit { background: #f6f7f8; border-radius: 12px; margin-bottom: 10px; }
+.sl-side-unit.open { background: #f1f3f4; }
+.sl-side-unit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px 13px 16px; }
+.sl-side-unit-head > div { flex: 1; min-width: 0; }
+.sl-side-unit-head b { display: block; font-size: 15px; font-weight: 400; color: #111827; line-height: 1.4; }
+.sl-side-unit-head b .sl-unit-no { color: #6b7280; }
+.sl-side-unit-head > div > span { display: block; font-size: 13px; color: #6b7280; margin-top: 2px; }
+.sl-side-unit-head > i { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #6b7280; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.sl-side-unit.open .sl-side-unit-head > i { background: #d6f1f3; color: #00838f; }
 .sl-side-unit[data-unit-pick] { cursor: pointer; }
-.sl-side-unit[data-unit-pick]:hover { border-color: #00a5bb; }
-.sl-side-unit.locked b { color: #9ca3af; font-weight: 600; }
-.sl-side-unit-head[data-fold-toggle] { cursor: pointer; border-radius: 8px; }
-.sl-side-unit.open .sl-side-unit-head[data-fold-toggle]:hover { background: #eef6f8; }
-.sl-side-topics { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
-.sl-side-topic { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: 12.5px; color: #4b5563; cursor: pointer; line-height: 1.45; }
-.sl-side-topic:hover { background: #eef6f8; color: #006d7a; }
-.sl-side-topic.on { background: #e0f7fa; color: #006d7a; font-weight: 700; }
-.sl-dot { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff; margin-top: 4px; }
-.sl-side-topic.on .sl-dot { border-color: #00a5bb; background: #00a5bb; box-shadow: 0 0 0 2px #b2ebf2; }
+.sl-side-unit[data-unit-pick]:hover { background: #eef3f4; }
+.sl-side-unit.locked b { color: #9ca3af; }
+.sl-side-unit.locked .sl-side-unit-head > i { color: #9ca3af; }
+.sl-side-unit-head[data-fold-toggle] { cursor: pointer; }
+.sl-side-topics { position: relative; margin: 0 8px 8px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 6px 14px; display: flex; flex-direction: column; }
+.sl-side-topics::before { content: ''; position: absolute; left: 21px; top: 16px; bottom: 16px; width: 1px; background: #e5e7eb; }
+.sl-side-topic { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; font-size: 14px; color: #374151; cursor: pointer; line-height: 1.4; }
+.sl-side-topic:hover { color: #111827; }
+.sl-side-topic.on { color: #00838f; font-weight: 500; }
+.sl-dot { position: relative; z-index: 1; flex-shrink: 0; width: 15px; height: 15px; border-radius: 50%; background: #d1d5db; margin-top: 2px; }
+.sl-side-topic.on .sl-dot { background: #00a5bb; box-shadow: 0 0 0 4px rgba(0,165,187,0.2); }
 /* 오른쪽 : 구성별 본문 */
 .sl-body { min-width: 0; }
 .sl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.sl-head h2 { font-size: 21px; font-weight: 800; color: #111827; line-height: 1.4; }
+.sl-head h2 { font-size: 22px; font-weight: 500; color: #111827; line-height: 1.35; letter-spacing: -0.01em; }
+.sl-head-sub { color: #6b7280; }
 .sl-pdf { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 18px; background: #1d6ff2; color: #fff; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .sl-pdf:hover { background: #1558c9; }
 .sl-pdf.soon { background: #94a3b8; }
@@ -4025,9 +4032,9 @@ function scoreRecalc() {
 .sl-tip i { color: #f59e0b; margin-top: 3px; }
 .sl-tip b { color: #8d6e00; }
 .sl-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
-.sl-done { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e5e7eb; background: #fff; border-radius: 20px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; color: #4b5563; cursor: pointer; font-family: inherit; }
-.sl-done:hover { border-color: #00a5bb; color: #00838f; }
-.sl-done.on { background: #e0f7fa; border-color: #7ee8f5; color: #006d7a; }
+.sl-done { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #f3f4f6; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; color: #374151; cursor: pointer; font-family: inherit; }
+.sl-done:hover { background: #e5e7eb; }
+.sl-done.on { background: #ecfdf5; color: #15803d; }
 .sl-foot-right { display: flex; align-items: center; gap: 8px; }
 .sl-ai { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #00a5bb; background: #fff; color: #00838f; border-radius: 20px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
 .sl-ai:hover { background: #f0fdff; }
@@ -4036,22 +4043,27 @@ function scoreRecalc() {
 .sl-pager button:hover { border-color: #00a5bb; color: #00838f; }
 .sl-pager button:disabled { opacity: 0.35; cursor: default; }
 /* Lectures */
-.sl-ins-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.sl-ins-switch button { text-align: left; border: 1px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 12px 16px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-.sl-ins-switch button b { display: block; font-size: 14px; font-weight: 800; color: #111827; }
-.sl-ins-switch button span { display: block; font-size: 12px; color: #6b7280; margin-top: 3px; }
-.sl-ins-switch button.on { background: #0f172a; border-color: #0f172a; }
+.sl-ins-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 1px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 6px; margin-bottom: 16px; }
+.sl-ins-switch button { text-align: left; border: 0; background: transparent; border-radius: 8px; padding: 10px 12px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.sl-ins-switch button:hover { background: #f9fafb; }
+.sl-ins-switch button b { display: block; font-size: 14px; font-weight: 600; color: #374151; }
+.sl-ins-switch button span { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+.sl-ins-switch button.on { background: #0f172a; }
 .sl-ins-switch button.on b { color: #fff; }
-.sl-ins-switch button.on span { color: rgba(255,255,255,0.65); }
-.sl-video { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, #141b26, #1b3a4d 60%, #0e5f6b); color: #fff; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; }
-.sl-video > i { font-size: 34px; color: #7ee8f5; }
-.sl-video b { font-size: 17px; font-weight: 800; }
-.sl-video span { font-size: 12.5px; color: rgba(255,255,255,0.65); }
+.sl-ins-switch button.on span { color: rgba(255,255,255,0.7); }
+.sl-video { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #0f172a, #1b434d); color: #fff; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+.sl-video > i { font-size: 48px; color: #fff; opacity: 0.6; }
+.sl-video b { font-size: 18px; font-weight: 600; margin-top: 12px; }
+.sl-video span { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 4px; }
 .sl-video iframe, .sl-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .sl-video video { object-fit: contain; background: #000; }
-.sl-lec-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
-.sl-lec-meta small { display: block; font-size: 11.5px; color: #9ca3af; font-weight: 700; }
-.sl-lec-meta b { display: block; font-size: 14px; color: #111827; margin-top: 2px; }
+.sl-lec-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.sl-lec-meta small { display: block; font-size: 13px; color: #6b7280; }
+.sl-lec-meta b { display: block; font-size: 17px; font-weight: 600; color: #111827; margin-top: 2px; }
+/* 강의 개요 : 영상이 아직 없어도 이 강의에서 다루는 내용을 먼저 볼 수 있게 */
+.sl-lec-outline { margin-top: 16px; }
+.sl-lec-outline-h { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 10px; }
+.sl-lec-outline-h i { color: #00a5bb; }
 /* Class Notes */
 .sl-sub { font-size: 13.5px; color: #6b7280; margin: -6px 0 14px; line-height: 1.6; }
 .sl-files { display: flex; flex-direction: column; gap: 10px; }
@@ -4109,11 +4121,16 @@ function scoreRecalc() {
 .sl-past-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; }
 .sl-past-row b { display: block; font-size: 14px; font-weight: 800; color: #111827; }
 .sl-past-row span { display: block; font-size: 12px; color: #9ca3af; margin-top: 2px; }
+@media (min-width: 768px) {
+  .sl-head h2 { font-size: 26px; }
+}
 @media (max-width: 860px) {
   #studyCourse.is-ref .lc-cbody { flex-direction: column; }
   #studyCourse.is-ref .lc-units { width: 100%; position: static; }
+  #studyCourse.is-ref .lc-main { padding-left: 0; }
+  .lc-side-toggle { top: 8px; }
   .sl-past-cards, .sl-ins-switch { grid-template-columns: 1fr; }
-  .sl-head h2 { font-size: 18px; }
+  .sl-head h2 { font-size: 19px; }
 }
 </style>
 
@@ -4172,6 +4189,7 @@ function scoreRecalc() {
     <div class="lc-wrap lc-cbody">
       <aside class="lc-units" id="studyUnits"></aside>
       <div class="lc-main">
+        <button class="lc-side-toggle" id="studySideToggle" data-side-fold="1" aria-label="목차 숨기기" data-tip="목차 숨기기"><i class="fas fa-outdent"></i></button>
         <div class="study-list-h" id="studyListHead"></div>
         <div class="lc-filters" id="studyFilters"></div>
         <div class="study-grid" id="studyGrid"></div>
@@ -4860,19 +4878,19 @@ function slNotesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subjec
   const st = STUDY_STATE, topic = topics[topicIdx] || '';
   if (cmsMode) {
     const x = cmsList[0];
-    if (!x) return `<div class="sl-head"><h2>${esc(`${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`)}</h2></div>` + slEmpty('fas fa-book-open');
+    if (!x) return `<div class="sl-head"><h2>${esc(`${unitNo}.${topicIdx + 1} ${topic}`)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>` + slEmpty('fas fa-book-open');
     const key = 'cms:' + x._i, seen = !!st.seen[key];
     slCur.note = { title: x.title, text: [x.desc, studyItemText(x)].filter(Boolean).join('\n') };
-    return `<div class="sl-head"><h2>${esc(`${x.title} (${subject}): ${p.title}`)}</h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
+    return `<div class="sl-head"><h2>${esc(x.title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
       + `<article class="sl-card"><p class="sl-sum">${esc(x.desc || '')}</p><div class="sv-body" style="padding:14px 0 0;">${x.html || ''}</div>`
       + `<div class="sl-foot">${slDoneBtn(key, ['다 읽었어요', '읽었어요'], seen)}<div class="sl-foot-right">${studyAiOn() ? '<button class="sl-ai" data-ai-note="1"><i class="fas fa-wand-magic-sparkles"></i> AI 확인 문제</button>' : ''}</div></div></article>`;
   }
-  const title = `${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`;
+  const title = `${unitNo}.${topicIdx + 1} ${topic}`;
   const note = demo && topicIdx >= 0 && demo.notes ? demo.notes[topicIdx] : null;
-  if (!note) return `<div class="sl-head"><h2>${esc(title)}</h2></div>` + slEmpty('fas fa-book-open');
+  if (!note) return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>` + slEmpty('fas fa-book-open');
   const key = 'note:' + unitNo + ':' + topicIdx, seen = !!st.seen[key];
   slCur.note = { title: `${unitNo}.${topicIdx + 1} ${topic}`, text: [note.sum, note.steps.map((s, i) => `${i + 1}. ${s}`).join('\n'), note.terms.map(([t, d]) => `${t} — ${d}`).join('\n'), 'Exam tip: ' + note.tip].join('\n') };
-  return `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`
+  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`
     + `<article class="sl-card"><p class="sl-sum">${esc(note.sum)}</p>`
     + `<ol class="sl-steps">${note.steps.map((s, i) => `<li><span class="sl-step-n">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ol>`
     + `<div class="sl-terms">${note.terms.map(([t, d]) => `<span class="sl-term"><b>${esc(t)}</b> — ${esc(d)}</span>`).join('')}</div>`
@@ -4881,34 +4899,43 @@ function slNotesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subjec
     + `<div class="sl-foot-right">${studyAiOn() ? '<button class="sl-ai" data-ai-note="1"><i class="fas fa-wand-magic-sparkles"></i> AI 확인 문제</button>' : ''}`
     + `<div class="sl-pager"><button data-topic-step="-1"${topicIdx <= 0 ? ' disabled' : ''} aria-label="이전 주제">‹</button><button data-topic-step="1"${topicIdx >= topics.length - 1 ? ' disabled' : ''} aria-label="다음 주제">›</button></div></div></div></article>`;
 }
-function slLecturesHtml(cmsList, topics, topicIdx, unitNo, p, subject) {
+function slLecturesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subject) {
   const st = STUDY_STATE, topic = topics[topicIdx] || '', ins = st.ins === 'b' ? 'b' : 'a', insInfo = studyInstructor(ins);
-  const title = `${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`;
+  const title = `${unitNo}.${topicIdx + 1} ${topic}`;
   const x = cmsList.find(y => (y.instructor || 'a') === ins) || null;
   const v = x && x.url ? studyVideo(x.url) : null;
   const videoTitle = x ? x.title : `${unitNo}.${topicIdx + 1} ${topic}`;
   const key = 'lec:' + unitNo + ':' + topicIdx + ':' + ins, seen = !!st.seen[key];
   slCur.lecture = { title: videoTitle, text: `${subject} · ${unitNo}.${topicIdx + 1} ${topic} · ${insInfo.label}` };
-  return `<div class="sl-head"><h2>${esc(title)}</h2></div>`
+  const note = demo && topicIdx >= 0 && demo.notes ? demo.notes[topicIdx] : null;
+  const outline = note
+    ? `<article class="sl-card sl-lec-outline"><div class="sl-lec-outline-h"><i class="fas fa-chalkboard-user"></i> 이 강의에서 다루는 내용</div><p class="sl-sum">${esc(note.sum)}</p>`
+      + `<ol class="sl-steps">${note.steps.map((s, i) => `<li><span class="sl-step-n">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ol>`
+      + `<div class="sl-terms">${note.terms.map(([t, d]) => `<span class="sl-term"><b>${esc(t)}</b> — ${esc(d)}</span>`).join('')}</div>`
+      + `<div class="sl-tip"><i class="fas fa-lightbulb"></i><span><b>Exam tip.</b> ${esc(note.tip)}</span></div></article>`
+    : (x && x.desc ? `<article class="sl-card sl-lec-outline"><p class="sl-sum">${esc(x.desc)}</p></article>` : '');
+  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>`
     + `<div class="sl-ins-switch">${['a', 'b'].map(k => { const i = studyInstructor(k); return `<button class="${k === ins ? 'on' : ''}" data-ins-pick="${k}"><b>${esc(i.label)}</b><span>${esc(i.language)} · ${esc(i.desc)}</span></button>`; }).join('')}</div>`
     + `<div class="sl-video">${v && v.embed ? `<iframe src="${esc(v.embed)}" title="${esc(videoTitle)}" allowfullscreen></iframe>` : v && v.file ? `<video src="${esc(v.file)}" controls></video>` : `<i class="fas fa-video"></i><b>${esc(videoTitle)}</b><span>${esc(insInfo.label)} · 영상 준비 중</span>`}</div>`
-    + `<div class="sl-lec-meta"><div><small>Topic ${unitNo}.${topicIdx + 1} · ${esc(insInfo.label)}</small><b>${esc(videoTitle)}</b></div>${slDoneBtn(key, ['다 봤어요', '봤어요'], seen)}</div>`;
+    + `<div class="sl-lec-meta"><div><small>Topic ${unitNo}.${topicIdx + 1} · ${esc(insInfo.label)}</small><b>${esc(videoTitle)}</b></div>${slDoneBtn(key, ['다 봤어요', '봤어요'], seen)}</div>`
+    + outline;
 }
 function slClassesHtml(demo, cmsMode, cmsList, topicIdx, unitNo, unit, p, subject) {
-  const title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  const title = `Unit ${unitNo}: ${unit.title}`;
   let files = [];
   if (cmsMode) files = cmsList.map(x => ({ badge: x.meta || 'File', topics: x.topic ? `Topic ${x.topic}` : '', title: x.title, desc: x.desc || '', url: x.url || '' }));
   else if (demo) files = (topicIdx >= 0 ? demo.classes.filter(x => x.t.includes(topicIdx)) : demo.classes).map(x => ({ badge: x.b, topics: 'Topic ' + x.t.map(i => `${unitNo}.${i + 1}`).join(', '), title: x.title, desc: x.desc, url: '' }));
-  return `<div class="sl-head"><h2>${esc(title)}</h2></div><p class="sl-sub">학교 수업에서 바로 쓸 수 있는 워크시트, 슬라이드, 실험 안내지예요.</p>`
+  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div><p class="sl-sub">학교 수업에서 바로 쓸 수 있는 워크시트, 슬라이드, 실험 안내지예요.</p>`
     + (files.length ? `<div class="sl-files">${files.map(f => `<div class="sl-file"><div class="sl-file-main"><div class="sl-file-top"><span class="sl-badge">${esc(f.badge)}</span>${f.topics ? `<span class="sl-file-topics">${esc(f.topics)}</span>` : ''}</div><b>${esc(f.title)}</b>${f.desc ? `<p>${esc(f.desc)}</p>` : ''}</div>${f.url ? `<a class="sl-pill" href="${esc(f.url)}" target="_blank" rel="noopener">PDF <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">PDF 준비 중</button>'}</div>`).join('')}</div>` : slEmpty(p.icon));
 }
 function slQuestionsHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, unit, p, subject) {
-  const st = STUDY_STATE, title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  const st = STUDY_STATE, title = `Unit ${unitNo}: ${unit.title}`;
+  const headSub = ` <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span>`;
   if (cmsMode) {
     const x = cmsList[0];
-    if (!x) return `<div class="sl-head"><h2>${esc(title)}</h2></div>` + slEmpty(p.icon);
+    if (!x) return `<div class="sl-head"><h2>${esc(title)}${headSub}</h2></div>` + slEmpty(p.icon);
     slCur.question = { title: x.title, text: [x.desc, studyItemText(x)].filter(Boolean).join('\n') };
-    return `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
+    return `<div class="sl-head"><h2>${esc(title)}${headSub}</h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
       + `<div class="sl-card"><div class="sv-body" style="padding:0;">${x.html || ''}</div></div>`;
   }
   const allQ = demo ? (topicIdx >= 0 ? demo.questions.filter(x => x.t === topicIdx) : demo.questions) : [];
@@ -4916,7 +4943,7 @@ function slQuestionsHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, unit,
   const qkey = (d, i) => `q:${unitNo}:${topicIdx}:${d}:${i}`;
   const rightOf = d => allQ.filter(x => x.d === d).reduce((n, x, i) => n + (st.res[qkey(d, i)] === 'right' ? 1 : 0), 0);
   const diffs = `<div class="sl-diffs">${DIFFS.map(([k, l]) => { const t = allQ.filter(x => x.d === k).length; return `<button class="${st.diff === k ? 'on' : ''}" data-diff-pick="${k}">${l} <small>${rightOf(k)}/${t}</small></button>`; }).join('')}</div>`;
-  const head = `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`;
+  const head = `<div class="sl-head"><h2>${esc(title)}${headSub}</h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`;
   const qs = allQ.filter(x => x.d === st.diff);
   if (!qs.length) return head + diffs + slEmpty(p.icon);
   const qn = Math.min(Math.max(st.qn || 0, 0), qs.length - 1);
@@ -4942,11 +4969,11 @@ function slPastHtml(c, cmsMode, cmsList, unitNo, unit, p, subject) {
   const base = STUDY_PAST[c.exam] || STUDY_PAST.csca;
   const cards = STUDY_PAST_CARDS[c.id] || base.cards;
   const notice = STUDY_PAST_NOTICE[c.id] || base.notice;
-  const title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  const title = `Unit ${unitNo}: ${unit.title}`;
   const rows = cmsMode
     ? cmsList.map(x => ({ title: x.title, sub: x.desc || `Unit ${unitNo} 관련 문항 분석 준비 중`, url: x.url || '' }))
     : base.rows.map(r => ({ title: `${r} ${subject}`, sub: `Unit ${unitNo} 관련 문항 분석 준비 중`, url: base.official }));
-  return `<div class="sl-head"><h2>${esc(title)}</h2></div>`
+  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>`
     + `<div class="sl-past-cards">${cards.map(([t, m]) => `<div class="sl-past-card"><b>${esc(t)}</b><span>${esc(m)}</span></div>`).join('')}</div>`
     + `<div class="sl-notice"><i class="fas fa-circle-info"></i><span>${esc(notice)}</span></div>`
     + `<div class="sl-past-list">${rows.map(r => `<div class="sl-past-row"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div>${r.url ? `<a class="sl-pill" href="${esc(r.url)}" target="_blank" rel="noopener">공식 문제 <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">분석 준비 중</button>'}</div>`).join('')}</div>`;
@@ -4984,9 +5011,9 @@ function renderStudySection() {
   const cmsList = cmsMode ? cmsAll.filter(x => topicVal(topicIdx) === null || (x.topic || '') === topicVal(topicIdx)) : [];
   // 왼쪽 : 구성 이름 + 현재 단원(주제 목록) + 준비 중 단원
   const unitWord = { notes: 'Key Notes', lecture: 'Videos', class: 'Files', questions: 'Questions', past: 'Analyses' }[part] || p.title;
-  let side = `<div class="sl-side-head"><div class="sl-side-title">${esc(p.title)}</div><button class="sl-side-fold" data-side-fold="1" title="목차 접기" aria-label="목차 접기"><i class="fas fa-chevron-left"></i></button></div>`;
+  let side = `<div class="sl-side-title">${esc(p.title)}</div>`;
   if (units.length) {
-    side += `<div class="sl-side-unit open${st.slFold ? ' folded' : ''}"><div class="sl-side-unit-head" data-fold-toggle role="button" tabindex="0" aria-expanded="${!st.slFold}" title="${st.slFold ? '펼치기' : '접기'}"><div><b>Unit ${unitNo}. ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas ${st.slFold ? 'fa-chevron-down' : 'fa-chevron-up'}"></i></div>`
+    side += `<div class="sl-side-unit open${st.slFold ? ' folded' : ''}"><div class="sl-side-unit-head" data-fold-toggle role="button" tabindex="0" aria-expanded="${!st.slFold}" title="${st.slFold ? '펼치기' : '접기'}"><div><b><span class="sl-unit-no">Unit ${unitNo}.</span> ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas ${st.slFold ? 'fa-chevron-down' : 'fa-chevron-up'}"></i></div>`
       + (st.slFold ? '' : '<div class="sl-side-topics">'
       + (topicAll ? `<div class="sl-side-topic${topicIdx < 0 ? ' on' : ''}" data-topic-pick=""><span class="sl-dot"></span>All topics</div>` : '')
       + topics.map((t, i) => `<div class="sl-side-topic${topicIdx === i ? ' on' : ''}" data-topic-pick="${esc(t)}"><span class="sl-dot"></span>${unitNo}.${i + 1} ${esc(t)}</div>`).join('')
@@ -4995,8 +5022,8 @@ function renderStudySection() {
     units.filter(u => u.n !== unitNo).forEach(u => {
       const n = all.filter(x => studyPartOf(x) === part && studyUnitOf(x) === u.n).length;
       side += n
-        ? `<div class="sl-side-unit" data-unit-pick="${u.n}"><div class="sl-side-unit-head"><div><b>Unit ${u.n}. ${esc(u.title)}</b><span>${n} ${unitWord}</span></div><i class="fas fa-chevron-right"></i></div></div>`
-        : `<div class="sl-side-unit locked"><div class="sl-side-unit-head"><div><b>Unit ${u.n}. ${esc(u.title)}</b><span>Coming soon</span></div><i class="fas fa-lock"></i></div></div>`;
+        ? `<div class="sl-side-unit" data-unit-pick="${u.n}"><div class="sl-side-unit-head"><div><b><span class="sl-unit-no">Unit ${u.n}.</span> ${esc(u.title)}</b><span>${n} ${unitWord}</span></div><i class="fas fa-chevron-right"></i></div></div>`
+        : `<div class="sl-side-unit locked"><div class="sl-side-unit-head"><div><b><span class="sl-unit-no">Unit ${u.n}.</span> ${esc(u.title)}</b><span>Coming soon</span></div><i class="fas fa-lock"></i></div></div>`;
     });
   }
   const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
@@ -5006,11 +5033,11 @@ function renderStudySection() {
   slCur = {};
   let main;
   if (part === 'notes') main = slNotesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subject);
-  else if (part === 'lecture') main = slLecturesHtml(cmsList, topics, topicIdx, unitNo, p, subject);
+  else if (part === 'lecture') main = slLecturesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subject);
   else if (part === 'class') main = slClassesHtml(demo, cmsMode, cmsList, topicIdx, unitNo, unit, p, subject);
   else if (part === 'questions') main = slQuestionsHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, unit, p, subject);
   else main = slPastHtml(c, cmsMode, cmsList, unitNo, unit, p, subject);
-  document.getElementById('studySection').innerHTML = (st.sideFold ? `<button class="sl-side-open" data-side-fold="1" title="목차 펼치기"><i class="fas fa-chevron-right"></i>목차 펼치기</button>` : '') + main;
+  document.getElementById('studySection').innerHTML = main;
 }
 
 /* ---------- 화면 그리기 ---------- */
@@ -5061,6 +5088,13 @@ function renderStudyCourse() {
   document.getElementById('studyCourse').classList.toggle('is-guide', guide);
   document.getElementById('studyCourse').classList.toggle('is-ref', !guide);
   document.getElementById('studyCourse').classList.toggle('side-folded', !!st.sideFold);
+  const sideToggle = document.getElementById('studySideToggle');
+  if (sideToggle) {
+    sideToggle.style.display = guide ? 'none' : '';
+    sideToggle.classList.toggle('folded', !!st.sideFold);
+    const tip = st.sideFold ? '목차 보기' : '목차 숨기기';
+    sideToggle.title = tip; sideToggle.dataset.tip = tip; sideToggle.setAttribute('aria-label', tip);
+  }
   const tools = document.querySelector('#studyCourse .lc-ctools'); if (tools) tools.style.display = guide ? '' : 'none';
   const langs = studyHasLangs(c);
   if (guide) { renderStudyGuide(); return; }
@@ -8907,27 +8941,45 @@ document.getElementById('newsSearch').addEventListener('submit', function(e) {
   renderNewsPage();
 });
 
-/* ===== 학습센터 우측 도구 : 펜 기능 · 해설 · 분석 (AI 튜터 위) ===== */
+/* ===== 학습센터 우측 도구 : 펜 · 해설 · 분석 (TPO review 위젯과 동일한 크기·기능, AI 튜터 위) ===== */
 (function initStudyTools() {
   const css = `
-#studyTools { position: fixed; right: 11px; bottom: 158px; z-index: 878; display: none; flex-direction: column; gap: 8px; }
+#studyTools { position: fixed; right: 11px; bottom: 158px; z-index: 1052; display: none; flex-direction: column; align-items: flex-end; gap: 8px; }
 #studyTools.show { display: flex; }
-.st-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 62px; height: 62px; border-radius: 18px; background: #fff; color: #334155; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.07); cursor: pointer; font-family: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease, background .18s ease; }
-.st-tool i { font-size: 19px; }
+.st-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 56px; height: 54px; border-radius: 14px; background: #fff; color: #334155; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.07); cursor: pointer; font-family: inherit; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease, background .18s ease; }
+.st-tool svg { width: 20px; height: 20px; display: block; }
 .st-tool span { font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
-.st-tool:hover { transform: translateY(-2px); color: #00838f; border-color: #00a5bb; box-shadow: 0 2px 4px rgba(15,23,42,.05), 0 10px 22px rgba(15,23,42,.10); }
+.st-tool:hover { transform: translateY(-2px); color: #00a5bb; border-color: #00a5bb; box-shadow: 0 2px 4px rgba(15,23,42,.05), 0 10px 22px rgba(15,23,42,.10); }
 .st-tool.on { background: #e0f7fa; color: #00796b; border-color: #00a5bb; box-shadow: 0 0 0 3px rgba(0,165,187,.15), 0 8px 20px rgba(15,23,42,.10); }
-#penCanvas { position: fixed; inset: 0; z-index: 1050; display: none; touch-action: none; cursor: crosshair; }
+.st-tool.live { border-color: #D32F2F; box-shadow: inset 0 0 0 2px #D32F2F, 0 4px 14px rgba(15,23,42,.07); color: #D32F2F; }
+.st-pen-wrap { position: relative; }
+/* 펜 도구막대 — 펜 버튼 왼쪽 세로 막대 */
+#penBar { position: absolute; right: calc(100% + 8px); bottom: 0; display: none; gap: 1px; padding: 3px; background: #25272c; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.28); color: #e9ebef; }
+#penBar.open { display: grid; }
+.pt-b { all: unset; box-sizing: border-box; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; color: #e9ebef; position: relative; }
+.pt-b:hover, .pt-o:hover { background: rgba(255,255,255,.08); }
+.pt-b.on, .pt-o.on { background: #1a73e8; color: #fff; }
+.pt-b.opt::after { content: ""; position: absolute; right: 2px; bottom: 2px; border: 2px solid transparent; border-right-color: currentColor; border-bottom-color: currentColor; opacity: .7; }
+.pt-b:disabled { opacity: .35; cursor: default; background: none; }
+.pt-b svg, .pt-o svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pt-o svg { width: 18px; height: 18px; }
+.pt-sep { height: 1px; background: rgba(255,255,255,.14); margin: 2px 3px; }
+.pt-dot { display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); }
+.pt-pop { position: absolute; right: calc(100% + 8px); bottom: 0; width: 236px; max-width: calc(100vw - 130px); display: grid; gap: 5px; padding: 10px 12px; border-radius: 14px; background: #25272c; color: #e9ebef; box-shadow: 0 8px 24px rgba(0,0,0,.28); font-size: 12.5px; line-height: 1.4; z-index: 2; }
+.pt-pop > b { font-size: 11.5px; font-weight: 600; color: #aeb3bd; }
+.pt-pop > div { display: flex; flex-wrap: wrap; gap: 3px; }
+.pt-pop p { margin: 0; font-size: 11.5px; color: #aeb3bd; }
+.pt-o { all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 30px; display: grid; place-items: center; border-radius: 8px; }
+.pt-o i { display: block; width: 20px; border-radius: 3px; background: #e9ebef; }
+.pt-o span { display: block; width: 17px; height: 17px; border-radius: 50%; }
+.pt-o.on span { outline: 2px solid #fff; outline-offset: 2px; }
+.pt-act { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 6px 8px; border-radius: 9px; background: rgba(255,255,255,.1); font-weight: 600; }
+.pt-act:hover { background: rgba(255,255,255,.18); }
+#penCanvas { position: fixed; left: 0; top: 0; z-index: 1050; display: none; touch-action: none; }
 body.pen-on #penCanvas { display: block; }
-#penBar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 1051; display: none; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #fff; border: 1px solid #e5e7eb; box-shadow: 0 8px 24px rgba(15,23,42,.16); }
-body.pen-on #penBar { display: flex; }
-#penBar button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; border-radius: 999px; padding: 8px 13px; font: 700 12.5px/1 'Noto Sans KR', sans-serif; color: #475569; cursor: pointer; white-space: nowrap; }
-#penBar button:hover { background: #f1f5f9; color: #0f172a; }
-#penBar button.on { background: #e0f7fa; color: #00796b; }
-#penBar .pen-sep { width: 1px; height: 20px; background: #e5e7eb; margin: 0 2px; }
-#stpShade { position: fixed; inset: 0; z-index: 1040; display: none; background: rgba(15,23,42,.35); }
+#stpShade { position: fixed; inset: 0; z-index: 1060; display: none; background: rgba(15,23,42,.35); }
 #stpShade.open { display: block; }
-#stpModal { position: fixed; inset: 0; margin: auto; z-index: 1041; display: none; flex-direction: column; width: min(560px, 92vw); max-height: 82vh; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(15,23,42,.28); overflow: hidden; }
+#stpModal { position: fixed; inset: 0; margin: auto; z-index: 1061; display: none; flex-direction: column; width: min(560px, 92vw); max-height: 82vh; background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(15,23,42,.28); overflow: hidden; }
 #stpModal.open { display: flex; }
 .stp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid #f1f5f9; }
 .stp-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #00a5bb; margin-bottom: 5px; }
@@ -8967,27 +9019,26 @@ body.pen-on #penBar { display: flex; }
   style.textContent = css;
   document.head.appendChild(style);
 
+  const svg = (p, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra || ''}>${p}</svg>`;
+  const CARD_ICON = {
+    pen: svg('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>'),
+    exp: svg('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>'),
+    ana: svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+  };
   const tools = document.createElement('div');
   tools.id = 'studyTools';
   tools.innerHTML = `
-    <button type="button" class="st-tool" data-study-tool="pen" title="화면에 필기하기"><i class="fas fa-pen"></i><span>펜 기능</span></button>
-    <button type="button" class="st-tool" data-study-tool="exp" title="현재 자료 해설"><i class="fas fa-lightbulb"></i><span>해설</span></button>
-    <button type="button" class="st-tool" data-study-tool="ana" title="학습 분석"><i class="fas fa-search"></i><span>분석</span></button>`;
+    <div class="st-pen-wrap">
+      <button type="button" class="st-tool" data-study-tool="pen" title="펜">${CARD_ICON.pen}<span>펜</span></button>
+      <div id="penBar" role="toolbar" aria-label="필기 도구"></div>
+    </div>
+    <button type="button" class="st-tool" data-study-tool="exp" title="해설">${CARD_ICON.exp}<span>해설</span></button>
+    <button type="button" class="st-tool" data-study-tool="ana" title="분석">${CARD_ICON.ana}<span>분석</span></button>`;
   document.body.appendChild(tools);
 
   const canvas = document.createElement('canvas');
   canvas.id = 'penCanvas';
   document.body.appendChild(canvas);
-  const bar = document.createElement('div');
-  bar.id = 'penBar';
-  bar.innerHTML = `
-    <button type="button" data-pen-tool="pen" class="on"><i class="fas fa-pen"></i> 펜</button>
-    <button type="button" data-pen-tool="mark"><i class="fas fa-highlighter"></i> 형광펜</button>
-    <button type="button" data-pen-tool="erase"><i class="fas fa-eraser"></i> 지우개</button>
-    <span class="pen-sep"></span>
-    <button type="button" data-pen-clear="1"><i class="fas fa-trash-can"></i> 전체 지우기</button>
-    <button type="button" data-pen-close="1"><i class="fas fa-xmark"></i> 닫기</button>`;
-  document.body.appendChild(bar);
 
   const shade = document.createElement('div');
   shade.id = 'stpShade';
@@ -8999,20 +9050,26 @@ body.pen-on #penBar { display: flex; }
   modal.innerHTML = `<div class="stp-head"><div><span class="stp-kicker" id="stpKicker"></span><h3 class="stp-title" id="stpTitle"></h3></div><button type="button" class="stp-close" data-stp-close="1" aria-label="닫기"><i class="fas fa-times"></i></button></div><div class="stp-body" id="stpBody"></div><div class="stp-foot" id="stpFoot"></div>`;
   document.body.appendChild(modal);
 
-  /* ---------- 동기화 : 학습센터에서는 우측 가이드 버튼 숨김, 과목 화면에서만 도구 표시 ---------- */
-  const PEN = { on: false, tool: 'pen', key: '', strokes: [], cur: null };
-  window.studyToolsSync = function (fabShow) {
-    const overlay = document.getElementById('studyOverlay');
-    const studyOpen = !!overlay && overlay.classList.contains('open');
-    const sf = document.getElementById('sideFloating');
-    if (sf) sf.style.display = studyOpen ? 'none' : '';
-    const inCourse = studyOpen && STUDY_STATE.view === 'course';
-    tools.classList.toggle('show', inCourse && !!fabShow);
-    if (!studyOpen && PEN.on) penClose();
+  /* ---------- 펜 (TPO review 펜 도구와 동일: 세로 도구막대 · 색·굵기 · 실행취소/다시실행 · 지우개) ---------- */
+  const PEN = { tool: 'none', barOpen: false, pop: null, mode: 'pen', color: '#D32F2F', width: 2, hl: '#FFE866', key: '', strokes: [], past: [], future: [], cur: null, rub: null, rubLast: null };
+  const PT_ICON = {
+    none: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.5-6 1.5-2.5 6z"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+    marker: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-1-1 8-8 3 3-8 8z"/><path d="M8 14l-3 3 2 2 3-3"/><path d="M4 21h9" stroke-width="3" opacity=".6"/></svg>',
+    hl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h8"/><path d="M8 17l-2-2 9-9 4 4-9 9z"/><path d="M6 15l-2 3h4"/></svg>',
+    eraser: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   };
-
-  /* ---------- 펜 기능 ---------- */
+  const PEN_COLORS = [['#111111', '검정'], ['#1565C0', '파랑'], ['#D32F2F', '빨강'], ['#2E7D32', '초록'], ['#F9A825', '노랑']];
+  const PEN_WIDTHS = [[2, '가늘게'], [4, '보통'], [8, '굵게']];
+  const HL_COLORS = [['#FFE866', '노랑'], ['#A9D4FF', '파랑'], ['#FFB3C1', '분홍']];
   const ctx = canvas.getContext('2d');
+  const penCard = tools.querySelector('[data-study-tool="pen"]');
+  const penBar = document.getElementById('penBar');
+  const penOn = () => PEN.tool !== 'none';
+
   function penKey() {
     const st = STUDY_STATE;
     return [st.course, st.part, st.unit || 1, st.topic || '', st.ins || '', st.diff || '', st.qn || 0].join('|');
@@ -9020,99 +9077,270 @@ body.pen-on #penBar { display: flex; }
   function penLoad() {
     PEN.key = penKey();
     try { PEN.strokes = JSON.parse(localStorage.getItem('studyInk:' + PEN.key) || '[]') || []; } catch (e) { PEN.strokes = []; }
+    PEN.past = []; PEN.future = [];
   }
   function penSave() {
     try { localStorage.setItem('studyInk:' + PEN.key, JSON.stringify(PEN.strokes)); } catch (e) {}
   }
-  function penResize() {
-    const dpr = window.devicePixelRatio || 1;
+  function penSyncCard() {
+    penCard.classList.toggle('on', PEN.barOpen);
+    penCard.classList.toggle('live', penOn() && !PEN.barOpen);
+    document.body.classList.toggle('pen-on', penOn());
+  }
+  function penSize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(innerWidth * dpr);
     canvas.height = Math.round(innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    penRedraw();
   }
-  function strokeStyleOf(s) {
-    if (s.t === 'erase') return { comp: 'destination-out', color: 'rgba(0,0,0,1)', w: 26 };
-    if (s.t === 'mark') return { comp: 'multiply', color: 'rgba(255,214,0,0.5)', w: 18 };
-    return { comp: 'source-over', color: '#e53935', w: 3 };
+  function penStyleOf(s) {
+    return s.mark ? { alpha: 0.35, color: s.c, w: s.w } : { alpha: 1, color: s.c, w: s.w };
   }
   function penDrawStroke(s) {
-    if (!s.pts || !s.pts.length) return;
-    const st = strokeStyleOf(s);
+    const n = s.pts.length;
+    if (!n) return;
+    const st = penStyleOf(s);
     ctx.save();
-    ctx.globalCompositeOperation = st.comp;
+    ctx.globalAlpha = st.alpha;
     ctx.strokeStyle = st.color;
     ctx.fillStyle = st.color;
     ctx.lineWidth = st.w;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    if (s.pts.length === 1) {
+    const P = i => s.pts[i];
+    if (n === 1) {
       ctx.beginPath();
-      ctx.arc(s.pts[0][0], s.pts[0][1], st.w / 2, 0, Math.PI * 2);
+      ctx.arc(P(0)[0], P(0)[1], st.w / 2, 0, Math.PI * 2);
       ctx.fill();
-    } else {
+    } else if (s.mark) {
       ctx.beginPath();
-      ctx.moveTo(s.pts[0][0], s.pts[0][1]);
-      for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+      ctx.moveTo(P(0)[0], P(0)[1]);
+      for (let i = 1; i < n - 1; i++) {
+        const a = P(i), b = [(a[0] + P(i + 1)[0]) / 2, (a[1] + P(i + 1)[1]) / 2];
+        ctx.quadraticCurveTo(a[0], a[1], b[0], b[1]);
+      }
+      ctx.lineTo(P(n - 1)[0], P(n - 1)[1]);
       ctx.stroke();
+    } else {
+      const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      let a = P(0);
+      for (let i = 1; i < n; i++) {
+        const c = P(i), b = i < n - 1 ? mid(c, P(i + 1)) : c;
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.quadraticCurveTo(c[0], c[1], b[0], b[1]);
+        ctx.stroke();
+        a = b;
+      }
     }
     ctx.restore();
   }
-  function penRedraw() {
+  function penPaint(list) {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    PEN.strokes.forEach(penDrawStroke);
+    (list || PEN.strokes).forEach(penDrawStroke);
+  }
+  function penCommit(next) {
+    PEN.past.push(PEN.strokes.slice());
+    if (PEN.past.length > 100) PEN.past.shift();
+    PEN.future = [];
+    PEN.strokes = next;
+    penSave();
+    penPaint();
+    penRenderBar();
+  }
+  function penUndo() {
+    if (!PEN.past.length) return;
+    PEN.future.push(PEN.strokes);
+    PEN.strokes = PEN.past.pop();
+    penSave();
+    penPaint();
+    penRenderBar();
+  }
+  function penRedo() {
+    if (!PEN.future.length) return;
+    PEN.past.push(PEN.strokes);
+    PEN.strokes = PEN.future.pop();
+    penSave();
+    penPaint();
+    penRenderBar();
+  }
+  const ptSeg = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+    const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+  };
+  const segSeg = (ax, ay, bx, by, cx, cy, dx, dy) => {
+    const o = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+    if (o(ax, ay, bx, by, cx, cy) * o(ax, ay, bx, by, dx, dy) < 0 && o(cx, cy, dx, dy, ax, ay) * o(cx, cy, dx, dy, bx, by) < 0) return 0;
+    return Math.min(ptSeg(ax, ay, cx, cy, dx, dy), ptSeg(bx, by, cx, cy, dx, dy), ptSeg(cx, cy, ax, ay, bx, by), ptSeg(dx, dy, ax, ay, bx, by));
+  };
+  function penRubList(list, a, b, r) {
+    return list.filter(s => {
+      const n = s.pts.length, far = r + s.w / 2;
+      if (n === 1) return ptSeg(s.pts[0][0], s.pts[0][1], a[0], a[1], b[0], b[1]) >= far;
+      for (let i = 0; i + 1 < n; i++) {
+        const p = s.pts[i], q = s.pts[i + 1];
+        if (segSeg(p[0], p[1], q[0], q[1], a[0], a[1], b[0], b[1]) < far) return false;
+      }
+      return true;
+    });
   }
   function penOpen() {
-    PEN.on = true;
-    penLoad();
-    document.body.classList.add('pen-on');
-    penResize();
-    tools.querySelector('[data-study-tool="pen"]').classList.add('on');
+    if (PEN.key !== penKey()) penLoad();
+    PEN.barOpen = true;
+    PEN.pop = null;
+    if (PEN.tool === 'none') PEN.tool = 'draw';
+    penSize();
+    penPaint();
+    penRenderBar();
+    penSyncCard();
   }
-  function penClose() {
-    PEN.on = false;
+  function penOff() {
+    PEN.tool = 'none';
+    PEN.barOpen = false;
+    PEN.pop = null;
     PEN.cur = null;
-    document.body.classList.remove('pen-on');
-    const btn = tools.querySelector('[data-study-tool="pen"]');
-    if (btn) btn.classList.remove('on');
+    PEN.rub = null;
+    penRenderBar();
+    penSyncCard();
   }
-  function penToggle() { if (PEN.on) penClose(); else penOpen(); }
+  function penCloseBar() {
+    PEN.barOpen = false;
+    PEN.pop = null;
+    penRenderBar();
+    penSyncCard();
+  }
+  function penRenderBar() {
+    penBar.classList.toggle('open', PEN.barOpen);
+    if (!PEN.barOpen) { penBar.innerHTML = ''; return; }
+    const t = PEN.tool, pop = PEN.pop;
+    const dotColor = t === 'hl' ? PEN.hl : PEN.color;
+    const toolBtn = (k, title, icon) => `<button type="button" class="pt-b${k !== 'none' ? ' opt' : ''}${t === k ? ' on' : ''}" data-pt-tool="${k}" title="${title}" aria-label="${title}" aria-pressed="${t === k}">${icon}</button>`;
+    let popHtml = '';
+    if (pop === 'draw') {
+      popHtml = `<div class="pt-pop"><b>그리기</b><div>${`<button type="button" class="pt-o${PEN.mode === 'pen' ? ' on' : ''}" data-pt-mode="pen" title="펜" aria-label="펜">${PT_ICON.pen}</button><button type="button" class="pt-o${PEN.mode === 'marker' ? ' on' : ''}" data-pt-mode="marker" title="마커" aria-label="마커">${PT_ICON.marker}</button>`}</div><b>선 두께</b><div>${PEN_WIDTHS.map(([w, n]) => `<button type="button" class="pt-o${PEN.width === w ? ' on' : ''}" data-pt-width="${w}" title="${n}" aria-label="${n}"><i style="height:${w}px"></i></button>`).join('')}</div><b>색상</b><div>${PEN_COLORS.map(([c, n]) => `<button type="button" class="pt-o${PEN.color === c ? ' on' : ''}" data-pt-color="${c}" title="${n}" aria-label="${n}"><span style="background:${c}"></span></button>`).join('')}</div></div>`;
+    } else if (pop === 'hl') {
+      popHtml = `<div class="pt-pop"><b>형광펜</b><div>${HL_COLORS.map(([c, n]) => `<button type="button" class="pt-o${PEN.hl === c ? ' on' : ''}" data-pt-hl="${c}" title="${n}" aria-label="${n}"><span style="background:${c}"></span></button>`).join('')}</div><p>형광펜으로 칠한 부분은 지우개로 문지르면 지워집니다.</p><button type="button" class="pt-act" data-pt-clear-hl="1">형광펜 모두 지우기</button></div>`;
+    } else if (pop === 'eraser') {
+      popHtml = `<div class="pt-pop"><b>지우개</b><p>필기 위를 문지르면 그 선이 지워집니다.</p><button type="button" class="pt-act" data-pt-clear="1">필기 모두 지우기</button></div>`;
+    }
+    penBar.innerHTML = `
+      ${toolBtn('none', '클릭: 필기 끄기 · 더블클릭: 도구막대 닫기', PT_ICON.none)}
+      ${toolBtn('draw', '그리기 (한 번 더 누르면 옵션)', PEN.mode === 'marker' ? PT_ICON.marker : PT_ICON.pen)}
+      ${toolBtn('hl', '형광펜 (한 번 더 누르면 색)', PT_ICON.hl)}
+      ${toolBtn('eraser', '지우개 (한 번 더 누르면 옵션)', PT_ICON.eraser)}
+      <span class="pt-sep"></span>
+      <button type="button" class="pt-b" data-pt-color-pop="${t === 'hl' ? 'hl' : 'draw'}" title="색 · 굵기" aria-label="색 · 굵기" aria-expanded="${pop === (t === 'hl' ? 'hl' : 'draw')}"><i class="pt-dot" style="background:${dotColor}"></i></button>
+      <button type="button" class="pt-b" data-pt-undo="1" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소" ${PEN.past.length ? '' : 'disabled'}>${PT_ICON.undo}</button>
+      <button type="button" class="pt-b" data-pt-redo="1" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행" ${PEN.future.length ? '' : 'disabled'}>${PT_ICON.redo}</button>
+      <span class="pt-sep"></span>
+      <button type="button" class="pt-b" data-pt-close="1" title="도구막대 닫기 (쓰던 기능은 유지)" aria-label="도구막대 닫기">${PT_ICON.close}</button>
+      ${popHtml}`;
+  }
+  function scrollUnder(cv, x, y, dx, dy) {
+    const prev = cv.style.pointerEvents;
+    cv.style.pointerEvents = 'none';
+    let el = document.elementFromPoint(x, y);
+    cv.style.pointerEvents = prev;
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const s = getComputedStyle(el);
+      const canY = /(auto|scroll|overlay)/.test(s.overflowY) && el.scrollHeight > el.clientHeight;
+      const canX = /(auto|scroll|overlay)/.test(s.overflowX) && el.scrollWidth > el.clientWidth;
+      if ((dy && canY) || (dx && canX)) { el.scrollBy(dx, dy); return; }
+    }
+    window.scrollBy(dx, dy);
+  }
   canvas.addEventListener('pointerdown', e => {
-    if (!PEN.on) return;
+    if (!penOn()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
     canvas.setPointerCapture(e.pointerId);
-    PEN.cur = { t: PEN.tool, pts: [[e.clientX, e.clientY]] };
+    const p = [e.clientX, e.clientY];
+    if (PEN.tool === 'eraser') {
+      PEN.rub = penRubList(PEN.strokes, p, p, 10);
+      PEN.rubLast = p;
+      penPaint(PEN.rub);
+      return;
+    }
+    const mark = PEN.tool === 'hl' || PEN.mode === 'marker';
+    const c = PEN.tool === 'hl' ? PEN.hl : PEN.color;
+    const w = PEN.tool === 'hl' ? 14 : (mark ? PEN.width * 4 : PEN.width);
+    PEN.cur = { c, w, mark, pts: [p] };
     penDrawStroke(PEN.cur);
   });
   canvas.addEventListener('pointermove', e => {
-    if (!PEN.on || !PEN.cur) return;
+    if (!penOn()) return;
+    const p = [e.clientX, e.clientY];
+    if (PEN.tool === 'eraser') {
+      if (!PEN.rubLast) return;
+      e.preventDefault();
+      const next = penRubList(PEN.rub || PEN.strokes, PEN.rubLast, p, 10);
+      PEN.rubLast = p;
+      if (next.length !== (PEN.rub || PEN.strokes).length) { PEN.rub = next; penPaint(next); }
+      return;
+    }
+    const s = PEN.cur;
+    if (!s) return;
     e.preventDefault();
-    const pts = PEN.cur.pts, last = pts[pts.length - 1];
-    if (Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]) < 1.5) return;
-    const prev = pts[pts.length - 1];
-    pts.push([e.clientX, e.clientY]);
-    const st = strokeStyleOf(PEN.cur);
+    const last = s.pts[s.pts.length - 1];
+    if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 0.8) return;
+    s.pts.push(p);
+    if (s.mark) { penPaint(PEN.strokes); penDrawStroke(s); return; }
+    const n = s.pts.length;
     ctx.save();
-    ctx.globalCompositeOperation = st.comp;
-    ctx.strokeStyle = st.color;
-    ctx.lineWidth = st.w;
+    ctx.strokeStyle = s.c;
+    ctx.lineWidth = s.w;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(prev[0], prev[1]);
-    ctx.lineTo(e.clientX, e.clientY);
+    ctx.moveTo(s.pts[n - 2][0], s.pts[n - 2][1]);
+    ctx.lineTo(p[0], p[1]);
     ctx.stroke();
     ctx.restore();
   });
   const penEnd = () => {
-    if (!PEN.cur) return;
-    PEN.strokes.push(PEN.cur);
+    if (PEN.tool === 'eraser') {
+      const r = PEN.rub;
+      PEN.rub = null;
+      PEN.rubLast = null;
+      if (r && r.length !== PEN.strokes.length) penCommit(r);
+      return;
+    }
+    const s = PEN.cur;
     PEN.cur = null;
-    penSave();
+    if (s) penCommit([...PEN.strokes, s]);
   };
   canvas.addEventListener('pointerup', penEnd);
   canvas.addEventListener('pointercancel', penEnd);
-  window.addEventListener('resize', () => { if (PEN.on) penResize(); });
+  canvas.addEventListener('wheel', e => {
+    if (!penOn()) return;
+    e.preventDefault();
+    scrollUnder(canvas, e.clientX, e.clientY, e.deltaX, e.deltaY);
+  }, { passive: false });
+  window.addEventListener('resize', () => { if (penOn()) { penSize(); penPaint(); } });
+  document.addEventListener('keydown', e => {
+    if (!PEN.barOpen) return;
+    if (e.target && e.target.closest && e.target.closest('input,textarea,[contenteditable="true"]')) return;
+    if (e.key === 'Escape' && PEN.pop) { PEN.pop = null; penRenderBar(); e.stopPropagation(); return; }
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z') { e.preventDefault(); if (e.shiftKey) penRedo(); else penUndo(); }
+    if (k === 'y') { e.preventDefault(); penRedo(); }
+  }, true);
+  document.addEventListener('pointerdown', e => {
+    if (PEN.pop && !penBar.contains(e.target)) { PEN.pop = null; penRenderBar(); }
+  }, true);
+
+  /* ---------- 동기화 : 학습센터에서는 우측 가이드 버튼 숨김, 과목 화면에서만 도구 표시 ---------- */
+  window.studyToolsSync = function (fabShow) {
+    const overlay = document.getElementById('studyOverlay');
+    const studyOpen = !!overlay && overlay.classList.contains('open');
+    const sf = document.getElementById('sideFloating');
+    if (sf) sf.style.display = studyOpen ? 'none' : '';
+    const inCourse = studyOpen && STUDY_STATE.view === 'course';
+    tools.classList.toggle('show', inCourse && !!fabShow);
+    if ((!studyOpen || !inCourse) && penOn()) penOff();
+  };
 
   /* ---------- 해설 · 분석 ---------- */
   const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -9204,22 +9432,48 @@ body.pen-on #penBar { display: flex; }
     const t = e.target.closest('[data-study-tool]');
     if (t) {
       const kind = t.dataset.studyTool;
-      if (kind === 'pen') { closePanel(); penToggle(); return; }
+      if (kind === 'pen') {
+        closePanel();
+        if (penOn()) penOff(); else penOpen();
+        return;
+      }
       if (modal.classList.contains('open') && t.classList.contains('on')) { closePanel(); return; }
       openPanel(kind);
       return;
     }
-    const pt = e.target.closest('[data-pen-tool]');
+    const pt = e.target.closest('[data-pt-tool]');
     if (pt) {
-      PEN.tool = pt.dataset.penTool;
-      bar.querySelectorAll('[data-pen-tool]').forEach(b => b.classList.toggle('on', b.dataset.penTool === PEN.tool));
+      const k = pt.dataset.ptTool;
+      if (k === 'none') {
+        if (PEN.tool === 'none') { penCloseBar(); return; }
+        PEN.tool = 'none'; PEN.pop = null; PEN.cur = null; PEN.rub = null;
+        penRenderBar(); penSyncCard();
+        return;
+      }
+      if (PEN.tool === k) { PEN.pop = PEN.pop === k ? null : k; penRenderBar(); return; }
+      PEN.tool = k; PEN.pop = null;
+      penSize(); penPaint(); penRenderBar(); penSyncCard();
       return;
     }
-    if (e.target.closest('[data-pen-clear]')) {
-      if (PEN.strokes.length) { PEN.strokes = []; penSave(); penRedraw(); }
+    if (e.target.closest('[data-pt-color-pop]')) {
+      const want = e.target.closest('[data-pt-color-pop]').dataset.ptColorPop;
+      PEN.pop = PEN.pop === want ? null : want;
+      penRenderBar();
       return;
     }
-    if (e.target.closest('[data-pen-close]')) { penClose(); return; }
+    const pm = e.target.closest('[data-pt-mode]');
+    if (pm) { PEN.mode = pm.dataset.ptMode; PEN.tool = 'draw'; penRenderBar(); return; }
+    const pw = e.target.closest('[data-pt-width]');
+    if (pw) { PEN.width = +pw.dataset.ptWidth; PEN.tool = 'draw'; penRenderBar(); return; }
+    const pc = e.target.closest('[data-pt-color]');
+    if (pc) { PEN.color = pc.dataset.ptColor; PEN.tool = 'draw'; penRenderBar(); return; }
+    const ph = e.target.closest('[data-pt-hl]');
+    if (ph) { PEN.hl = ph.dataset.ptHl; PEN.tool = 'hl'; penRenderBar(); return; }
+    if (e.target.closest('[data-pt-undo]')) { penUndo(); return; }
+    if (e.target.closest('[data-pt-redo]')) { penRedo(); return; }
+    if (e.target.closest('[data-pt-close]')) { penCloseBar(); return; }
+    if (e.target.closest('[data-pt-clear]')) { PEN.pop = null; if (PEN.strokes.length) penCommit([]); else penRenderBar(); return; }
+    if (e.target.closest('[data-pt-clear-hl]')) { PEN.pop = null; penCommit(PEN.strokes.filter(s => !s.mark)); return; }
     if (e.target.closest('[data-stp-close]') || e.target === shade) { closePanel(); return; }
     const aiBtn = e.target.closest('[data-stp-ai]');
     if (aiBtn) {
@@ -9232,9 +9486,11 @@ body.pen-on #penBar { display: flex; }
       return;
     }
   });
+  penBar.addEventListener('dblclick', e => {
+    if (e.target.closest('[data-pt-tool="none"]')) penOff();
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (PEN.on) { penClose(); return; }
     if (modal.classList.contains('open')) closePanel();
   });
 })();
