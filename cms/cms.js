@@ -87,7 +87,7 @@
 
   /* ---------- 링크 선택지 ---------- */
   const PAGE_LINKS = [
-    ['page:studyOverlay', 'CSCA·HSK 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#hsk', '학습센터 · HSK'], ['page:studyOverlay#mock', 'CSCA 모의고사'],
+    ['page:studyOverlay', 'CSCA 학습센터'], ['page:studyOverlay#csca', '학습센터 · CSCA'], ['page:studyOverlay#mock', 'CSCA 모의고사'],
     ['page:cscaOverlay', 'CSCA 시험 안내'], ['page:admGuideOverlay', '입시 핵심가이드'], ['page:admGuideOverlay#ag-schedule', '전형일정'],
     ['page:admGuideOverlay#ag-lang', '어학 기준'], ['page:admGuideOverlay#ag-nation', '국적 심사'], ['page:admGuideOverlay#ag-sites', '공식 사이트 모음'],
     ['page:admGuideOverlay#ag-scholar', '장학금'], ['page:admGuideOverlay#ag-scholar-find', '장학금 찾기'], ['page:univOverlay', '대학정보'], ['page:deptOverlay', '학과정보'], ['page:admOverlay', '전형정보'],
@@ -322,7 +322,7 @@
         { path: 'explain', label: '해설 (한국어)', type: 'html', rows: 6 },
       ] },
     { id: 'study', key: 'study', type: 'list', label: '강의 · 자료 · 링크', icon: 'fa-chalkboard-teacher',
-      help: 'CSCA·HSK 학습센터에 올라가는 콘텐츠입니다. <b>과목 → 단원 → 주제</b>를 고르고, <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)과 <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요. 강의는 <b>강사</b>를 고르면 학생이 두 강사를 바꿔 들을 수 있습니다.<br>'
+      help: 'CSCA 학습센터에 올라가는 콘텐츠입니다. <b>과목 → 단원 → 주제</b>를 고르고, <b>구성</b>(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers, 또는 추천 사이트)과 <b>형식</b>에 맞게 "주소 · 파일" 칸을 채우세요. 강의는 <b>강사</b>를 고르면 학생이 두 강사를 바꿔 들을 수 있습니다.<br>'
         + '· <b>자료 언어</b>: 수학·물리·화학처럼 중문/영문 중 골라 응시하는 과목은 같은 강의·자료를 中文판과 English판으로 각각 올리고 언어를 고르세요. 학생이 과목 화면에서 "시험 언어"를 고르면 그 언어 자료와 "공통" 자료만 보입니다. 한국어 해설처럼 두 언어 학생 모두 볼 자료는 "공통"으로 두세요.<br>'
         + '· <b>강의 영상</b>: 유튜브 주소를 붙여 넣으세요 (유튜브 "일부 공개"로 올리면 링크가 있는 사람만 봅니다). 비메오 주소, mp4 파일도 됩니다. 영상 파일 직접 업로드는 20MB까지라 유튜브를 권장합니다.<br>'
         + '· <b>파일</b>: PDF·한글·이미지 파일을 [업로드]하세요. 수업 자료·문제지·기출 분석에 씁니다.<br>'
@@ -441,7 +441,7 @@
         { path: 'color', label: '버튼 색 (비우면 기본 색)', type: 'color' },
       ] },
     { id: 'fullMenu', key: 'fullMenu', type: 'list', label: '전체메뉴', icon: 'fa-bars',
-      help: '왼쪽 위 ≡ 버튼을 누르면 나오는 전체메뉴입니다. 분류마다 링크를 추가·삭제할 수 있고, 링크가 비어 있으면 회색 글자로만 보입니다. <b>상단 메뉴에 연결된 분류</b>(CSCA·HSK 준비 등)의 링크는 상단 메뉴에 마우스를 올렸을 때 펼쳐지는 하위 메뉴로도 쓰입니다.',
+      help: '왼쪽 위 ≡ 버튼을 누르면 나오는 전체메뉴입니다. 분류마다 링크를 추가·삭제할 수 있고, 링크가 비어 있으면 회색 글자로만 보입니다. <b>상단 메뉴에 연결된 분류</b>(CSCA 준비 등)의 링크는 상단 메뉴에 마우스를 올렸을 때 펼쳐지는 하위 메뉴로도 쓰입니다.',
       title: c => c.title, sub: c => `링크 ${(c.links || []).length}개`,
       create: () => ({ title: '새 분류', icon: 'fa-folder', links: [] }),
       fields: [
@@ -501,7 +501,7 @@
   );
   const GROUPS = [
     ['', ['dashboard']],
-    ['CSCA·HSK 학습센터', ['courses', 'study', 'tests', 'questions']],
+    ['CSCA 학습센터', ['courses', 'study', 'tests', 'questions']],
     ['홈 화면', ['banners', 'notices', 'news', 'officialSites']],
     ['입시뉴스', ['newsArticles']],
     ['메뉴 · 위젯', ['navItems', 'sideWidgets', 'fullMenu', 'footerLinks', 'relatedSites']],

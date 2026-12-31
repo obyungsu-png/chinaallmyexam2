@@ -1480,17 +1480,16 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
     </section>
   </div>
 
-  <!-- CSCA·HSK 학습센터 (핵심 서비스) -->
+  <!-- CSCA 학습센터 (핵심 서비스) -->
   <div class="study-home" id="studyHome">
     <div class="study-home-top">
-      <div data-cms-block="home-study" data-cms-label="홈 · CSCA·HSK 학습센터 제목">
+      <div data-cms-block="home-study" data-cms-label="홈 · CSCA 학습센터 제목">
         <span class="study-home-kicker">핵심 서비스</span>
-        <h2>CSCA·HSK 학습센터</h2>
-        <p>CSCA·HSK 모든 단원을 핵심 요약 · 강의 · 수업 자료 · 실전 문제 · 기출 분석 다섯 가지로 준비하세요.</p>
+        <h2>CSCA 학습센터</h2>
+        <p>CSCA 모든 단원을 핵심 요약 · 강의 · 수업 자료 · 실전 문제 · 기출 분석 다섯 가지로 준비하세요.</p>
       </div>
       <div class="study-home-actions">
         <button class="study-btn solid" data-link="page:studyOverlay#csca"><i class="fas fa-pen-alt"></i> CSCA 강의·자료</button>
-        <button class="study-btn solid" data-link="page:studyOverlay#hsk"><i class="fas fa-language"></i> HSK 강의·자료</button>
         <button class="study-btn solid" data-link="page:studyOverlay#mock"><i class="fas fa-stopwatch"></i> CSCA 모의고사</button>
         <button class="study-btn" data-link="page:studyOverlay">전체 보기 ›</button>
       </div>
@@ -3610,7 +3609,7 @@ function scoreRecalc() {
 @media (max-width: 760px) { .sf-list { grid-template-columns: 1fr; } .sf-row { flex-direction: column; gap: 6px; } .sf-label { padding-top: 0; } }
 </style>
 
-<!-- ===== CSCA·HSK 학습센터 : 첫 화면(다섯 가지 구성 · 과목 찾기) + 과목 화면(단원·주제 · 다섯 가지 탭) + AI 튜터 ===== -->
+<!-- ===== CSCA 학습센터 : 첫 화면(다섯 가지 구성 · 과목 찾기) + 과목 화면(단원·주제 · 다섯 가지 탭) + AI 튜터 ===== -->
 <style>
 #studyOverlay { background: #fff; }
 .lc-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -3642,22 +3641,35 @@ function scoreRecalc() {
 .lc-exam-tab:hover { background: #e2e8f0; }
 .lc-exam-tab.on { background: #0f172a; color: #fff; }
 .lc-blurb { font-size: 14px; color: #6b7280; margin: 10px 0 16px; }
-.lc-courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.lc-course { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 14px 16px; border: 1px solid #e5e7eb; color: #9ca3af; cursor: pointer; transition: border-color .15s, background .15s; }
+/* 과목 목록 : 번호가 붙은 목차형 목록 (아이콘·파스텔 카드 대신 활자 중심으로) */
+.lc-courses { border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; overflow: hidden; }
+.lc-course { position: relative; display: flex; align-items: center; gap: 18px; padding: 17px 24px 17px 22px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background .15s; }
+.lc-course:last-child { border-bottom: 0; }
 .lc-course:focus, .lc-course:focus-visible { outline: none; }
-.lc-course.open { background: #f0fdff; color: #1f2937; }
-.lc-course:hover { background: #f0fdff; border-color: #00a5bb; }
-/* 실전 모의고사 : 과목 카드 아래 별도 영역 */
+.lc-course::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #00a5bb; transform: scaleY(0); transition: transform .15s; }
+.lc-course:hover { background: #f8fafc; }
+.lc-course:hover::before { transform: scaleY(1); }
+.lc-course:hover .lc-course-name { color: #006d7a; }
+.lc-course:hover .lc-course-go { color: #00a5bb; transform: translateX(3px); }
+.lc-course-no { flex-shrink: 0; width: 26px; font-size: 12px; font-weight: 800; letter-spacing: .05em; color: #b0bec5; font-variant-numeric: tabular-nums; }
+.lc-course.open .lc-course-no { color: #00838f; }
+.lc-course-body { flex: 1; min-width: 0; }
+.lc-course-name { display: block; font-size: 17px; font-weight: 700; color: #1f2937; letter-spacing: -0.01em; transition: color .15s; }
+.lc-course:not(.open) .lc-course-name { color: #90a4ae; }
+.lc-course-sub { display: block; font-size: 13px; color: #6b7280; margin-top: 3px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-course:not(.open) .lc-course-sub { color: #b0bec5; }
+.lc-course-meta { flex-shrink: 0; font-size: 12.5px; color: #607d8b; white-space: nowrap; }
+.lc-course:not(.open) .lc-course-meta { color: #b0bec5; }
+.lc-course-go { flex-shrink: 0; font-size: 12px; color: #cfd8dc; transition: transform .15s, color .15s; }
+/* 실전 모의고사 : 과목 목록 아래 별도 영역 */
 #studyMocks { margin-top: 40px; }
 #studyMocks:empty { display: none; }
 #studyMocks .mk-list-h { font-size: 20px; margin: 0 0 14px; }
-.lc-course-emoji { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-.lc-course:not(.open) .lc-course-emoji { filter: grayscale(1); background: #f9fafb; box-shadow: none; }
-.lc-course-name { display: block; font-size: 16px; font-weight: 700; }
-.lc-course:not(.open) .lc-course-name { color: #6b7280; }
-.lc-course-sub { display: block; font-size: 12px; margin-top: 2px; }
-.lc-course.open .lc-course-sub { color: #00838f; }
-.lc-course > i { margin-left: auto; color: #00838f; }
+@media (max-width: 700px) {
+  .lc-course { padding: 14px 16px; gap: 12px; }
+  .lc-course-meta { display: none; }
+  .lc-course-sub { white-space: normal; }
+}
 .lc-bottom { height: 40px; }
 
 /* 과목 화면 */
@@ -3961,12 +3973,145 @@ function scoreRecalc() {
   .aibot-look { transition: none; }
   .aibot-handL, .aibot-handR, .aibot-armL, .aibot-armR, .aibot-head, .aibot-eye, .aibot-keys i { animation: none; }
 }
+
+/* ===== 과목 화면 : 참고 사이트와 같은 다섯 가지 구성 (Key Notes · Lectures · Class Notes · Exam Questions · Past Papers) ===== */
+#studyCourse.is-ref .lc-wrap { max-width: 1180px; }
+#studyCourse.is-ref .lc-cbody { gap: 26px; padding-top: 18px; }
+#studyCourse.is-ref .lc-units { width: 232px; }
+/* 왼쪽 : 구성 이름 + 현재 단원(주제 목록) + 준비 중 단원 */
+.sl-side-title { font-size: 19px; font-weight: 800; color: #111827; padding: 0 2px 12px; }
+.sl-side-unit { background: #f8fafc; border: 1px solid #eef2f6; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+.sl-side-unit-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sl-side-unit-head b { display: block; font-size: 13.5px; font-weight: 700; color: #111827; line-height: 1.45; }
+.sl-side-unit-head span { display: block; font-size: 11.5px; color: #9ca3af; margin-top: 2px; }
+.sl-side-unit-head > i { color: #9ca3af; font-size: 11px; margin-top: 4px; flex-shrink: 0; }
+.sl-side-unit[data-unit-pick] { cursor: pointer; }
+.sl-side-unit[data-unit-pick]:hover { border-color: #00a5bb; }
+.sl-side-unit.locked b { color: #9ca3af; font-weight: 600; }
+.sl-side-topics { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.sl-side-topic { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: 12.5px; color: #4b5563; cursor: pointer; line-height: 1.45; }
+.sl-side-topic:hover { background: #eef6f8; color: #006d7a; }
+.sl-side-topic.on { background: #e0f7fa; color: #006d7a; font-weight: 700; }
+.sl-dot { flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff; margin-top: 4px; }
+.sl-side-topic.on .sl-dot { border-color: #00a5bb; background: #00a5bb; box-shadow: 0 0 0 2px #b2ebf2; }
+/* 오른쪽 : 구성별 본문 */
+.sl-body { min-width: 0; }
+.sl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sl-head h2 { font-size: 21px; font-weight: 800; color: #111827; line-height: 1.4; }
+.sl-pdf { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 18px; background: #1d6ff2; color: #fff; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.sl-pdf:hover { background: #1558c9; }
+.sl-pdf.soon { background: #94a3b8; }
+.sl-empty { padding: 46px 20px; text-align: center; color: #90a4ae; font-size: 14px; background: #fafafa; border: 1px dashed #cfd8dc; border-radius: 14px; line-height: 1.8; }
+.sl-empty i { font-size: 28px; color: #cfd8dc; display: block; margin-bottom: 8px; }
+/* Key Notes */
+.sl-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+.sl-sum { font-size: 15px; color: #374151; line-height: 1.75; }
+.sl-steps { list-style: none; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.sl-steps li { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 14px; color: #1f2937; line-height: 1.6; }
+.sl-step-n { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 1px solid #d1d5db; background: #fff; color: #6b7280; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.sl-terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sl-term { border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; color: #6b7280; background: #fff; line-height: 1.5; }
+.sl-term b { color: #111827; }
+.sl-tip { display: flex; align-items: flex-start; gap: 8px; background: #fff8e1; border-radius: 10px; padding: 11px 14px; margin-top: 14px; font-size: 13.5px; color: #5d4037; line-height: 1.6; }
+.sl-tip i { color: #f59e0b; margin-top: 3px; }
+.sl-tip b { color: #8d6e00; }
+.sl-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+.sl-done { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e5e7eb; background: #fff; border-radius: 20px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; color: #4b5563; cursor: pointer; font-family: inherit; }
+.sl-done:hover { border-color: #00a5bb; color: #00838f; }
+.sl-done.on { background: #e0f7fa; border-color: #7ee8f5; color: #006d7a; }
+.sl-foot-right { display: flex; align-items: center; gap: 8px; }
+.sl-ai { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #00a5bb; background: #fff; color: #00838f; border-radius: 20px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.sl-ai:hover { background: #f0fdff; }
+.sl-pager { display: flex; gap: 4px; }
+.sl-pager button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; color: #6b7280; cursor: pointer; font-family: inherit; }
+.sl-pager button:hover { border-color: #00a5bb; color: #00838f; }
+.sl-pager button:disabled { opacity: 0.35; cursor: default; }
+/* Lectures */
+.sl-ins-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.sl-ins-switch button { text-align: left; border: 1px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 12px 16px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.sl-ins-switch button b { display: block; font-size: 14px; font-weight: 800; color: #111827; }
+.sl-ins-switch button span { display: block; font-size: 12px; color: #6b7280; margin-top: 3px; }
+.sl-ins-switch button.on { background: #0f172a; border-color: #0f172a; }
+.sl-ins-switch button.on b { color: #fff; }
+.sl-ins-switch button.on span { color: rgba(255,255,255,0.65); }
+.sl-video { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, #141b26, #1b3a4d 60%, #0e5f6b); color: #fff; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; }
+.sl-video > i { font-size: 34px; color: #7ee8f5; }
+.sl-video b { font-size: 17px; font-weight: 800; }
+.sl-video span { font-size: 12.5px; color: rgba(255,255,255,0.65); }
+.sl-video iframe, .sl-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sl-video video { object-fit: contain; background: #000; }
+.sl-lec-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+.sl-lec-meta small { display: block; font-size: 11.5px; color: #9ca3af; font-weight: 700; }
+.sl-lec-meta b { display: block; font-size: 14px; color: #111827; margin-top: 2px; }
+/* Class Notes */
+.sl-sub { font-size: 13.5px; color: #6b7280; margin: -6px 0 14px; line-height: 1.6; }
+.sl-files { display: flex; flex-direction: column; gap: 10px; }
+.sl-file { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 16px; }
+.sl-file-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.sl-badge { font-size: 11px; font-weight: 800; color: #00838f; background: #e0f7fa; border-radius: 6px; padding: 2px 8px; }
+.sl-file-topics { font-size: 11.5px; color: #9ca3af; }
+.sl-file-main b { display: block; font-size: 14.5px; font-weight: 800; color: #111827; line-height: 1.45; }
+.sl-file-main p { font-size: 12.5px; color: #6b7280; margin-top: 4px; line-height: 1.6; }
+.sl-pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e5e7eb; background: #fff; color: #6b7280; border-radius: 18px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.sl-pill:hover { border-color: #00a5bb; color: #00838f; }
+/* Exam Questions */
+.sl-diffs { display: flex; gap: 4px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 4px; margin-bottom: 12px; }
+.sl-diffs button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 700; color: #6b7280; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.sl-diffs button small { font-size: 11px; font-weight: 700; color: #9ca3af; }
+.sl-diffs button.on { background: #f0fdff; color: #006d7a; box-shadow: inset 0 -2px 0 #00a5bb; }
+.sl-diffs button.on small { color: #00838f; }
+.sl-qnums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sl-qnum { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; font-size: 13px; font-weight: 700; color: #4b5563; cursor: pointer; font-family: inherit; }
+.sl-qnum:hover { border-color: #00a5bb; color: #00838f; }
+.sl-qnum.on { background: #00a5bb; border-color: #00a5bb; color: #fff; }
+.sl-qnum.right { border-color: #86efac; background: #f0fdf4; color: #15803d; }
+.sl-qnum.wrong { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+.sl-qcard { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 22px; }
+.sl-qtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sl-qbadge { font-size: 11.5px; font-weight: 800; color: #006d7a; background: #e0f7fa; border-radius: 6px; padding: 3px 9px; }
+.sl-qmeta { font-size: 11.5px; color: #9ca3af; }
+.sl-qtext { font-size: 15.5px; font-weight: 600; color: #111827; line-height: 1.7; margin-bottom: 14px; }
+.sl-opts { display: flex; flex-direction: column; gap: 8px; }
+.sl-opt { display: flex; align-items: flex-start; gap: 10px; text-align: left; border: 1px solid #e5e7eb; background: #fff; border-radius: 10px; padding: 11px 13px; font-size: 14px; color: #1f2937; line-height: 1.6; cursor: pointer; font-family: inherit; }
+.sl-opt:hover { border-color: #7ee8f5; }
+.sl-opt b { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #f1f5f9; color: #475569; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.sl-opt.on { border-color: #00a5bb; background: #f0fdff; }
+.sl-opt.on b { background: #00a5bb; color: #fff; }
+.sl-opt.right { border-color: #4ade80; background: #f0fdf4; }
+.sl-opt.right b { background: #16a34a; color: #fff; }
+.sl-opt.wrong { border-color: #f87171; background: #fef2f2; }
+.sl-opt.wrong b { background: #dc2626; color: #fff; }
+.sl-check { margin-top: 14px; border: 0; background: #00a5bb; color: #fff; border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.sl-check:hover { background: #00838f; }
+.sl-check.right { background: #16a34a; }
+.sl-check.wrong { background: #dc2626; }
+.sl-exp { margin-top: 12px; background: #f0fbfc; border-radius: 10px; padding: 11px 14px; font-size: 13.5px; color: #37474f; line-height: 1.7; }
+.sl-exp.no { background: #fff7ed; color: #7c2d12; }
+.sl-qfoot { display: flex; justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+.sl-note { font-size: 11.5px; color: #9ca3af; margin-top: 10px; }
+/* Past Papers */
+.sl-past-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.sl-past-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; }
+.sl-past-card b { display: block; font-size: 13.5px; font-weight: 800; color: #111827; }
+.sl-past-card span { display: block; font-size: 12px; color: #6b7280; margin-top: 3px; }
+.sl-notice { display: flex; align-items: flex-start; gap: 8px; background: #e6f7f5; color: #00695c; border-radius: 10px; padding: 11px 14px; font-size: 12.5px; line-height: 1.65; margin-bottom: 12px; }
+.sl-notice i { margin-top: 3px; }
+.sl-past-list { display: flex; flex-direction: column; gap: 8px; }
+.sl-past-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; }
+.sl-past-row b { display: block; font-size: 14px; font-weight: 800; color: #111827; }
+.sl-past-row span { display: block; font-size: 12px; color: #9ca3af; margin-top: 2px; }
+@media (max-width: 860px) {
+  #studyCourse.is-ref .lc-cbody { flex-direction: column; }
+  #studyCourse.is-ref .lc-units { width: 100%; position: static; }
+  .sl-past-cards, .sl-ins-switch { grid-template-columns: 1fr; }
+  .sl-head h2 { font-size: 18px; }
+}
 </style>
 
 <div class="info-overlay" id="studyOverlay">
   <div class="info-topbar">
     <i class="fas fa-home" style="cursor:pointer;" onclick="showHome()"></i>
-    <span class="bc-sep">›</span><a href="#">CSCA·HSK 준비</a>
+    <span class="bc-sep">›</span><a href="#">CSCA 준비</a>
     <span class="bc-sep">›</span><a href="#" data-link="page:studyOverlay#home" id="studyCrumbHome">학습센터</a>
     <span id="studyCrumbs"></span>
     <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
@@ -3978,7 +4123,7 @@ function scoreRecalc() {
       <div class="lc-wrap">
         <div>
           <div data-cms-block="hero-studyOverlay" data-cms-label="학습센터 · 첫 화면 제목">
-            <p class="lc-kicker">CSCA · HSK — 단원별로</p>
+            <p class="lc-kicker">CSCA — 단원별로</p>
             <h1 class="lc-title">배우고, 풀고, 합격까지.</h1>
           </div>
           <div class="lc-ins-h">같은 단원을 두 강사의 강의로</div>
@@ -4021,6 +4166,8 @@ function scoreRecalc() {
         <div class="study-list-h" id="studyListHead"></div>
         <div class="lc-filters" id="studyFilters"></div>
         <div class="study-grid" id="studyGrid"></div>
+        <!-- 다섯 가지 구성(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers) 화면 -->
+        <div class="sl-body" id="studySection" style="display:none;"></div>
         <article class="lc-doc-view" id="studyDoc" style="display:none;"></article>
       </div>
     </div>
@@ -4030,7 +4177,7 @@ function scoreRecalc() {
   <button class="ai-fab" id="aiFab" data-ai-open="1" data-ai-robot="62" aria-label="AI 튜터에게 물어보세요" title="AI 튜터에게 물어보세요 (끌어서 옮길 수 있어요)"></button>
   <div class="ai-overlay" id="aiOverlay" onclick="closeAiTutor()"></div>
   <div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI 튜터">
-    <div class="ai-head" id="aiPanelHead"><span class="aibot-avatar" data-ai-robot="38"></span><div><b>AI 튜터</b><small>CSCA·HSK 질문을 한국어·中文으로</small></div><button class="ai-close" id="aiClose" onclick="closeAiTutor()"><i class="fas fa-chevron-left"></i> 돌아가기</button></div>
+    <div class="ai-head" id="aiPanelHead"><span class="aibot-avatar" data-ai-robot="38"></span><div><b>AI 튜터</b><small>CSCA 질문을 한국어·中文으로</small></div><button class="ai-close" id="aiClose" onclick="closeAiTutor()"><i class="fas fa-chevron-left"></i> 돌아가기</button></div>
     <div class="ai-dockbar"><span>고정</span><button data-ai-dock="left" title="왼쪽에 고정"><i class="fas fa-outdent"></i> 좌</button><button data-ai-dock="right" title="오른쪽에 고정"><i class="fas fa-outdent fa-flip-horizontal"></i> 우</button><button data-ai-dock="floating" title="떠있기 (드래그·크기조절)"><i class="fas fa-arrows-alt"></i> 분리</button></div>
     <div class="ai-resize" id="aiResize" title="끌어서 너비 조절"></div>
     <div class="ai-ctx" id="aiCtx" style="display:none;"><i class="fas fa-book-open"></i><span id="aiCtxText"></span><button onclick="setAiContext(null)" title="자료 연결 해제"><i class="fas fa-times"></i></button></div>
@@ -4103,12 +4250,11 @@ function scoreRecalc() {
 </div>
 
 <script>
-/* ====== CSCA·HSK 학습센터 ======
-   과목·단원·주제는 SITE.courses, 강의·자료는 SITE.study (메뉴편집 → CSCA·HSK 학습센터).
+/* ====== CSCA 학습센터 ======
+   과목·단원·주제는 SITE.courses, 강의·자료는 SITE.study (메뉴편집 → CSCA 학습센터).
    과목마다 다섯 가지 구성(Key Notes · Lectures · Class Notes · Exam Questions · Past Papers)을 탭으로 보여 줍니다. */
 const STUDY_EXAMS = {
   csca: { name: 'CSCA', icon: 'fa-pen-alt', blurb: '来华留学本科入学学业水平测试 · 중국 대학 학부 입학 학업능력시험' },
-  hsk: { name: 'HSK', icon: 'fa-language', blurb: '汉语水平考试 · 중국어 授课 학과 지원의 기본 자격' },
 };
 /* 다섯 가지 구성 : [키, 이름, 설명, 아이콘, 기본 형식]. 이름·설명은 메뉴편집 → 기본 설정에서 바꿀 수 있음 */
 const STUDY_PARTS = [
@@ -4127,7 +4273,7 @@ const STUDY_INSTRUCTORS = {
   a: { label: '원어민 강사', language: '中文', desc: '원어민 강사가 중국어로 진행하는 개념 강의' },
   b: { label: 'Test Daily 강사', language: '한국어 해설', desc: 'Test Daily 강사가 한국어로 풀어 주는 해설 강의' },
 };
-const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '', lang: studyLoadLang() };
+const STUDY_STATE = { view: 'home', exam: 'csca', course: '', part: 'notes', unit: null, topic: '', ins: '', q: '', lang: studyLoadLang(), diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {} };
 /* 자료 언어 : '' = 공통(두 언어 모두에 보임) · zh = 中文 · en = English
    학생이 고른 시험 언어는 기억해 두고 모든 과목에 똑같이 적용 */
 const STUDY_LANGS = { zh: { label: '中文', badge: '中文', name: '중국어' }, en: { label: 'English', badge: 'EN', name: '영어' } };
@@ -4171,7 +4317,7 @@ function studyUnits(c) {
 function studyCourseOpen(c) {
   if (c.status === 'open') return true;
   if (c.status === 'soon') return false;
-  return studyItems().some(x => x.cat === c.id && !studyIsLink(x)) || mockTests().some(t => t.cat === c.id && mockQuestions(t.id).length);
+  return studyItems().some(x => x.cat === c.id && !studyIsLink(x)) || mockTests().some(t => t.cat === c.id && mockQuestions(t.id).length) || !!studyDemoOf(c);
 }
 function studyCourseLabel(c) {
   if (!c) return '';
@@ -4221,6 +4367,509 @@ function studyPartsHtml(items) {
 }
 const studyLinkHtml = x => `<span class="study-link" data-study="${x._i}" title="${esc(x.desc || '')}">${esc(x.title)} <i class="fas fa-arrow-right" style="font-size:10px;"></i></span>`;
 
+/* ---------- 다섯 가지 구성 예시 자료 ----------
+   참고 사이트처럼 과목마다 1단원을 열고 Key Notes · Lectures · Class Notes · Exam Questions · Past Papers 다섯 구성을 보여 줍니다.
+   CMS(SITE.study)에 해당 구성의 자료가 있으면 CMS 자료가 우선하고, 없으면 아래 예시를 보여 줍니다. */
+const STUDY_DEMO = {
+  'csca:math': {
+    topics: ['함수의 정의와 표현', '함수의 성질', '역함수와 합성함수'],
+    notes: [
+      { sum: '함수는 정의역의 각 원소를 공역의 한 원소에 대응시키는 규칙이고, 그래프는 그 규칙을 좌표평면에 나타낸 것입니다.',
+        steps: ['정의역의 모든 x에 공역의 y가 하나씩 대응 → y = f(x)', '정의역·공역·치역을 구분합니다. 치역은 실제로 나오는 y 값의 집합', '표·그래프·식은 같은 함수를 다르게 표현한 것', '그래프에서 세로선 검사: 세로선과 두 점 이상 만나면 함수가 아님', '증감·최댓값·최솟값은 그래프의 모양에서 바로 읽습니다'],
+        terms: [['정의역', '함수에 넣는 x 값 전체의 집합'], ['치역', '함수가 실제로 내놓는 y 값 전체의 집합'], ['일대일 함수', '서로 다른 x가 서로 다른 y에 대응하는 함수']],
+        tip: '정의역이 주어졌는지 먼저 확인하고, 그래프 문제는 꼭짓점과 축을 그려서 읽으면 빨라요.' },
+      { sum: '함수의 성질(증감·대칭·주기)은 식을 바꾸기 전에 그래프와 정의역을 보고 판단합니다.',
+        steps: ['증가·감소는 정의역 구간마다 따로 판단', '짝함수 f(−x) = f(x) → y축 대칭, 홀함수 f(−x) = −f(x) → 원점 대칭', '주기함수는 f(x + T) = f(x)를 만족하는 가장 작은 양수 T를 주기로', '최댓값·최솟값은 꼭짓점·양 끝점·꺾이는 점을 모두 확인', '정의역이 바뀌면 최댓값·최솟값도 바뀝니다'],
+        terms: [['짝함수', 'f(−x) = f(x)인 함수, 그래프가 y축에 대칭'], ['홀함수', 'f(−x) = −f(x)인 함수, 그래프가 원점에 대칭'], ['주기', 'f(x + T) = f(x)를 만족하는 가장 작은 양수 T']],
+        tip: '정의역이 닫힌 구간이면 양 끝점의 함수값도 꼭 비교하세요.' },
+      { sum: '역함수는 대응 방향을 뒤집은 함수이고, 합성함수는 두 함수를 이어 붙인 함수입니다.',
+        steps: ['역함수는 y = f(x)를 x에 대해 풀어 x = f⁻¹(y)로 바꿉니다', '역함수가 존재하려면 일대일 함수여야 합니다', 'f와 f⁻¹의 그래프는 직선 y = x에 대칭', '합성함수 (g∘f)(x) = g(f(x))는 안쪽 f부터 계산', 'f⁻¹(f(x)) = x, (f⁻¹)⁻¹ = f'],
+        terms: [['역함수', 'f의 대응을 거꾸로 돌린 함수 f⁻¹'], ['합성함수', '(g∘f)(x) = g(f(x))로 정의되는 함수'], ['항등함수', '모든 x를 자기 자신에 대응시키는 함수']],
+        tip: '합성함수 문제는 정의역·공역이 맞는지부터 확인하고, 안쪽 함수부터 차례대로 계산하세요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0, 1], title: '함수 그래프 한눈에 비교표', desc: '이차·지수·로그·삼각함수의 모양, 정의역, 대칭성을 한 장으로 비교한 정리표예요.' },
+      { b: 'Worksheet', t: [2], title: '역함수·합성함수 연습 워크시트', desc: '역함수 구하기와 합성함수 계산을 단계별로 연습하는 워크시트예요.' },
+      { b: 'Review packet', t: [0, 1, 2], title: 'Unit 1 복습 문제 묶음', desc: '단원 시험 전에 풀어 보는 복습 문제와 풀이가 함께 들어 있어요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '함수 f(x) = 2x + 3에 대해 f(2)의 값은?', o: ['4', '6', '7', '9'], a: 2, ex: 'f(2) = 2 × 2 + 3 = 7입니다.' },
+      { d: 'easy', t: 1, q: 'f(x) = x²의 그래프가 y축에 대칭인 이유로 알맞은 것은?', o: ['짝함수이기 때문', '홀함수이기 때문', '주기함수이기 때문', '상수함수이기 때문'], a: 0, ex: 'f(−x) = (−x)² = x² = f(x)이므로 짝함수이고 y축에 대칭입니다.' },
+      { d: 'medium', t: 1, q: '정의역이 −1 ≤ x ≤ 2인 함수 f(x) = (x − 1)² + 3의 최댓값은?', o: ['3', '4', '5', '7'], a: 3, ex: '꼭짓점 x = 1에서 최솟값 3이고, 양 끝점 x = −1에서 f(−1) = (−2)² + 3 = 7로 최댓값입니다.' },
+      { d: 'medium', t: 2, q: 'f(x) = 3x − 2의 역함수는?', o: ['(x + 2)/3', '(x − 2)/3', '3x + 2', '(2 − x)/3'], a: 0, ex: 'y = 3x − 2 → x = (y + 2)/3이므로 f⁻¹(x) = (x + 2)/3입니다.' },
+      { d: 'hard', t: 2, q: 'f(x) = x + 1, g(x) = 2x일 때 (g∘f)(3)의 값은?', o: ['6', '7', '8', '9'], a: 2, ex: 'f(3) = 4, g(4) = 8이므로 (g∘f)(3) = 8입니다.' },
+      { d: 'hard', t: 0, q: '다음 중 정의역의 모든 x에 대해 함수가 되는 관계식은?', o: ['y² = x', 'x² + y² = 4', 'y = |x|', '|y| = x'], a: 2, ex: 'y = |x|는 x 하나에 y가 하나로 정해지므로 함수입니다. 나머지는 세로선과 두 점 이상 만나는 경우가 생깁니다.' },
+    ],
+  },
+  'csca:chn': {
+    topics: ['한자의 뜻과 부수', '동의어·반의어', '자주 쓰는 성어'],
+    notes: [
+      { sum: '중국어 어휘 문제는 한자의 뜻과 부수를 알면 처음 보는 단어도 뜻을 짐작할 수 있습니다.',
+        steps: ['부수는 글자의 뜻을, 나머지 부분은 소리를 나타내는 경우가 많습니다', '같은 부수(氵·忄·讠)의 글자는 뜻의 갈래가 같습니다', '한 글자가 여러 뜻을 가지면 문장 안에서 뜻을 고릅니다', '간체자는 번체자와 짝지어 익히면 독해가 편해집니다', '단어를 문장으로 외우면 어휘·문장 문제가 함께 해결됩니다'],
+        terms: [['偏旁', '한자의 부수와 부분 — 뜻·소리의 단서'], ['形近字', '모양이 비슷해서 헷갈리는 글자'], ['多音字', '문맥에 따라 읽는 소리가 바뀌는 글자']],
+        tip: '모양이 비슷한 글자(己·已·巳)는 획을 비교하는 표를 하나 만들어 두면 실수를 줄일 수 있어요.' },
+      { sum: '동의어·반의어는 쓰임이 비슷해도 함께 쓰이는 단어(搭配)가 달라서 짝으로 외워야 합니다.',
+        steps: ['비슷한 뜻이어도 감정·정도·격식이 다릅니다', '반의어는 짝으로 외우면 어휘량이 두 배로 늘어납니다', '동사는 뒤에 오는 목적어와 함께 외웁니다', '접속사는 앞뒤 문장의 관계(원인·양보·조건)로 고릅니다', '시험에는 비슷한 단어 중 문맥에 맞는 것을 고르는 문제가 자주 나옵니다'],
+        terms: [['近义词', '뜻이 비슷한 단어'], ['反义词', '뜻이 반대인 단어'], ['搭配', '단어가 함께 쓰이는 짝']],
+        tip: '단어를 외울 때 예문 한 줄을 같이 외우면 선택지의 뉘앙스 차이를 바로 구분할 수 있어요.' },
+      { sum: '성어(成语)는 네 글자에 비유와 역사가 담겨 있어, 뜻을 통째로 익히면 독해 속도가 빨라집니다.',
+        steps: ['성어는 글자 뜻만으로는 알 수 없는 경우가 많아 전체 뜻을 익힙니다', '문장 속에서 앞뒤 내용과 어울리는지 확인합니다', '감정(긍정·부정)이 정해진 성어가 많습니다', '속담·격언과 함께 외우면 독해와 작문에 모두 도움이 됩니다', '시험에는 성어의 뜻을 묻는 문제와 빈칸 채우기가 나옵니다'],
+        terms: [['成语', '중국에서 전해 내려오는 네 글자 성어'], ['谚语', '민간에 전해지는 속담'], ['歇后语', '앞부분만 말해도 뜻이 통하는 두 구절 표현']],
+        tip: '성어는 뜻·감정(긍정/부정)·용법을 한 줄씩 정리해 두고, 매일 5개씩 문장으로 소리 내어 읽어 보세요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: '부수로 뜻을 짐작하는 한자 정리표', desc: '氵·忄·讠·木 등 자주 나오는 부수와 대표 글자를 묶은 정리표예요.' },
+      { b: 'Worksheet', t: [1], title: '동의어·반의어 빈칸 채우기 워크시트', desc: '비슷한 단어 중 문맥에 맞는 것을 고르는 연습을 하는 워크시트예요.' },
+      { b: 'Slides', t: [2], title: '시험에 자주 나오는 성어 30개 슬라이드', desc: '뜻과 감정, 예문을 그림으로 설명하는 수업 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '“这个问题很复杂，我们需要仔细______。” 빈칸에 알맞은 말은?', o: ['研究', '研究生', '研究所', '研究员'], a: 0, ex: '需要 뒤에는 동작(동사)이 와야 하므로 研究(연구하다)가 알맞습니다.' },
+      { d: 'easy', t: 1, q: '“他每天坚持锻炼身体，______身体越来越好。” 빈칸에 알맞은 말은?', o: ['因此', '但是', '虽然', '而且'], a: 0, ex: '앞 문장이 원인, 뒤 문장이 결과이므로 因此(그래서)가 맞습니다.' },
+      { d: 'medium', t: 0, q: '“他对这个结果并不满意。” 문장의 뜻으로 알맞은 것은?', o: ['그는 결과에 아주 만족한다', '그는 결과에 만족하지 않는다', '그는 결과를 모른다', '그는 결과를 아직 보지 못했다'], a: 1, ex: '并不는 부정을 강조해 전혀/결코 …않다는 뜻입니다.' },
+      { d: 'medium', t: 1, q: '“尽管外面下着大雨，他______按时到了学校。” 빈칸에 알맞은 말은?', o: ['才', '还是', '就', '再'], a: 1, ex: '尽管……，还是……는 비록 …이지만 그래도 …라는 양보 구문입니다.' },
+      { d: 'hard', t: 2, q: '“学习语言要循序渐进，不能______。” 빈칸에 알맞은 성어는?', o: ['拔苗助长', '一举两得', '画蛇添足', '半途而废'], a: 0, ex: '拔苗助长은 싹을 뽑아 빨리 자라게 하다는 뜻으로, 성급하게 서두르는 것을 경계하는 말입니다.' },
+      { d: 'hard', t: 2, q: '다음 중 감정이 부정적인 성어는?', o: ['画蛇添足', '水到渠成', '心想事成', '一帆风顺'], a: 0, ex: '画蛇添足(쓸데없는 짓을 더해 일을 망치다)은 부정적인 성어입니다. 나머지는 긍정적입니다.' },
+    ],
+  },
+  'csca:phys': {
+    topics: ['운동의 기술', '뉴턴의 운동 법칙', '에너지와 운동량'],
+    notes: [
+      { sum: '물체의 운동은 위치·속도·가속도 세 양으로 기술하며, 등가속도 직선 운동은 세 공식으로 정리됩니다.',
+        steps: ['속도 v = Δx/Δt, 가속도 a = Δv/Δt', '등가속도 운동: v = v₀ + at, x = v₀t + ½at², v² = v₀² + 2ax', '자유 낙하는 a = g(약 10 m/s²)인 등가속도 운동', 'v–t 그래프의 기울기 = 가속도, 넓이 = 변위', 'x–t 그래프의 기울기 = 속도'],
+        terms: [['변위', '처음 위치에서 나중 위치까지의 방향 있는 거리'], ['가속도', '속도가 단위 시간 동안 변한 양'], ['자유 낙하', '공기 저항 없이 중력만 받아 떨어지는 운동']],
+        tip: 'v–t 그래프 문제는 기울기 = 가속도, 넓이 = 변위 두 가지만 기억하면 대부분 풀려요.' },
+      { sum: '뉴턴의 세 법칙은 힘과 운동 상태 변화의 관계를 나타내며, 알짜힘이 운동을 결정합니다.',
+        steps: ['관성: 알짜힘이 0이면 정지 또는 등속도 운동을 계속', 'F = ma: 가속도는 알짜힘에 비례하고 질량에 반비례', '작용·반작용: 두 물체가 서로 미는 힘은 크기가 같고 방향이 반대', '마찰력 f = μN은 운동을 방해하는 방향', '경사면에서는 중력의 성분 mg sinθ가 운동 방향 힘'],
+        terms: [['관성', '운동 상태를 유지하려는 성질'], ['알짜힘', '물체에 작용하는 모든 힘의 합'], ['작용·반작용', '두 물체 사이에 서로 작용하는 크기가 같고 방향이 반대인 힘']],
+        tip: '힘 문제는 물체마다 자유물체도(힘 화살표)를 그린 뒤 운동 방향으로 식을 세우세요.' },
+      { sum: '일과 에너지는 서로 바뀌며, 에너지 보존과 운동량 보존은 충돌·역학 문제의 기본 도구입니다.',
+        steps: ['일 W = Fs cosθ, 일률 P = W/t', '운동 에너지 Ek = ½mv², 위치 에너지 Ep = mgh', '역학적 에너지 보존: 마찰이 없으면 Ek + Ep = 일정', '일–에너지 정리: 알짜힘이 한 일 = 운동 에너지 변화', '운동량 p = mv, 충돌에서 총 운동량은 보존'],
+        terms: [['일', '힘이 물체를 이동시킨 효과, W = Fs cosθ'], ['운동 에너지', '움직이는 물체가 가진 에너지 ½mv²'], ['운동량', '질량과 속도의 곱 p = mv']],
+        tip: '에너지 문제는 어디서 어디까지인지 정하고 시작·끝의 높이와 속도만 비교하면 계산이 짧아져요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: '운동 그래프 읽기 정리표', desc: 'x–t, v–t, a–t 그래프의 기울기와 넓이가 무엇을 뜻하는지 비교한 정리표예요.' },
+      { b: 'Worksheet', t: [1], title: '뉴턴 법칙 힘 분석 워크시트', desc: '자유물체도를 그리고 F = ma로 가속도를 구하는 연습 워크시트예요.' },
+      { b: 'Lab', t: [2], title: 'Lab: 에너지 보존 실험 안내서', desc: '높이에 따른 위치 에너지와 운동 에너지 전환을 측정하는 실험 안내서예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '정지 상태에서 가속도 2 m/s²로 등가속도 직선 운동하는 물체의 5초 뒤 속도는?', o: ['5 m/s', '10 m/s', '20 m/s', '25 m/s'], a: 1, ex: 'v = at = 2 × 5 = 10 m/s입니다.' },
+      { d: 'easy', t: 1, q: '질량 2 kg인 물체에 알짜힘 6 N이 작용할 때 가속도의 크기는?', o: ['1.5 m/s²', '3 m/s²', '6 m/s²', '12 m/s²'], a: 1, ex: 'a = F/m = 6/2 = 3 m/s²입니다.' },
+      { d: 'medium', t: 0, q: '정지 상태에서 가속도 2 m/s²로 5초 동안 등가속도 운동한 물체의 이동 거리는?', o: ['10 m', '25 m', '50 m', '100 m'], a: 1, ex: 'x = ½at² = ½ × 2 × 5² = 25 m입니다.' },
+      { d: 'medium', t: 2, q: '질량 1 kg인 공을 10 m 높이에서 가만히 놓았을 때 지면에 닿는 순간의 속력은? (g = 10 m/s², 공기 저항 없음)', o: ['10 m/s', '14 m/s', '20 m/s', '100 m/s'], a: 1, ex: 'mgh = ½mv² → v = √(2gh) = √(2 × 10 × 10) ≈ 14.1 m/s입니다.' },
+      { d: 'hard', t: 1, q: '경사각 30°인 마찰 없는 경사면을 질량 2 kg인 물체가 내려올 때 가속도의 크기는? (g = 10 m/s²)', o: ['2.5 m/s²', '5 m/s²', '8.7 m/s²', '10 m/s²'], a: 1, ex: 'mg sin30° = ma → a = g sin30° = 10 × 0.5 = 5 m/s²입니다.' },
+      { d: 'hard', t: 2, q: '질량 2 kg인 물체가 3 m/s로 움직일 때 운동량의 크기는?', o: ['1.5 kg·m/s', '5 kg·m/s', '6 kg·m/s', '18 kg·m/s'], a: 2, ex: 'p = mv = 2 × 3 = 6 kg·m/s입니다.' },
+    ],
+  },
+  'csca:chem': {
+    topics: ['원자 구조와 주기율', '화학 결합', '분자 구조와 극성'],
+    notes: [
+      { sum: '원자는 양성자·중성자·전자로 이루어지고, 전자 배치가 주기율표의 주기와 족을 결정합니다.',
+        steps: ['원자 번호 = 양성자 수 = 전자 수', '전자 배치는 1s → 2s → 2p → 3s … 순서로 채웁니다', '같은 족은 최외각 전자 수가 같아 화학적 성질이 비슷', '주기는 전자 껍질 수가 늘어나는 순서', '이온은 전자를 잃거나 얻어 옥텟을 채웁니다'],
+        terms: [['원자 번호', '원자핵의 양성자 수'], ['동위 원소', '양성자 수는 같고 중성자 수가 다른 원자'], ['옥텟 규칙', '최외각 전자 8개를 채우려는 경향']],
+        tip: '주기율표에서 족(세로)은 성질, 주기(가로)는 전자 껍질 수라고 기억하세요.' },
+      { sum: '화학 결합은 원자가 옥텟을 채우기 위해 전자를 주고받거나 공유하면서 형성됩니다.',
+        steps: ['이온 결합: 금속이 전자를 주고 비금속이 받아 정전기로 결합', '공유 결합: 두 원자가 전자쌍을 공유', '금속 결합: 자유 전자가 전체를 돌아다니는 결합', '전기음성도 차이가 크면 이온 결합, 작으면 공유 결합', '결합 세기: 이온 결합 > 공유 결합 > 금속 결합 > 분자 간 힘'],
+        terms: [['전기음성도', '원자가 전자를 끌어당기는 힘의 세기'], ['공유 결합', '전자쌍을 공유해 이루는 결합'], ['이온 결합', '양이온과 음이온이 정전기적으로 결합한 것']],
+        tip: '결합 종류를 물을 때는 전기음성도 차이를 먼저 확인하세요.' },
+      { sum: '분자의 모양은 전자쌍 반발 이론으로 정해지고, 모양과 전기음성도 차이가 극성을 결정합니다.',
+        steps: ['전자쌍 반발 이론: 전자쌍은 서로 최대한 멀어지려 함', '입체수 2 → 직선형, 3 → 평면 삼각형, 4 → 정사면체', '비공유 전자쌍이 있으면 결합각이 작아집니다', '극성 결합이 대칭으로 상쇄되면 무극성 분자', '물 H₂O는 굽은형이라 극성 분자'],
+        terms: [['전자쌍 반발 이론', '전자쌍이 서로 밀어내 분자 모양을 정하는 이론'], ['극성 분자', '전하가 한쪽으로 치우쳐 쌍극자를 갖는 분자'], ['무극성 분자', '쌍극자가 상쇄되어 전하가 고르게 퍼진 분자']],
+        tip: 'CO₂(직선형)와 H₂O(굽은형)처럼 결합이 극성이어도 모양에 따라 분자 극성이 달라지는 예를 기억하세요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: '주기율표 성질 변화 정리표', desc: '주기와 족에 따른 원자 반지름·이온화 에너지·전기음성도 변화를 정리한 표예요.' },
+      { b: 'Worksheet', t: [1], title: '화학 결합 분류 워크시트', desc: '주어진 화합물의 결합 종류를 판단하고 근거를 쓰는 워크시트예요.' },
+      { b: 'Slides', t: [2], title: '분자 모양과 극성 슬라이드', desc: '입체수에 따른 분자 모양과 극성 판단을 그림으로 설명하는 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '다음 중 원자 번호가 나타내는 것은?', o: ['양성자 수', '중성자 수', '전자 껍질 수', '질량수'], a: 0, ex: '원자 번호는 원자핵의 양성자 수와 같습니다.' },
+      { d: 'easy', t: 1, q: '다음 중 이온 결합 화합물은?', o: ['NaCl', 'H₂O', 'CO₂', 'O₂'], a: 0, ex: 'NaCl은 금속 Na가 전자를 잃고 비금속 Cl이 얻어 이루어진 이온 결합 화합물입니다.' },
+      { d: 'medium', t: 1, q: '다음 중 전기음성도 차이가 가장 큰 결합은?', o: ['C–H', 'O–H', 'H–H', 'N–H'], a: 1, ex: 'O의 전기음성도가 가장 크므로 O–H 결합의 전기음성도 차이가 가장 큽니다.' },
+      { d: 'medium', t: 2, q: 'H₂O 분자가 극성인 이유로 가장 알맞은 것은?', o: ['직선형이라서', '굽은형이라 결합 쌍극자가 상쇄되지 않아서', '무극성 결합만 있어서', '전자가 대칭으로 분포해서'], a: 1, ex: 'H₂O는 비공유 전자쌍 2개 때문에 굽은형이고, 두 O–H 쌍극자가 상쇄되지 않아 극성입니다.' },
+      { d: 'hard', t: 2, q: 'CO₂ 분자에 대한 설명으로 옳은 것은?', o: ['극성 결합으로 이루어졌지만 직선형이라 무극성이다', '무극성 결합으로 이루어졌고 무극성이다', '굽은형이라 극성이다', '전기음성도 차이가 0이다'], a: 0, ex: 'C=O 결합은 극성이지만 직선형이라 두 쌍극자가 반대 방향으로 상쇄되어 무극성 분자가 됩니다.' },
+      { d: 'hard', t: 0, q: '같은 족에 속한 원소들이 화학적 성질이 비슷한 이유는?', o: ['중성자 수가 같기 때문', '최외각 전자 수가 같기 때문', '전자 껍질 수가 같기 때문', '원자량이 같기 때문'], a: 1, ex: '같은 족은 최외각 전자 수가 같아 화학 결합 방식이 비슷합니다.' },
+    ],
+  },
+  'hsk:1-3': {
+    topics: ['기초 어휘와 인사', '기본 문장과 조사', '시간·장소 표현'],
+    notes: [
+      { sum: 'HSK 1~3급은 일상생활 기초 어휘와 기본 문장을 정확히 쓰는 것이 목표입니다.',
+        steps: ['인사·자기소개 표현은 통째로 익힙니다', '1급 150개 → 2급 300개 → 3급 600개로 어휘가 늘어납니다', '숫자·시간·가족·음식 어휘는 시험에 자주 나옵니다', '성조를 정확히 익히면 듣기 점수가 올라갑니다', '병음 없이 한자로 읽는 연습을 함께 합니다'],
+        terms: [['你好', '안녕하세요 — 가장 기본 인사'], ['谢谢', '고마워요 — 감사 인사'], ['对不起', '미안합니다 — 사과 표현']],
+        tip: '어휘는 병음·뜻·성조를 한꺼번에 외우고, 매일 짧은 문장으로 소리 내어 말해 보세요.' },
+      { sum: '중국어 기본 문장은 주어 + 술어 + 목적어 순서이며, 조사(的·了·吗)가 문장의 뜻을 정합니다.',
+        steps: ['기본 어순: 主语 + 谓语 + 宾语', '的는 명사 앞에서 소유·수식을 나타냅니다', '吗를 문장 끝에 붙이면 의문문', '了는 동작의 완료를 나타냅니다', '是는 A는 B이다를 만드는 동사'],
+        terms: [['是', 'A는 B이다 — 판단을 나타내는 동사'], ['吗', '문장 끝에 붙여 의문문을 만드는 조사'], ['了', '동작의 완료를 나타내는 조사']],
+        tip: '의문문은 평서문 끝에 吗만 붙이면 되니, 평서문 어순부터 정확히 익히세요.' },
+      { sum: '시간과 장소 표현은 언제 + 어디서 + 무엇을 하다 순서로 놓습니다.',
+        steps: ['시간 표현은 주어 뒤·동사 앞에 놓습니다', '장소 표현은 在 + 장소로 씁니다', '시간은 큰 단위에서 작은 단위 순서(年→月→日→点)', '동작의 진행은 在 + 동사로 표현', '과거·완료는 了로 나타냅니다'],
+        terms: [['现在', '지금 — 현재 시각을 나타내는 말'], ['在', '~에서/~에 — 장소를 나타내는 개사'], ['几点', '몇 시 — 시간을 묻는 표현']],
+        tip: '시간·장소는 동사 앞에 온다는 어순만 기억하면 작문 실수가 줄어요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: 'HSK 1~3급 필수 어휘 정리표', desc: '급수별 필수 어휘를 주제(시간·가족·음식)로 묶은 정리표예요.' },
+      { b: 'Worksheet', t: [1], title: '기본 문장 어순 연습 워크시트', desc: '단어를 바르게 배열해 문장을 만드는 연습 워크시트예요.' },
+      { b: 'Slides', t: [2], title: '시간·장소 표현 슬라이드', desc: '시간과 장소 표현의 위치를 그림으로 설명하는 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '“你好！”의 뜻은?', o: ['안녕하세요!', '감사합니다!', '미안합니다!', '안녕히 가세요!'], a: 0, ex: '你好는 가장 기본적인 인사 표현입니다.' },
+      { d: 'easy', t: 1, q: '“你是学生______？” 빈칸에 알맞은 조사는?', o: ['吗', '的', '了', '在'], a: 0, ex: '평서문 끝에 吗를 붙이면 의문문이 됩니다.' },
+      { d: 'medium', t: 1, q: '다음 중 어순이 바른 문장은?', o: ['我吃苹果。', '苹果我吃。', '吃我苹果。', '我苹果吃。'], a: 0, ex: '기본 어순은 主语 + 谓语 + 宾语이므로 我吃苹果가 맞습니다.' },
+      { d: 'medium', t: 2, q: '“我______学校学习汉语。” 빈칸에 알맞은 말은?', o: ['在', '是', '的', '吗'], a: 0, ex: '在 + 장소는 ~에서를 나타내며 동사 앞에 옵니다.' },
+      { d: 'hard', t: 1, q: '“我昨天买了一本书。”에서 了가 나타내는 것은?', o: ['동작의 완료', '의문', '진행', '부정'], a: 0, ex: '동사 뒤의 了는 동작이 완료되었음을 나타냅니다.' },
+      { d: 'hard', t: 2, q: '“现在几点？”의 뜻은?', o: ['지금 몇 시예요?', '지금 어디예요?', '오늘 날씨가 어때요?', '몇 살이에요?'], a: 0, ex: '几点은 몇 시를 묻는 표현입니다.' },
+    ],
+  },
+  'hsk:4': {
+    topics: ['핵심 어휘와 동의어', '복문과 접속사', '자주 쓰는 표현'],
+    notes: [
+      { sum: 'HSK 4급은 1,200개 어휘와 동의어 구별이 핵심이며, 문맥에 맞는 단어를 고르는 문제가 많습니다.',
+        steps: ['4급 어휘 1,200개를 주제별로 나눠 외웁니다', '동의어는 쓰임(搭配)과 감정으로 구별합니다', '동사는 목적어와 함께 외웁니다', '형용사는 정도부사(很·非常·特别)와 함께 씁니다', '시험에는 빈칸에 맞는 어휘 고르기가 자주 나옵니다'],
+        terms: [['经验', '경험 — 직접 겪어서 얻은 지식'], ['影响', '영향 — 다른 것에 작용하는 힘'], ['熟悉', '익숙하다 — 잘 알고 친근하다']],
+        tip: '동의어는 예문 한 줄을 같이 외워야 선택지의 뉘앙스를 구분할 수 있어요.' },
+      { sum: '복문은 두 문장을 접속사로 이어 문장의 관계(원인·양보·조건)를 분명히 합니다.',
+        steps: ['원인·결과: 因为……所以……', '양보: 虽然……但是……', '조건: 如果……就……', '병렬: 不但……而且……', '접속사는 앞뒤 문장의 관계로 고릅니다'],
+        terms: [['因为…所以…', '왜냐하면 … 그래서 … (원인·결과)'], ['虽然…但是…', '비록 …이지만 … (양보)'], ['如果…就…', '만약 …이면 … (조건)']],
+        tip: '빈칸 접속사 문제는 앞뒤 문장의 뜻 관계를 먼저 한국어로 말해 보면 답이 보여요.' },
+      { sum: '4급에서 자주 나오는 관용 표현과 정도 보어를 익히면 독해·쓰기 점수가 함께 올라갑니다.',
+        steps: ['정도 보어: 得를 써서 동작의 정도를 나타냄', '가능 보어: 能/可以 + 동사', '把 구문: 목적어를 동사 앞으로 가져와 처리함을 강조', '비교문: 比를 써서 비교', '관용 표현은 통째로 익힙니다'],
+        terms: [['得', '동작의 정도를 나타내는 구조조사'], ['把', '목적어를 동사 앞에 두는 개사'], ['比', '비교를 나타내는 개사']],
+        tip: '把 구문은 목적어 + 把 + 동사 + 결과 순서로 정리해 두면 작문에 바로 쓸 수 있어요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: 'HSK 4급 동의어 구별 정리표', desc: '뜻이 비슷한 어휘의 쓰임과 예문을 비교한 정리표예요.' },
+      { b: 'Worksheet', t: [1], title: '복문 접속사 빈칸 워크시트', desc: '원인·양보·조건 접속사를 문맥에 맞게 고르는 워크시트예요.' },
+      { b: 'Review packet', t: [0, 1, 2], title: 'Unit 1 복습 문제 묶음', desc: '단원 시험 전에 푸는 어휘·문법 복습 문제와 정답이 들어 있어요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '“他有很多工作______。” 빈칸에 알맞은 말은?', o: ['经验', '经过', '经历', '经济'], a: 0, ex: '工作经验(업무 경험)처럼 经验은 경험이라는 뜻으로 씁니다.' },
+      { d: 'easy', t: 1, q: '“______今天下雨，但是我们还是去了公园。” 빈칸에 알맞은 말은?', o: ['虽然', '因为', '如果', '不但'], a: 0, ex: '뒤에 但是가 있으므로 양보 접속사 虽然가 알맞습니다.' },
+      { d: 'medium', t: 1, q: '“如果你明天有空，______来我家吧。” 빈칸에 알맞은 말은?', o: ['就', '才', '也', '还'], a: 0, ex: '如果……就……는 만약 …이면 … 조건 구문입니다.' },
+      { d: 'medium', t: 2, q: '“他跑______非常快。” 빈칸에 알맞은 말은?', o: ['得', '的', '地', '了'], a: 0, ex: '동작의 정도를 나타낼 때는 동사 뒤에 得를 씁니다.' },
+      { d: 'hard', t: 2, q: '“我把作业做完了。”에 대한 설명으로 옳은 것은?', o: ['把가 목적어 作业을 동사 앞으로 가져왔다', '把가 장소를 나타낸다', '문장이 틀렸다', '了가 의문을 나타낸다'], a: 0, ex: '把 구문은 목적어를 동사 앞에 두어 그것을 처리하다는 뜻을 강조합니다.' },
+      { d: 'hard', t: 0, q: '다음 중 영향을 주다라는 뜻으로 알맞은 표현은?', o: ['对……有影响', '对……有兴趣', '对……有意见', '对……有印象'], a: 0, ex: '对……有影响는 …에 영향을 미치다는 뜻입니다.' },
+    ],
+  },
+  'hsk:5': {
+    topics: ['고급 어휘와 성어', '복잡한 문장 구조', '논리와 작문 표현'],
+    notes: [
+      { sum: 'HSK 5급은 2,500개 어휘와 성어, 격식 있는 표현을 익히고 문맥에 맞게 고르는 것이 핵심입니다.',
+        steps: ['5급 어휘 2,500개를 주제·품사로 나눠 외웁니다', '성어와 관용 표현은 뜻·감정을 함께 익힙니다', '격식 표현과 구어 표현을 구별합니다', '동의어는 쓰임과 어감으로 구분합니다', '독해 지문에서 논리 연결어를 표시하며 읽습니다'],
+        terms: [['逐渐', '점차 — 서서히 변하는 모양'], ['难免', '피하기 어렵다 — 자연히 그렇게 되기 쉽다'], ['之所以…是因为…', '…한 이유는 …이기 때문이다']],
+        tip: '5급 어휘는 예문과 함께 외우고, 성어는 긍정·부정 감정을 꼭 표시해 두세요.' },
+      { sum: '5급 문장은 把·被 구문, 정도 보어, 복문이 겹쳐 나오므로 구조를 나눠 읽는 힘이 필요합니다.',
+        steps: ['把 구문: 목적어를 동사 앞에 두어 처리함을 강조', '被 구문: 피동을 나타냄', '정도 보어 得·결과 보어 到·가능 보어 得/不了', '복문 접속사로 문장 관계를 표시', '긴 문장은 주어·술어·목적어를 먼저 찾습니다'],
+        terms: [['被', '피동을 나타내는 개사'], ['之所以', '…한 이유는 (뒤의 是因为와 호응)'], ['哪怕', '설령 …일지라도']],
+        tip: '긴 문장은 접속사에 표시하며 끊어 읽으면 주어와 술어가 쉽게 보여요.' },
+      { sum: '쓰기와 독해에서는 논리 연결어와 격식 있는 표현이 글의 완성도를 결정합니다.',
+        steps: ['주장 → 근거 → 예시 순서로 문단을 구성', '연결어(首先·其次·此外·因此)로 논리를 드러냄', '격식 표현: 应当·然而·此外', '중복·과장 표현을 줄여 간결하게', '문단 첫 문장에 중심 내용을 둡니다'],
+        terms: [['首先', '먼저 — 논리의 첫 단계'], ['此外', '또한 — 덧붙이는 연결어'], ['然而', '그러나 — 반전을 나타내는 격식 표현']],
+        tip: '작문은 연결어를 먼저 정하고 문단 뼈대를 잡은 뒤 문장을 채우면 빨라요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: 'HSK 5급 성어·관용 표현 정리표', desc: '시험에 자주 나오는 성어의 뜻과 감정을 정리한 표예요.' },
+      { b: 'Worksheet', t: [1], title: '복문 구조 분석 워크시트', desc: '긴 문장에서 주어·술어·접속사를 표시하며 읽는 연습 워크시트예요.' },
+      { b: 'Slides', t: [2], title: '쓰기 논리 전개 슬라이드', desc: '주장·근거·예시로 문단을 구성하는 방법을 설명하는 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '“天气______变冷了。” 빈칸에 알맞은 말은?', o: ['逐渐', '忽然', '竟然', '果然'], a: 0, ex: '逐渐은 점차라는 뜻으로 서서히 변하는 모습에 맞습니다.' },
+      { d: 'easy', t: 1, q: '“______困难有多大，我们都要坚持下去。” 빈칸에 알맞은 말은?', o: ['哪怕', '因为', '所以', '虽然'], a: 0, ex: '哪怕……都……는 설령 …일지라도 …라는 양보 구문입니다.' },
+      { d: 'medium', t: 0, q: '“他______这么努力，是因为想考上理想的大学。” 빈칸에 알맞은 말은?', o: ['之所以', '因为', '所以', '虽然'], a: 0, ex: '之所以……是因为……는 …한 이유는 …이기 때문이다 구문입니다.' },
+      { d: 'medium', t: 1, q: '“这个问题太难了，我______。” 빈칸에 알맞은 말은?', o: ['解决不了', '解决得了', '解决了', '解决过'], a: 0, ex: '가능 보어 不了는 ~할 수 없다는 뜻입니다.' },
+      { d: 'hard', t: 2, q: '다음 중 글의 논리를 덧붙일 때 쓰는 연결어는?', o: ['此外', '然而', '因此', '总之'], a: 0, ex: '此外는 또한/그 밖에로 내용을 덧붙이는 연결어입니다.' },
+      { d: 'hard', t: 0, q: '“失败了也______，重要的是从中学到了什么。” 빈칸에 알맞은 말은?', o: ['难免', '没关系', '不得了', '了不起'], a: 1, ex: '没关系는 괜찮다/상관없다라는 뜻으로 위로할 때 씁니다.' },
+    ],
+  },
+  'hsk:6': {
+    topics: ['고급 어휘와 뉘앙스', '문어체 표현', '독해 논리'],
+    notes: [
+      { sum: 'HSK 6급은 5,000개 이상의 어휘와 뉘앙스 차이를 구별하는 힘이 필요합니다.',
+        steps: ['6급 어휘는 뉘앙스·격식 차이로 구별합니다', '문어체와 구어체 표현을 나눠 익힙니다', '성어·속담은 문맥 속 쓰임으로 익힙니다', '동의어는 감정과 정도로 구분합니다', '독해 지문의 논리 구조를 먼저 파악합니다'],
+        terms: [['斟酌', '헤아리다 — 신중하게 생각해 정하다'], ['蕴含', '담고 있다 — 속에 간직하다'], ['潜移默化', '은연중에 변하다 — 모르는 사이에 영향받다']],
+        tip: '6급 어휘는 뜻 + 격식 + 감정 세 가지를 표로 정리해 두면 선택지 구별이 쉬워요.' },
+      { sum: '6급 지문은 문어체와 긴 복문이 많아, 문장 성분을 표시하며 읽는 것이 중요합니다.',
+        steps: ['문어체 표현(然而·此外·鉴于)을 익힙니다', '긴 관형어는 의로 끊어 읽습니다', '도치·강조 구문(是……的)을 파악합니다', '접속사로 문장 관계를 표시합니다', '지문의 주제문은 첫 문장이나 마지막 문장에 많습니다'],
+        terms: [['鉴于', '…을 고려하여 — 문어체 개사'], ['并非', '…은 아니다 — 문어체 부정'], ['即便', '설령 …일지라도 — 문어체 양보']],
+        tip: '문어체 접속사는 독해 지문에서 논리의 표지판이니 따로 모아 외우세요.' },
+      { sum: '6급 독해는 내용 파악과 함께 논리 관계·필자의 태도를 읽는 문제가 나옵니다.',
+        steps: ['지문을 무엇을 말하는가 한 문장으로 요약', '논리 관계(원인·대조·예시)에 표시', '필자의 태도·주장을 나타내는 표현을 찾기', '선택지는 지문과 대조해 근거 확인', '시간이 오래 걸리는 문제는 표시 후 넘기기'],
+        terms: [['阐述', '논술하다 — 자세히 설명하다'], ['质疑', '의문을 제기하다'], ['推崇', '높이 평가하다']],
+        tip: '선택지 문제는 지문에서 근거 문장을 찾아 밑줄 긋고 판단하는 습관이 정확도를 높여요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: 'HSK 6급 뉘앙스 구별 정리표', desc: '뜻이 비슷한 고급 어휘의 격식과 감정 차이를 비교한 표예요.' },
+      { b: 'Worksheet', t: [1], title: '문어체 표현 바꿔 쓰기 워크시트', desc: '구어체 문장을 문어체로 바꿔 쓰는 연습 워크시트예요.' },
+      { b: 'Review packet', t: [0, 1, 2], title: 'Unit 1 복습 문제 묶음', desc: '독해·어휘 복습 문제와 해설이 함께 들어 있어요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 1, q: '“______天气寒冷，他仍然坚持晨跑。” 빈칸에 알맞은 말은?', o: ['即便', '因为', '所以', '然而'], a: 0, ex: '即便……仍然……은 설령 …일지라도 …라는 문어체 양보 구문입니다.' },
+      { d: 'easy', t: 2, q: '“他的观点受到了不少人的______。” 빈칸에 알맞은 말은?', o: ['质疑', '怀疑', '疑问', '疑惑'], a: 0, ex: '质疑는 의문을 제기하다라는 뜻으로 观点受到质疑처럼 쓰입니다.' },
+      { d: 'medium', t: 0, q: '“这个决定并非______，而是经过深思熟虑的。” 빈칸에 알맞은 말은?', o: ['草率', '果断', '慎重', '犹豫'], a: 0, ex: '草率는 경솔하다라는 뜻으로, 并非(…은 아니다)와 어울립니다.' },
+      { d: 'medium', t: 2, q: '다음 중 필자가 어떤 대상을 높이 평가할 때 쓰는 표현은?', o: ['推崇', '质疑', '指责', '贬低'], a: 0, ex: '推崇는 높이 평가하다/추앙하다라는 뜻입니다.' },
+      { d: 'hard', t: 1, q: '“______公司目前的情况，我们决定暂缓扩张计划。” 빈칸에 알맞은 말은?', o: ['鉴于', '由于', '因为', '关于'], a: 0, ex: '鉴于는 …을 고려하여라는 문어체 개사로 공식 문장에 자주 쓰입니다.' },
+      { d: 'hard', t: 0, q: '“环境的变化对当地文化产生了______的影响。” 빈칸에 알맞은 말은?', o: ['潜移默化', '一见钟情', '半途而废', '名副其实'], a: 0, ex: '潜移默化는 은연중에(모르는 사이에) 변하다라는 뜻으로 영향을 묘사할 때 씁니다.' },
+    ],
+  },
+  'hsk:3.0': {
+    topics: ['초급 듣기 (1~3급)', '중급 듣기 (4~6급)', '고급 듣기 (7~9급)'],
+    notes: [
+      { sum: 'HSK 3.0 초급(1~3급) 듣기는 짧은 대화와 문장을 듣고 핵심 정보를 고르는 문제로 이루어집니다.',
+        steps: ['성조와 병음을 정확히 구분하며 듣기', '숫자·시간·장소 같은 핵심 단어를 메모', '질문 유형(무엇·어디·언제·왜)을 먼저 확인', '들은 문장을 짧게 되풀이해 확인', '틀린 문제는 받아쓰기로 복습'],
+        terms: [['听力', '듣기 — 듣고 이해하는 영역'], ['关键词', '핵심어 — 문제를 푸는 단서가 되는 말'], ['语调', '억양 — 문장의 뜻과 감정을 나타냄']],
+        tip: '듣기 전에 문제의 질문 유형을 먼저 읽어 두면 무엇을 들어야 할지 분명해져요.' },
+      { sum: 'HSK 3.0 중급(4~6급) 듣기는 긴 대화와 짧은 강의를 듣고 내용을 파악하는 문제가 나옵니다.',
+        steps: ['대화의 화자 관계와 장소를 먼저 파악', '접속사(但是·所以·因为) 뒤의 내용을 집중해서 듣기', '숫자·날짜·비교 표현을 메모', '긴 지문은 키워드 3개만 메모', '문제를 미리 읽고 키워드를 표시'],
+        terms: [['对话', '대화 — 두 사람 이상이 주고받는 말'], ['短文', '짧은 글 — 듣기 지문의 한 형식'], ['要点', '요점 — 핵심이 되는 내용']],
+        tip: '대화 듣기는 누가·어디서·무엇을 세 가지를 먼저 잡고 들으세요.' },
+      { sum: 'HSK 3.0 고급(7~9급) 듣기는 긴 강의·토론을 듣고 논리와 필자의 태도까지 파악해야 합니다.',
+        steps: ['강의의 주제와 구조(도입·전개·결론)를 표시', '논리 연결어에 주의해 듣기', '필자의 태도·의견을 나타내는 표현을 메모', '긴 문장은 핵심 동사·목적어만 적기', '듣기 후 문제로 세부 정보를 확인'],
+        terms: [['讲座', '강좌 — 길게 진행되는 강의'], ['观点', '관점 — 어떤 대상에 대한 생각'], ['概括', '개괄하다 — 전체를 요약하다']],
+        tip: '고급 듣기는 메모 양을 줄이고 주제·결론·태도만 적어 두는 것이 효과적이에요.' },
+    ],
+    classes: [
+      { b: 'Chart', t: [0], title: 'HSK 3.0 급수 체계 정리표', desc: '1~9급 3단계 체계와 영역별 시험 시간을 정리한 표예요.' },
+      { b: 'Worksheet', t: [1], title: '중급 듣기 받아쓰기 워크시트', desc: '짧은 대화를 듣고 핵심 단어를 받아쓰는 연습 워크시트예요.' },
+      { b: 'Slides', t: [2], title: '고급 듣기 메모법 슬라이드', desc: '긴 강의를 들으며 메모하는 방법을 설명하는 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '男：现在几点了？ 女：八点半。 두 사람이 말한 시간은?', o: ['8:00', '8:30', '9:30', '10:00'], a: 1, ex: '八点半은 8시 30분입니다.' },
+      { d: 'easy', t: 0, q: '女：你喜欢喝什么？ 男：我喜欢喝茶。 남자가 좋아하는 것은?', o: ['커피', '차', '물', '주스'], a: 1, ex: '喝茶는 차를 마시다입니다.' },
+      { d: 'medium', t: 1, q: '男：外面下雨了，你还去跑步吗？ 女：虽然下雨，但是我已经习惯了。 남자는 무엇을 묻고 있는가?', o: ['여자가 비 오는데도 뛸 것인지', '날씨가 좋은지', '여자가 어디에 있는지', '운동장이 먼지'], a: 0, ex: '남자는 비가 오는데도 계속 달릴 것인지 묻고 있습니다.' },
+      { d: 'medium', t: 1, q: '女：我昨天买了一本新书。 男：是关于什么的？ 女：关于中国历史的。 여자가 산 책은 무엇에 관한 것인가?', o: ['중국 역사', '중국 지리', '중국 음식', '중국 음악'], a: 0, ex: '关于中国历史的는 중국 역사에 관한이라는 뜻입니다.' },
+      { d: 'hard', t: 2, q: '강의: 虽然新技术提高了效率，但是如果忽视员工培训，反而会带来问题。 필자의 태도는?', o: ['기술 도입을 무조건 반대한다', '기술과 교육의 균형을 강조한다', '직원을 줄여야 한다고 본다', '기술은 필요 없다고 본다'], a: 1, ex: '효율은 높지만 교육을 소홀히 하면 문제가 생긴다고 해 균형을 강조하고 있습니다.' },
+      { d: 'hard', t: 2, q: '男：这次考试你考得怎么样？ 女：比上次好一些，但是离目标还差得远。 여자의 뜻은?', o: ['시험을 아주 잘 봤다', '목표에 아직 부족하다', '시험을 안 봤다', '지난번보다 못 봤다'], a: 1, ex: '离目标还差得远은 목표에 아직 한참 못 미친다는 뜻입니다.' },
+    ],
+  },
+  'hsk:hskk': {
+    topics: ['听后重复', '听后回答', '回答问题'],
+    notes: [
+      { sum: 'HSKK 초급은 듣고 따라 말하기와 질문에 짧게 답하기로 말하기 기초를 확인하는 시험입니다.',
+        steps: ['들은 문장을 성조·억양 그대로 따라 말하기', '문장을 외우지 말고 들리는 대로 반복', '숫자·시간·장소는 정확히 말하기', '막히면 천천히 또박또박 다시 말하기', '평소 소리 내어 10분 이상 연습'],
+        terms: [['听后重复', '듣고 따라 말하기 — 정확한 발음·억양 확인'], ['听后回答', '듣고 대답하기 — 질문의 핵심에 답함'], ['回答问题', '질문에 답하기 — 자유 발화']],
+        tip: '녹음해 들어 보며 성조가 틀린 부분만 표시해 반복하면 정확도가 빨리 올라요.' },
+      { sum: '질문에 답할 때는 질문의 의도를 파악하고 한두 문장으로 분명하게 대답합니다.',
+        steps: ['질문의 의문사(什么·哪里·为什么)를 먼저 확인', '한 문장으로 핵심에 답하기', '이유·예시를 한 가지 덧붙이기', '시간을 지켜 길게 늘이지 않기', '말이 막히면 천천히 다시 말하기'],
+        terms: [['为什么', '왜 — 이유를 묻는 의문사'], ['怎么', '어떻게 — 방법·상태를 묻는 의문사'], ['多久', '얼마나 오래 — 시간의 길이를 묻는 표현']],
+        tip: '답변은 핵심 한 문장 + 이유 한 문장으로 연습하면 시간을 지키기 쉬워요.' },
+      { sum: '자유 발화 문제는 일상 주제(가족·취미·음식·여행)로 짧게 말하는 연습이 가장 효과적입니다.',
+        steps: ['주제별로 자주 쓰는 문장 3개를 미리 준비', '첫 문장은 주제 문장으로 시작', '시간 순서·이유로 내용을 이어 붙이기', '중국어로 생각이 안 나면 쉬운 단어로 바꾸기', '말한 내용을 다시 녹음해 확인'],
+        terms: [['爱好', '취미'], ['旅游', '여행'], ['习惯', '습관']],
+        tip: '매일 주제 하나를 정해 30초 녹음하는 습관이 말하기 시험의 기본이에요.' },
+    ],
+    classes: [
+      { b: 'Worksheet', t: [0], title: '听后重复 받아쓰기 워크시트', desc: '짧은 문장을 듣고 받아 쓴 뒤 소리 내어 반복하는 워크시트예요.' },
+      { b: 'Chart', t: [1], title: '의문사·답변 문장 정리표', desc: '의문사별 대답 문장 유형을 정리한 표예요.' },
+      { b: 'Slides', t: [2], title: '주제별 말하기 표현 슬라이드', desc: '가족·취미·여행 등 주제별 자주 쓰는 표현을 모은 슬라이드예요.' },
+    ],
+    questions: [
+      { d: 'easy', t: 0, q: '들은 문장을 따라 말할 때 가장 중요한 것은?', o: ['성조와 억양을 그대로 살려 말한다', '빨리 말한다', '소리를 크게 낸다', '병음을 크게 읽는다'], a: 0, ex: '听后重复는 정확한 성조와 억양으로 따라 말하는 것이 핵심입니다.' },
+      { d: 'easy', t: 1, q: '질문 “你喜欢什么运动？”에 알맞은 대답은?', o: ['我喜欢打篮球。', '我不知道。', '天气很好。', '他是我朋友。'], a: 0, ex: '喜欢什么运动는 어떤 운동을 좋아하느냐는 질문이므로 我喜欢打篮球이 알맞습니다.' },
+      { d: 'medium', t: 1, q: '질문 “你为什么学习汉语？”에 알맞은 대답은?', o: ['因为我想去中国留学。', '我昨天去了图书馆。', '我学习很忙。', '我是学生。'], a: 0, ex: '왜 중국어를 배우느냐는 질문에는 因为(왜냐하면)로 이유를 답합니다.' },
+      { d: 'medium', t: 0, q: '听后重复에서 문장이 길 때 효과적인 방법은?', o: ['의미 단위로 끊어 따라 말한다', '모든 단어를 한 번에 빨리 말한다', '외운 문장만 말한다', '들은 내용을 무시하고 말한다'], a: 0, ex: '의미 단위로 끊어 따라 말하면 긴 문장도 정확하게 반복할 수 있습니다.' },
+      { d: 'hard', t: 2, q: '“请介绍一下你的爱好。”에 알맞은 대답으로 가장 자연스러운 것은?', o: ['我的爱好是看书，我每天都会读一个小时。', '我不喜欢爱好。', '看书是我的朋友。', '爱好很大。'], a: 0, ex: '취미를 소개하라는 질문에는 취미와 습관을 한두 문장으로 말하는 것이 자연스럽습니다.' },
+      { d: 'hard', t: 2, q: '말하기 시험에서 시간이 남을 때 좋은 태도는?', o: ['핵심 내용을 한 가지 더 덧붙여 마무리한다', '계속 같은 말을 반복한다', '말을 멈추고 가만히 있는다', '다른 주제로 크게 벗어나 말한다'], a: 0, ex: '핵심에 맞는 내용을 한 가지 덧붙이면 자연스럽게 시간을 채울 수 있습니다.' },
+    ],
+  },
+};
+/* Past Papers 예시 : 시험별 구성 요약 카드 · 안내 문구 · 연도/회차 목록 */
+const STUDY_PAST = {
+  csca: {
+    cards: [['객관식 48문항', '60 min · 100점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+    notice: 'CSCA는 회차별 기출 문제를 공식 공개하지 않아요. 아래에서 공식 사이트의 시험 안내를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
+    official: 'https://www.csca.cn',
+    rows: ['2026년 3월 회차', '2026년 1월 회차', '2025년 12월 회차', '2025년 11월 회차', '2025년 6월 회차', '2025년 4월 회차', '2025년 3월 회차'],
+  },
+  hsk: {
+    cards: [['HSK · 3영역', '듣기 · 독해 · 쓰기'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+    notice: 'HSK는 공식 기출 문제를 일부만 공개해요. 아래에서 공식 사이트를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
+    official: 'https://www.chinesetest.cn',
+    rows: ['2025', '2024', '2023', '2022', '2021', '2020', '2019'],
+  },
+};
+const STUDY_PAST_CARDS = {
+  'csca:chn': [['객관식 80문항', '90 min · 100점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:1-3': [['HSK 3급 기준 · 80문항', '약 90 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:4': [['HSK 4급 · 100문항', '약 105 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:5': [['HSK 5급 · 100문항', '약 125 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:6': [['HSK 6급 · 101문항', '약 140 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:3.0': [['HSK 3.0 · 3단계 9급', '듣기 · 읽기 · 쓰기 · 말하기'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'hsk:hskk': [['HSKK 초급', '听后重复 · 听后回答 · 回答问题'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+};
+const STUDY_PAST_NOTICE = {
+  'hsk:3.0': 'HSK 3.0은 2026년 12월 13일 시험부터 적용돼요. 아래에서 공식 사이트를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
+  'hsk:hskk': 'HSKK는 말하기 시험이라 기출이 공개되지 않아요. 아래에서 공식 사이트를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
+};
+const studyDemoOf = c => (c && STUDY_DEMO[c.id]) || null;
+
+/* ---------- 다섯 가지 구성 화면 (왼쪽 : 구성·단원·주제 / 오른쪽 : 구성별 본문) ---------- */
+let slCur = {};   // 현재 화면의 AI 튜터 문맥 (Key Notes · Exam Questions)
+function studyPartCount(c, k) {
+  const n = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && studyPartOf(x) === k && (!studyHasLangs(c) || studyLangOk(x))).length;
+  if (n) return n;
+  const d = studyDemoOf(c);
+  if (!d) return 0;
+  return k === 'notes' ? d.notes.length : k === 'lecture' ? d.topics.length * 2 : k === 'class' ? d.classes.length : k === 'questions' ? d.questions.length : 0;
+}
+const slEmpty = icon => `<div class="sl-empty"><i class="${icon}"></i>아직 올라온 자료가 없습니다. 곧 업데이트됩니다.</div>`;
+const slDoneBtn = (key, label, seen) => `<button class="sl-done${seen ? ' on' : ''}" data-seen-pick="${key}">${seen ? '<i class="fas fa-check-circle"></i> ' + label[1] : '<i class="far fa-circle"></i> ' + label[0]}</button>`;
+
+function slNotesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subject) {
+  const st = STUDY_STATE, topic = topics[topicIdx] || '';
+  if (cmsMode) {
+    const x = cmsList[0];
+    if (!x) return `<div class="sl-head"><h2>${esc(`${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`)}</h2></div>` + slEmpty('fas fa-book-open');
+    const key = 'cms:' + x._i, seen = !!st.seen[key];
+    slCur.note = { title: x.title, text: [x.desc, studyItemText(x)].filter(Boolean).join('\n') };
+    return `<div class="sl-head"><h2>${esc(`${x.title} (${subject}): ${p.title}`)}</h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
+      + `<article class="sl-card"><p class="sl-sum">${esc(x.desc || '')}</p><div class="sv-body" style="padding:14px 0 0;">${x.html || ''}</div>`
+      + `<div class="sl-foot">${slDoneBtn(key, ['다 읽었어요', '읽었어요'], seen)}<div class="sl-foot-right">${studyAiOn() ? '<button class="sl-ai" data-ai-note="1"><i class="fas fa-wand-magic-sparkles"></i> AI 확인 문제</button>' : ''}</div></div></article>`;
+  }
+  const title = `${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`;
+  const note = demo && topicIdx >= 0 && demo.notes ? demo.notes[topicIdx] : null;
+  if (!note) return `<div class="sl-head"><h2>${esc(title)}</h2></div>` + slEmpty('fas fa-book-open');
+  const key = 'note:' + unitNo + ':' + topicIdx, seen = !!st.seen[key];
+  slCur.note = { title: `${unitNo}.${topicIdx + 1} ${topic}`, text: [note.sum, note.steps.map((s, i) => `${i + 1}. ${s}`).join('\n'), note.terms.map(([t, d]) => `${t} — ${d}`).join('\n'), 'Exam tip: ' + note.tip].join('\n') };
+  return `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`
+    + `<article class="sl-card"><p class="sl-sum">${esc(note.sum)}</p>`
+    + `<ol class="sl-steps">${note.steps.map((s, i) => `<li><span class="sl-step-n">${i + 1}</span><span>${esc(s)}</span></li>`).join('')}</ol>`
+    + `<div class="sl-terms">${note.terms.map(([t, d]) => `<span class="sl-term"><b>${esc(t)}</b> — ${esc(d)}</span>`).join('')}</div>`
+    + `<div class="sl-tip"><i class="fas fa-lightbulb"></i><span><b>Exam tip.</b> ${esc(note.tip)}</span></div>`
+    + `<div class="sl-foot">${slDoneBtn(key, ['다 읽었어요', '읽었어요'], seen)}`
+    + `<div class="sl-foot-right">${studyAiOn() ? '<button class="sl-ai" data-ai-note="1"><i class="fas fa-wand-magic-sparkles"></i> AI 확인 문제</button>' : ''}`
+    + `<div class="sl-pager"><button data-topic-step="-1"${topicIdx <= 0 ? ' disabled' : ''} aria-label="이전 주제">‹</button><button data-topic-step="1"${topicIdx >= topics.length - 1 ? ' disabled' : ''} aria-label="다음 주제">›</button></div></div></div></article>`;
+}
+function slLecturesHtml(cmsList, topics, topicIdx, unitNo, p, subject) {
+  const st = STUDY_STATE, topic = topics[topicIdx] || '', ins = st.ins === 'b' ? 'b' : 'a', insInfo = studyInstructor(ins);
+  const title = `${unitNo}.${topicIdx + 1} ${topic} (${subject}): ${p.title}`;
+  const x = cmsList.find(y => (y.instructor || 'a') === ins) || null;
+  const v = x && x.url ? studyVideo(x.url) : null;
+  const videoTitle = x ? x.title : `${unitNo}.${topicIdx + 1} ${topic}`;
+  const key = 'lec:' + unitNo + ':' + topicIdx + ':' + ins, seen = !!st.seen[key];
+  slCur.lecture = { title: videoTitle, text: `${subject} · ${unitNo}.${topicIdx + 1} ${topic} · ${insInfo.label}` };
+  return `<div class="sl-head"><h2>${esc(title)}</h2></div>`
+    + `<div class="sl-ins-switch">${['a', 'b'].map(k => { const i = studyInstructor(k); return `<button class="${k === ins ? 'on' : ''}" data-ins-pick="${k}"><b>${esc(i.label)}</b><span>${esc(i.language)} · ${esc(i.desc)}</span></button>`; }).join('')}</div>`
+    + `<div class="sl-video">${v && v.embed ? `<iframe src="${esc(v.embed)}" title="${esc(videoTitle)}" allowfullscreen></iframe>` : v && v.file ? `<video src="${esc(v.file)}" controls></video>` : `<i class="fas fa-video"></i><b>${esc(videoTitle)}</b><span>${esc(insInfo.label)} · 영상 준비 중</span>`}</div>`
+    + `<div class="sl-lec-meta"><div><small>Topic ${unitNo}.${topicIdx + 1} · ${esc(insInfo.label)}</small><b>${esc(videoTitle)}</b></div>${slDoneBtn(key, ['다 봤어요', '봤어요'], seen)}</div>`;
+}
+function slClassesHtml(demo, cmsMode, cmsList, topicIdx, unitNo, unit, p, subject) {
+  const title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  let files = [];
+  if (cmsMode) files = cmsList.map(x => ({ badge: x.meta || 'File', topics: x.topic ? `Topic ${x.topic}` : '', title: x.title, desc: x.desc || '', url: x.url || '' }));
+  else if (demo) files = (topicIdx >= 0 ? demo.classes.filter(x => x.t.includes(topicIdx)) : demo.classes).map(x => ({ badge: x.b, topics: 'Topic ' + x.t.map(i => `${unitNo}.${i + 1}`).join(', '), title: x.title, desc: x.desc, url: '' }));
+  return `<div class="sl-head"><h2>${esc(title)}</h2></div><p class="sl-sub">학교 수업에서 바로 쓸 수 있는 워크시트, 슬라이드, 실험 안내지예요.</p>`
+    + (files.length ? `<div class="sl-files">${files.map(f => `<div class="sl-file"><div class="sl-file-main"><div class="sl-file-top"><span class="sl-badge">${esc(f.badge)}</span>${f.topics ? `<span class="sl-file-topics">${esc(f.topics)}</span>` : ''}</div><b>${esc(f.title)}</b>${f.desc ? `<p>${esc(f.desc)}</p>` : ''}</div>${f.url ? `<a class="sl-pill" href="${esc(f.url)}" target="_blank" rel="noopener">PDF <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">PDF 준비 중</button>'}</div>`).join('')}</div>` : slEmpty(p.icon));
+}
+function slQuestionsHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, unit, p, subject) {
+  const st = STUDY_STATE, title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  if (cmsMode) {
+    const x = cmsList[0];
+    if (!x) return `<div class="sl-head"><h2>${esc(title)}</h2></div>` + slEmpty(p.icon);
+    slCur.question = { title: x.title, text: [x.desc, studyItemText(x)].filter(Boolean).join('\n') };
+    return `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick="${esc(x.url || '')}"><i class="fas fa-file-pdf"></i> PDF</button></div>`
+      + `<div class="sl-card"><div class="sv-body" style="padding:0;">${x.html || ''}</div></div>`;
+  }
+  const allQ = demo ? (topicIdx >= 0 ? demo.questions.filter(x => x.t === topicIdx) : demo.questions) : [];
+  const DIFFS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
+  const qkey = (d, i) => `q:${unitNo}:${topicIdx}:${d}:${i}`;
+  const rightOf = d => allQ.filter(x => x.d === d).reduce((n, x, i) => n + (st.res[qkey(d, i)] === 'right' ? 1 : 0), 0);
+  const diffs = `<div class="sl-diffs">${DIFFS.map(([k, l]) => { const t = allQ.filter(x => x.d === k).length; return `<button class="${st.diff === k ? 'on' : ''}" data-diff-pick="${k}">${l} <small>${rightOf(k)}/${t}</small></button>`; }).join('')}</div>`;
+  const head = `<div class="sl-head"><h2>${esc(title)}</h2><button class="sl-pdf" data-pdf-pick=""><i class="fas fa-file-pdf"></i> PDF</button></div>`;
+  const qs = allQ.filter(x => x.d === st.diff);
+  if (!qs.length) return head + diffs + slEmpty(p.icon);
+  const qn = Math.min(Math.max(st.qn || 0, 0), qs.length - 1);
+  const q = qs[qn];
+  const nums = `<div class="sl-qnums">${qs.map((x, i) => { const r = st.res[qkey(st.diff, i)]; return `<button class="sl-qnum${i === qn ? ' on' : ''}${r === 'right' ? ' right' : r === 'wrong' ? ' wrong' : ''}" data-qn-pick="${i}">${i + 1}</button>`; }).join('')}</div>`;
+  const shown = st.shown, pick = st.pick;
+  const opts = q.o.map((o, i) => {
+    const cls = shown ? (i === q.a ? ' right' : (i === pick ? ' wrong' : '')) : (i === pick ? ' on' : '');
+    return `<button class="sl-opt${cls}" data-opt-pick="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`;
+  }).join('');
+  const res = shown ? (pick === q.a ? 'right' : pick < 0 ? '' : 'wrong') : '';
+  const checkLabel = !shown ? '정답 확인' : pick < 0 ? '정답 보기' : pick === q.a ? '정답입니다!' : '오답입니다';
+  slCur.question = { kind: 'question', key: qkey(st.diff, qn), ans: q.a, title: `Q${qn + 1} · ${subject} ${unit.title}`, text: [`과목: ${subject}`, `단원: ${unitNo}단원 ${unit.title}`, `주제: ${unitNo}.${q.t + 1} ${topics[q.t] || ''}`, `난이도: ${st.diff}`, `문제: ${q.q}`, `선택지: ${q.o.map((o, i) => `${'ABCD'[i]}. ${o}`).join(' / ')}`, `정답: ${'ABCD'[q.a]}`, `해설: ${q.ex}`].join('\n') };
+  return head + diffs + nums
+    + `<div class="sl-qcard"><div class="sl-qtop"><span class="sl-qbadge">Q${qn + 1} · Multiple choice</span><span class="sl-qmeta">Topic ${unitNo}.${q.t + 1} · 1 mark</span></div>`
+    + `<p class="sl-qtext">${esc(q.q)}</p><div class="sl-opts">${opts}</div>`
+    + `<button class="sl-check${res ? ' ' + res : ''}" data-check-q="1">${checkLabel}</button>`
+    + (shown ? `<div class="sl-exp${pick === q.a ? '' : ' no'}"><b>정답 ${'ABCD'[q.a]}</b> — ${esc(q.ex)}</div>` : '')
+    + `<div class="sl-qfoot">${studyAiOn() ? '<button class="sl-ai" data-ai-question="1"><i class="fas fa-wand-magic-sparkles"></i> AI 튜터에게 더 묻기</button>' : ''}</div></div>`
+    + `<p class="sl-note">모든 문제는 이 사이트용으로 새로 만든 연습 문제이며 공식 문항이 아닙니다.</p>`;
+}
+function slPastHtml(c, cmsMode, cmsList, unitNo, unit, p, subject) {
+  const base = STUDY_PAST[c.exam] || STUDY_PAST.csca;
+  const cards = STUDY_PAST_CARDS[c.id] || base.cards;
+  const notice = STUDY_PAST_NOTICE[c.id] || base.notice;
+  const title = `Unit ${unitNo}: ${unit.title} (${subject}): ${p.title}`;
+  const rows = cmsMode
+    ? cmsList.map(x => ({ title: x.title, sub: x.desc || `Unit ${unitNo} 관련 문항 분석 준비 중`, url: x.url || '' }))
+    : base.rows.map(r => ({ title: `${r} ${subject}`, sub: `Unit ${unitNo} 관련 문항 분석 준비 중`, url: base.official }));
+  return `<div class="sl-head"><h2>${esc(title)}</h2></div>`
+    + `<div class="sl-past-cards">${cards.map(([t, m]) => `<div class="sl-past-card"><b>${esc(t)}</b><span>${esc(m)}</span></div>`).join('')}</div>`
+    + `<div class="sl-notice"><i class="fas fa-circle-info"></i><span>${esc(notice)}</span></div>`
+    + `<div class="sl-past-list">${rows.map(r => `<div class="sl-past-row"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div>${r.url ? `<a class="sl-pill" href="${esc(r.url)}" target="_blank" rel="noopener">공식 문제 <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">분석 준비 중</button>'}</div>`).join('')}</div>`;
+}
+function renderStudySection() {
+  const st = STUDY_STATE, c = studyCourse(st.course);
+  if (!c) return;
+  const demo = studyDemoOf(c), units = studyUnits(c);
+  const unitNo = st.unit || 1;
+  const unit = units[unitNo - 1] || { n: unitNo, title: c.name, topics: [] };
+  const part = st.part, p = studyPart(part), subject = studyCourseLabel(c);
+  const all = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!studyHasLangs(c) || studyLangOk(x)));
+  const cmsAll = all.filter(x => studyPartOf(x) === part);
+  const cmsMode = cmsAll.length > 0;
+  // 주제 목록 : CMS 자료가 있으면 그 자료의 주제, 없으면 단원(또는 예시)의 주제
+  let topics = [];
+  if (cmsMode) {
+    topics = Array.from(new Set(cmsAll.map(x => x.topic).filter(Boolean)));
+    if (!topics.length) topics = ['과목 공통'];
+  } else if (unit.topics && unit.topics.length) {
+    topics = unit.topics;
+  } else if (unitNo === 1 && demo) {
+    topics = demo.topics;
+  }
+  const topicAll = part === 'class' || part === 'questions' || part === 'past';
+  let topicIdx;
+  if (topicAll) {
+    topicIdx = topics.indexOf(st.topic);
+    if (topicIdx < 0) { topicIdx = -1; if (st.topic) st.topic = ''; }
+  } else {
+    if (!topics.includes(st.topic)) st.topic = topics[0] || '';
+    topicIdx = topics.indexOf(st.topic);
+  }
+  const topicVal = i => i < 0 ? null : (cmsMode && topics[i] === '과목 공통' ? '' : topics[i]);
+  const cmsList = cmsMode ? cmsAll.filter(x => topicVal(topicIdx) === null || (x.topic || '') === topicVal(topicIdx)) : [];
+  // 왼쪽 : 구성 이름 + 현재 단원(주제 목록) + 준비 중 단원
+  const unitWord = { notes: 'Key Notes', lecture: 'Videos', class: 'Files', questions: 'Questions', past: 'Analyses' }[part] || p.title;
+  let side = `<div class="sl-side-title">${esc(p.title)}</div>`;
+  if (units.length) {
+    side += `<div class="sl-side-unit open"><div class="sl-side-unit-head"><div><b>Unit ${unitNo}. ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas fa-chevron-up"></i></div>`
+      + '<div class="sl-side-topics">'
+      + (topicAll ? `<div class="sl-side-topic${topicIdx < 0 ? ' on' : ''}" data-topic-pick=""><span class="sl-dot"></span>All topics</div>` : '')
+      + topics.map((t, i) => `<div class="sl-side-topic${topicIdx === i ? ' on' : ''}" data-topic-pick="${esc(t)}"><span class="sl-dot"></span>${unitNo}.${i + 1} ${esc(t)}</div>`).join('')
+      + '</div></div>';
+    units.filter(u => u.n !== unitNo).forEach(u => {
+      const n = all.filter(x => studyPartOf(x) === part && studyUnitOf(x) === u.n).length;
+      side += n
+        ? `<div class="sl-side-unit" data-unit-pick="${u.n}"><div class="sl-side-unit-head"><div><b>Unit ${u.n}. ${esc(u.title)}</b><span>${n} ${unitWord}</span></div><i class="fas fa-chevron-right"></i></div></div>`
+        : `<div class="sl-side-unit locked"><div class="sl-side-unit-head"><div><b>Unit ${u.n}. ${esc(u.title)}</b><span>Coming soon</span></div><i class="fas fa-lock"></i></div></div>`;
+    });
+  }
+  const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
+  if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
+  document.getElementById('studyUnits').innerHTML = side;
+  // 오른쪽 : 구성별 본문
+  slCur = {};
+  let main;
+  if (part === 'notes') main = slNotesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, subject);
+  else if (part === 'lecture') main = slLecturesHtml(cmsList, topics, topicIdx, unitNo, p, subject);
+  else if (part === 'class') main = slClassesHtml(demo, cmsMode, cmsList, topicIdx, unitNo, unit, p, subject);
+  else if (part === 'questions') main = slQuestionsHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, unit, p, subject);
+  else main = slPastHtml(c, cmsMode, cmsList, unitNo, unit, p, subject);
+  document.getElementById('studySection').innerHTML = main;
+}
+
 /* ---------- 화면 그리기 ---------- */
 function renderStudyPage() {
   const st = STUDY_STATE;
@@ -4240,17 +4889,19 @@ function renderStudyLanding() {
     const i = studyInstructor(k);
     return `<div><b>${esc(i.language)}</b><strong>${esc(i.label)}</strong><span>${esc(i.desc)}</span></div>`;
   }).join('');
-  document.getElementById('studyExamTabs').innerHTML = Object.entries(STUDY_EXAMS).map(([k, e]) =>
+  const examEntries = Object.entries(STUDY_EXAMS);
+  const tabsEl = document.getElementById('studyExamTabs');
+  tabsEl.style.display = examEntries.length > 1 ? '' : 'none';
+  tabsEl.innerHTML = examEntries.map(([k, e]) =>
     `<button class="lc-exam-tab${st.exam === k ? ' on' : ''}" data-exam-pick="${k}">${e.name}</button>`).join('');
   document.getElementById('studyExamBlurb').textContent = (STUDY_EXAMS[st.exam] || {}).blurb || '';
   const list = studyCourses().filter(c => c.exam === st.exam);
-  document.getElementById('studyCourseGrid').innerHTML = list.map(c => {
+  document.getElementById('studyCourseGrid').innerHTML = list.map((c, i) => {
     const open = studyCourseOpen(c);
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
     const mk = studyCourseMocks(c).length;
-    const sub = open ? [n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '지금 볼 수 있어요'
-      : `${c.desc ? c.desc.split(' · ')[0] + ' · ' : ''}준비 중`;
-    return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-emoji">${esc(c.emoji || '📘')}</span><span><span class="lc-course-name">${esc(c.name)}</span><span class="lc-course-sub">${esc(sub)}</span></span><i class="fas fa-arrow-right"></i></div>`;
+    const meta = open ? [n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '열기' : '준비 중';
+    return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-no">${String(i + 1).padStart(2, '0')}</span><span class="lc-course-body"><span class="lc-course-name">${esc(c.name)}</span>${c.desc ? `<span class="lc-course-sub">${esc(c.desc)}</span>` : ''}</span><span class="lc-course-meta">${esc(meta)}</span><i class="fas fa-arrow-right lc-course-go"></i></div>`;
   }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
   document.getElementById('studyMocks').innerHTML = mockListHtml(t => (studyCourse(t.cat) || {}).exam === st.exam, `${(STUDY_EXAMS[st.exam] || {}).name || ''} 실전 모의고사`);
   if (document.getElementById('studyOverlay').classList.contains('open')) aiStartPreviewTyping();
@@ -4262,37 +4913,22 @@ function renderStudyCourse() {
   document.getElementById('studyCDesc').textContent = c.desc || exam.blurb || '';
   const guide = studyIsGuide(c);
   document.getElementById('studyTabs').style.display = guide ? 'none' : '';
-  ['studyListHead', 'studyFilters', 'studyGrid'].forEach(id => { document.getElementById(id).style.display = guide ? 'none' : ''; });
+  ['studyListHead', 'studyFilters', 'studyGrid'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+  document.getElementById('studySection').style.display = guide ? 'none' : '';
   document.getElementById('studyDoc').style.display = guide ? '' : 'none';
   document.getElementById('studyCourse').classList.toggle('is-guide', guide);
+  document.getElementById('studyCourse').classList.toggle('is-ref', !guide);
+  const tools = document.querySelector('#studyCourse .lc-ctools'); if (tools) tools.style.display = guide ? '' : 'none';
   const langs = studyHasLangs(c);
   if (guide) { renderStudyGuide(); return; }
-  const items = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!langs || studyLangOk(x)));
   document.getElementById('studyTabs').innerHTML = STUDY_PARTS.map(([k]) => {
     const p = studyPart(k);
-    const mocks = k === 'questions' ? studyCourseMocks(c).length : 0;
-    return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${items.filter(x => studyPartOf(x) === k).length + mocks}</small></button>`;
+    return `<button class="lc-tab${st.part === k ? ' on' : ''}" data-tab-pick="${k}"><i class="${p.icon}"></i>${esc(p.title)}<small>${studyPartCount(c, k)}</small></button>`;
   }).join('')
     // 탭 줄 오른쪽 끝 : 시험 언어 (中文 → 중국어 자료·강의, English → 영어 자료·강의)
     + (langs ? '<div class="lc-lang"><span>시험 언어</span>' + [['', '전체'], ['zh', STUDY_LANGS.zh.label], ['en', STUDY_LANGS.en.label]]
       .map(([k, l]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang-pick="${k}">${l}</button>`).join('') + '</div>' : '');
-  // 왼쪽 : 단원 → 주제
-  const inPart = items.filter(x => studyPartOf(x) === st.part);
-  const units = studyUnits(c);
-  const n = u => inPart.filter(x => studyUnitOf(x) === u).length;
-  let side = `<div class="lc-units-h">단원</div><div class="lc-unit${st.unit === null ? ' on' : ''}" data-unit-pick=""><span class="lc-unit-no"><i class="fas fa-th-large" style="font-size:10px;"></i></span>전체 단원<span class="study-n">${inPart.length}</span></div>`;
-  if (!units.length || items.some(x => studyUnitOf(x) === 0))
-    side += `<div class="lc-unit${st.unit === 0 ? ' on' : ''}" data-unit-pick="0"><span class="lc-unit-no">·</span>과목 공통<span class="study-n">${n(0)}</span></div>`;
-  units.forEach(u => {
-    side += `<div class="lc-unit${st.unit === u.n ? ' on' : ''}" data-unit-pick="${u.n}"><span class="lc-unit-no">${u.n}</span><span>${esc(u.title)}${u.weight ? `<span class="lc-unit-w">${esc(u.weight)}</span>` : ''}</span><span class="study-n">${n(u.n)}</span></div>`;
-    if (st.unit === u.n && u.topics.length)
-      side += `<div class="lc-topics"><div class="lc-topic${!st.topic ? ' on' : ''}" data-topic-pick="">단원 전체</div>`
-        + u.topics.map(t => `<div class="lc-topic${st.topic === t ? ' on' : ''}" data-topic-pick="${esc(t)}">${esc(t)}</div>`).join('') + '</div>';
-  });
-  const links = studyItems().filter(x => x.cat === c.id && studyIsLink(x)).sort(studySort);
-  if (links.length) side += `<div class="lc-side-links"><div class="lc-units-h">추천 사이트 · 도구</div>${links.map(studyLinkHtml).join('')}</div>`;
-  document.getElementById('studyUnits').innerHTML = side;
-  renderStudyList();
+  renderStudySection();
 }
 /* ---------- 안내형 과목 (시험 안내·공통) : 탭·카드 없이 왼쪽 목차 + 오른쪽 본문 ---------- */
 const studyIsGuide = c => !!c && (c.layout === 'guide' || /:all$/.test(c.id));
@@ -4358,23 +4994,7 @@ function renderStudyList() {
   const st = STUDY_STATE, c = studyCourse(st.course);
   if (!c) return;
   if (studyIsGuide(c)) { renderStudyGuide(); return; }
-  const p = studyPart(st.part);
-  const langs = studyHasLangs(c);
-  let list = studyItems().filter(x => x.cat === c.id && studyPartOf(x) === st.part && !studyIsLink(x) && (!langs || studyLangOk(x))
-    && (st.unit === null || studyUnitOf(x) === st.unit) && (!st.topic || x.topic === st.topic));
-  // 강의 : 두 강사 바꿔 듣기
-  const insKeys = st.part === 'lecture' ? ['a', 'b'].filter(k => list.some(x => x.instructor === k)) : [];
-  if (!insKeys.includes(st.ins)) st.ins = '';
-  document.getElementById('studyFilters').innerHTML = insKeys.length
-    ? [['', '모든 강의']].concat(insKeys.map(k => [k, studyInstructor(k).label + ' · ' + studyInstructor(k).language])).map(([k, l]) =>
-        `<button class="lc-chip${st.ins === k ? ' on' : ''}" data-ins-pick="${k}">${esc(l)}<small>${k ? list.filter(x => x.instructor === k).length : list.length}</small></button>`).join('') : '';
-  list = list.filter(x => (!st.ins || x.instructor === st.ins) && studyMatch(x)).sort(studySort);
-  const u = st.unit ? studyUnits(c)[st.unit - 1] : null;
-  const where = st.unit === null ? '전체 단원' : st.unit === 0 ? '과목 공통' : `${st.unit}단원 ${u ? u.title : ''}${st.topic ? ' · ' + st.topic : ''}`;
-  document.getElementById('studyListHead').innerHTML = `${esc(p.title)} <small>${esc(p.sub)} · ${esc(where)} · ${list.length}개</small>`;
-  const mocks = st.part === 'questions' && st.unit === null ? studyCourseMocks(c).filter(t => !st.q || t.title.toLowerCase().includes(st.q)) : [];
-  document.getElementById('studyGrid').innerHTML = list.length || mocks.length ? mocks.map(mockCardHtml).join('') + list.map(studyCardHtml).join('')
-    : `<div class="study-empty"><i class="${p.icon}"></i>${st.q ? '검색 결과가 없습니다.' : `<b>${esc(p.title)}</b> · ${esc(p.sub)}<br>아직 올라온 자료가 없습니다. 곧 업데이트됩니다.`}</div>`;
+  renderStudySection();
 }
 const studyCourseMocks = c => mockTests().filter(t => t.cat === c.id && mockQuestions(t.id).length);
 function renderStudyHome() {
@@ -4383,9 +5003,10 @@ function renderStudyHome() {
 }
 
 /* ---------- 이동 ---------- */
-/* page:studyOverlay#csca · #hsk (과목 찾기 탭) · #csca:math (과목 화면) */
+/* page:studyOverlay#csca (과목 찾기 탭) · #csca:math (과목 화면) */
 function openStudy(target) {
   target = String(target || '');
+  if (target === 'hsk') target = 'csca';
   const st = STUDY_STATE;
   if (studyCourse(target)) { studyOpenCourse(target, 'notes'); return; }
   st.view = 'home';
@@ -4395,17 +5016,20 @@ function openStudy(target) {
   if (STUDY_EXAMS[target] || target === 'mock') setTimeout(() => scrollToSection(target === 'mock' ? 'studyMocks' : 'studySubjects'), 50);
 }
 function studyOpenCourse(id, part) {
-  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '' });
+  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '', diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {} });
   const c = studyCourse(id);
   if (c) STUDY_STATE.exam = c.exam;
   const s = document.getElementById('studySearch'); if (s) s.value = '';
   openPage('studyOverlay');
 }
-/* 다섯 가지 구성 카드 : 그 구성의 자료가 있는 첫 과목으로 */
+/* 다섯 가지 구성 카드 : 그 구성의 자료가 있는 과목(없으면 예시가 있는 과목)의 해당 탭으로 */
 function studyOpenPart(part) {
   const items = studyItems();
-  const open = studyCourses().filter(studyCourseOpen);
-  const c = open.find(x => items.some(i => i.cat === x.id && studyPartOf(i) === part && !studyIsLink(i))) || open[0];
+  const open = studyCourses().filter(c => !studyIsGuide(c) && studyCourseOpen(c));
+  const c = open.find(x => items.some(i => i.cat === x.id && studyPartOf(i) === part && !studyIsLink(i)))
+    || open.find(x => x.exam === STUDY_STATE.exam && studyDemoOf(x))
+    || open.find(x => studyDemoOf(x))
+    || open[0];
   if (c) studyOpenCourse(c.id, part); else openStudy('');
 }
 
@@ -4704,7 +5328,7 @@ function closeAiTutor() {
 }
 function renderAiMsgs() {
   const box = document.getElementById('aiMsgs');
-  const hello = AI.msgs.length ? '' : `<div class="ai-welcome"><h3>안녕하세요!<br>CSCA·HSK 학습 도우미예요.</h3><p>${AI.ctx ? `<b>${esc(AI.ctx.title)}</b> 자료를 같이 볼게요.<br>` : ''}개념 설명, 문제 풀이, 오답 분석까지 무엇이든 편하게 물어보세요.</p></div>`;
+  const hello = AI.msgs.length ? '' : `<div class="ai-welcome"><h3>안녕하세요!<br>CSCA 학습 도우미예요.</h3><p>${AI.ctx ? `<b>${esc(AI.ctx.title)}</b> 자료를 같이 볼게요.<br>` : ''}개념 설명, 문제 풀이, 오답 분석까지 무엇이든 편하게 물어보세요.</p></div>`;
   box.innerHTML = hello + AI.msgs.map(m => {
     const bubble = `<div class="ai-msg ${m.role}${m.error ? ' error' : ''}">${m.content ? aiFormat(m.content) : '<span class="ai-typing"><i></i><i></i><i></i></span>'}</div>`;
     const avatar = m.role === 'user' ? '<span class="ai-user-avatar"><i class="fas fa-user"></i></span>' : `<span class="aibot-avatar">${aiRobotHtml(32, true)}</span>`;
@@ -4780,6 +5404,47 @@ document.addEventListener('click', e => {
     openAiTutor(ai.dataset.aiOpen === 'course' ? studyAiCourseContext() : undefined);
     return;
   }
+  const ain = e.target.closest('[data-ai-note], [data-ai-question]');
+  if (ain) {
+    if (ain.dataset.aiNote !== undefined) openAiTutor(slCur.note ? { title: slCur.note.title, text: slCur.note.text } : undefined);
+    else openAiTutor(slCur.question ? { title: slCur.question.title, text: slCur.question.text, kind: slCur.question.kind } : undefined);
+    return;
+  }
+  const step = e.target.closest('[data-topic-step]');
+  if (step) {
+    const list = Array.from(document.querySelectorAll('#studyUnits .sl-side-topic[data-topic-pick]')).filter(x => x.dataset.topicPick);
+    const cur = list.findIndex(x => x.classList.contains('on'));
+    const next = list[cur + (+step.dataset.topicStep)];
+    if (next) { Object.assign(STUDY_STATE, { topic: next.dataset.topicPick, qn: 0, pick: -1, shown: false }); renderStudyCourse(); }
+    return;
+  }
+  const pdf = e.target.closest('[data-pdf-pick]');
+  if (pdf) {
+    const url = pdf.dataset.pdfPick;
+    if (url) { window.open(url, '_blank', 'noopener'); return; }
+    if (!pdf.classList.contains('soon')) {
+      const old = pdf.innerHTML;
+      pdf.classList.add('soon'); pdf.innerHTML = '<i class="fas fa-clock"></i> 준비 중';
+      setTimeout(() => { pdf.classList.remove('soon'); pdf.innerHTML = old; }, 1500);
+    }
+    return;
+  }
+  const seen = e.target.closest('[data-seen-pick]');
+  if (seen) { const k = seen.dataset.seenPick; STUDY_STATE.seen[k] = !STUDY_STATE.seen[k]; renderStudyCourse(); return; }
+  const df = e.target.closest('[data-diff-pick]');
+  if (df) { Object.assign(STUDY_STATE, { diff: df.dataset.diffPick, qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
+  const qnum = e.target.closest('[data-qn-pick]');
+  if (qnum) { Object.assign(STUDY_STATE, { qn: +qnum.dataset.qnPick, pick: -1, shown: false }); renderStudyCourse(); return; }
+  const opt = e.target.closest('[data-opt-pick]');
+  if (opt) { if (!STUDY_STATE.shown) { STUDY_STATE.pick = +opt.dataset.optPick; renderStudyCourse(); } return; }
+  const chk = e.target.closest('[data-check-q]');
+  if (chk) {
+    if (STUDY_STATE.shown) return;
+    STUDY_STATE.shown = true;
+    if (STUDY_STATE.pick >= 0 && slCur.question && slCur.question.key) STUDY_STATE.res[slCur.question.key] = STUDY_STATE.pick === slCur.question.ans ? 'right' : 'wrong';
+    renderStudyCourse();
+    return;
+  }
   const lp = e.target.closest('[data-lang-pick]');
   if (lp) { studySetLang(lp.dataset.langPick); renderStudyCourse(); return; }
   const doc = e.target.closest('[data-doc-pick]');
@@ -4791,13 +5456,13 @@ document.addEventListener('click', e => {
   const ex = e.target.closest('[data-exam-pick]');
   if (ex) { STUDY_STATE.exam = ex.dataset.examPick; renderStudyLanding(); return; }
   const tab = e.target.closest('[data-tab-pick]');
-  if (tab) { Object.assign(STUDY_STATE, { part: tab.dataset.tabPick, ins: '' }); renderStudyCourse(); return; }
+  if (tab) { Object.assign(STUDY_STATE, { part: tab.dataset.tabPick, ins: '', topic: '', diff: 'easy', qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
   const un = e.target.closest('[data-unit-pick]');
-  if (un) { STUDY_STATE.unit = un.dataset.unitPick === '' ? null : +un.dataset.unitPick; STUDY_STATE.topic = ''; renderStudyCourse(); return; }
+  if (un) { Object.assign(STUDY_STATE, { unit: un.dataset.unitPick === '' ? null : +un.dataset.unitPick, topic: '', qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
   const tp = e.target.closest('[data-topic-pick]');
-  if (tp) { STUDY_STATE.topic = tp.dataset.topicPick; renderStudyCourse(); return; }
+  if (tp) { Object.assign(STUDY_STATE, { topic: tp.dataset.topicPick, qn: 0, pick: -1, shown: false }); renderStudyCourse(); return; }
   const ins = e.target.closest('[data-ins-pick]');
-  if (ins) { STUDY_STATE.ins = ins.dataset.insPick; renderStudyList(); }
+  if (ins) { STUDY_STATE.ins = ins.dataset.insPick; renderStudyCourse(); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeStudyItem(); closeAiTutor(); }
@@ -4935,7 +5600,7 @@ document.addEventListener('keydown', e => {
 
 <script>
 /* ====== CSCA 모의고사 ======
-   시험 목록은 SITE.tests, 문항은 SITE.questions (메뉴편집 → CSCA·HSK 학습센터 → 모의고사 · 모의고사 문제).
+   시험 목록은 SITE.tests, 문항은 SITE.questions (메뉴편집 → CSCA 학습센터 → 모의고사 · 모의고사 문제).
    문항마다 中文 · English 문제와 보기를 함께 넣으면 학생이 시험 언어를 골라 풉니다. 기록은 이 브라우저에만 저장됩니다. */
 const MOCK_KEY = 'mock.records.v1';
 const MOCK_LETTERS = 'ABCDE';
@@ -6028,7 +6693,7 @@ function switchGuideTab(btn, idx) { switchWidgetTab('guideModalOverlay', idx); }
         <div class="novice-detail-item"><span class="novice-detail-tag">대학정보</span><div class="novice-detail-desc">985·211·双一流 여부, 위치, 강점 분야와 함께 <strong>招生简章 확인</strong> 버튼으로 대학별 모집요강 요약(접수 기간·HSK·CSCA·신청비·학비)을 볼 수 있습니다.</div></div>
         <div class="novice-detail-item"><span class="novice-detail-tag">학과정보</span><div class="novice-detail-desc">수업언어(중국어/영어), 학제(4~6년), 계열 등 전공의 주요 정보를 확인합니다.</div></div>
         <div class="novice-detail-item"><span class="novice-detail-tag">전형정보</span><div class="novice-detail-desc">원서접수 시기, 선발방식(서류·필기·면접), CSCA 과목, 어학 기준을 대학별로 비교합니다.</div></div>
-        <div class="novice-detail-item"><span class="novice-detail-tag">CSCA · HSK</span><div class="novice-detail-desc">오른쪽 <strong>CSCA 가이드</strong>·<strong>HSK 준비 가이드</strong>에서 시험 구성, 일정, 대학별 요구 수준을 확인하세요.</div></div>
+        <div class="novice-detail-item"><span class="novice-detail-tag">CSCA</span><div class="novice-detail-desc">오른쪽 <strong>CSCA 가이드</strong>에서 시험 구성, 일정, 대학별 요구 수준을 확인하세요.</div></div>
       </div>
     </div>
     <div class="novice-detail novice-step-pane">

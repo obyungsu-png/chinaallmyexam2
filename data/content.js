@@ -1702,190 +1702,6 @@ window.SITE_CONTENT = {
      "topics": ""
     }
    ]
-  },
-  {
-   "id": "hsk:all",
-   "exam": "hsk",
-   "name": "시험 안내·공통",
-   "emoji": "📋",
-   "desc": "급수별 시험 구성 · 대학 목표 점수 · 접수 안내",
-   "status": "",
-   "units": []
-  },
-  {
-   "id": "hsk:1-3",
-   "exam": "hsk",
-   "name": "HSK 1~3급",
-   "emoji": "🌱",
-   "desc": "기초 어휘·문법 · 1~2급 200점 만점(120점 합격) · 3급 300점 만점(180점 합격)",
-   "status": "",
-   "units": [
-    {
-     "title": "어휘·문법",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "듣기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "독해",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "쓰기 (3급)",
-     "weight": "",
-     "topics": ""
-    }
-   ]
-  },
-  {
-   "id": "hsk:4",
-   "exam": "hsk",
-   "name": "HSK 4급",
-   "emoji": "📗",
-   "desc": "어휘 1,200 · 약 105분 · 300점 만점 180점 합격",
-   "status": "",
-   "units": [
-    {
-     "title": "어휘·문법",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "듣기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "독해",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "쓰기",
-     "weight": "",
-     "topics": ""
-    }
-   ]
-  },
-  {
-   "id": "hsk:5",
-   "exam": "hsk",
-   "name": "HSK 5급",
-   "emoji": "📘",
-   "desc": "어휘 2,500 · 약 125분 · 명문대 기본 기준 (보통 180~210점 이상)",
-   "status": "",
-   "units": [
-    {
-     "title": "어휘·문법",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "듣기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "독해",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "쓰기",
-     "weight": "",
-     "topics": ""
-    }
-   ]
-  },
-  {
-   "id": "hsk:6",
-   "exam": "hsk",
-   "name": "HSK 6급",
-   "emoji": "📕",
-   "desc": "어휘 5,000 이상 · 약 140분 · 일부 명문대·학과가 요구",
-   "status": "",
-   "units": [
-    {
-     "title": "어휘·문법",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "듣기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "독해",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "쓰기",
-     "weight": "",
-     "topics": ""
-    }
-   ]
-  },
-  {
-   "id": "hsk:3.0",
-   "exam": "hsk",
-   "name": "HSK 3.0",
-   "emoji": "🆕",
-   "desc": "2026년 12월 13일 시행 · 3단계 9급 · 3급부터 말하기 포함",
-   "status": "",
-   "units": [
-    {
-     "title": "듣기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "읽기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "쓰기",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "말하기",
-     "weight": "",
-     "topics": ""
-    }
-   ]
-  },
-  {
-   "id": "hsk:hskk",
-   "exam": "hsk",
-   "name": "HSKK 말하기",
-   "emoji": "🎤",
-   "desc": "초급·중급·고급 · 중국어 면접 대비 말하기",
-   "status": "",
-   "units": [
-    {
-     "title": "초급",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "중급",
-     "weight": "",
-     "topics": ""
-    },
-    {
-     "title": "고급",
-     "weight": "",
-     "topics": ""
-    }
-   ]
   }
  ],
  "study": [
@@ -1908,40 +1724,6 @@ window.SITE_CONTENT = {
   },
   {
    "enabled": true,
-   "pinned": true,
-   "cat": "hsk:all",
-   "unit": 0,
-   "topic": "",
-   "part": "notes",
-   "type": "article",
-   "instructor": "",
-   "title": "HSK 급수별 시험 구성과 대학 목표 점수",
-   "desc": "1~6급 시험 시간·합격 점수·어휘량과 명문대가 요구하는 점수대를 정리했습니다.",
-   "meta": "학습 가이드",
-   "url": "",
-   "thumb": "",
-   "html": "<h3>급수별 시험 구성 (HSK 2.0 · 1~6급)</h3>\n<table><thead><tr><th>급수</th><th>시험 시간</th><th>만점 · 합격</th><th>어휘량</th></tr></thead><tbody>\n<tr><td>1급</td><td>약 40분</td><td>200점 · 120점</td><td>150</td></tr>\n<tr><td>2급</td><td>약 55분</td><td>200점 · 120점</td><td>300</td></tr>\n<tr><td>3급</td><td>약 90분</td><td>300점 · 180점</td><td>600</td></tr>\n<tr><td>4급</td><td>약 105분</td><td>300점 · 180점</td><td>1,200</td></tr>\n<tr><td>5급</td><td>약 125분</td><td>300점 · 180점</td><td>2,500</td></tr>\n<tr><td>6급</td><td>약 140분</td><td>300점 · 180점</td><td>5,000 이상</td></tr>\n</tbody></table>\n<h3>대학 입시 목표 점수</h3>\n<ul><li>명문대 중국어 授课 학과는 보통 <strong>HSK 5급 180~210점 이상</strong>, 일부 학과는 6급을 요구합니다.</li><li>칭화대·상하이자오퉁대처럼 <strong>쓰기 점수 기준(예: 60점)</strong>을 따로 두는 대학도 있어, 영역별 점수까지 챙겨야 합니다.</li><li>성적은 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다.</li></ul>\n<p>대학별 기준은 <a href=\"#\" data-link=\"modal:hsk#2\">대학별 HSK 기준</a>에서, 내 점수와의 비교는 <a href=\"#\" data-link=\"page:gradeOverlay\">성적 입력</a>에서 확인하세요.</p>",
-   "date": "2026-12-04"
-  },
-  {
-   "enabled": true,
-   "pinned": false,
-   "cat": "hsk:3.0",
-   "unit": 0,
-   "topic": "",
-   "part": "notes",
-   "type": "article",
-   "instructor": "",
-   "title": "HSK 3.0, 무엇이 바뀌나",
-   "desc": "2026년 12월 13일부터 바뀌는 9급 체계·말하기·어휘 기준과 2027년 입시생 대응법.",
-   "meta": "학습 가이드",
-   "url": "",
-   "thumb": "",
-   "html": "<h3>2026년 12월 13일 시험부터 HSK 3.0</h3>\n<ul><li><strong>3단계 9급:</strong> 1~6급 체계가 초급(1~3급) · 중급(4~6급) · 고급(7~9급)의 9급 체계로 바뀝니다. 7~9급은 한 시험으로 치릅니다.</li>\n<li><strong>말하기 포함:</strong> 3급부터 말하기가 필수로 들어가고, 쓰기·번역 등 실제 의사소통 과제가 늘어납니다.</li>\n<li><strong>어휘 기준 변경:</strong> 1급 어휘가 300개로 조정되는 등 급수별 어휘 기준이 새로 정해졌습니다.</li></ul>\n<h3>2027년 입시생은 이렇게</h3>\n<ul><li>2027년 모집요강에서 HSK 2.0 성적 인정 여부와 3.0 급수 기준을 확인하세요.</li><li>이미 딴 2.0 성적도 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다.</li><li>12월 이후 응시한다면 말하기가 포함된 HSK 3.0 형식에 맞춰 준비하세요.</li></ul>",
-   "date": "2026-12-04"
-  },
-  {
-   "enabled": true,
    "pinned": false,
    "cat": "csca:all",
    "unit": 0,
@@ -1953,23 +1735,6 @@ window.SITE_CONTENT = {
    "desc": "시험 접수·성적 조회·회차별 공지를 확인하는 공식 사이트입니다.",
    "meta": "공식 사이트",
    "url": "https://www.csca.cn",
-   "thumb": "",
-   "html": "",
-   "date": "2026-12-04"
-  },
-  {
-   "enabled": true,
-   "pinned": false,
-   "cat": "hsk:all",
-   "unit": 0,
-   "topic": "",
-   "part": "links",
-   "type": "link",
-   "instructor": "",
-   "title": "HSK 공식 사이트 (chinesetest.cn)",
-   "desc": "HSK·HSKK 접수와 성적 조회를 하는 공식 사이트입니다.",
-   "meta": "공식 사이트",
-   "url": "https://www.chinesetest.cn",
    "thumb": "",
    "html": "",
    "date": "2026-12-04"
@@ -2227,23 +1992,6 @@ window.SITE_CONTENT = {
    "url": "",
    "thumb": "",
    "html": "<h3>4단계</h3>\n<ol><li><strong>실전처럼 풀기</strong> — 실제 시험 시간에 맞춰 한 번에 풉니다.</li>\n<li><strong>채점하고 분류하기</strong> — 틀린 문제를 단원과 원인(개념 부족 · 계산 실수 · 용어를 몰라서 · 시간 부족)으로 나눕니다.</li>\n<li><strong>약점 순서 정하기</strong> — 많이 틀린 단원, 개념 부족이 많은 단원부터 Key Notes로 돌아갑니다.</li>\n<li><strong>다시 풀기</strong> — 1~2주 뒤 틀린 문제만 다시 풀어 정말 고쳐졌는지 확인합니다.</li></ol>\n<h3>기록표 (복사해서 쓰세요)</h3>\n<table><thead><tr><th>문항</th><th>단원</th><th>틀린 원인</th><th>다시 볼 자료</th><th>재풀이</th></tr></thead><tbody>\n<tr><td>예) 12번</td><td>수열</td><td>용어를 몰라서 (公比)</td><td>용어표 · 수열 Key Notes</td><td>☐</td></tr>\n<tr><td></td><td></td><td></td><td></td><td>☐</td></tr>\n<tr><td></td><td></td><td></td><td></td><td>☐</td></tr>\n</tbody></table>\n<p>틀린 문제를 AI 튜터에게 보여 주면 풀이와 비슷한 유형을 더 받아 볼 수 있습니다.</p>",
-   "date": "2026-12-04"
-  },
-  {
-   "enabled": true,
-   "pinned": false,
-   "cat": "hsk:all",
-   "unit": 0,
-   "topic": "",
-   "part": "links",
-   "type": "link",
-   "instructor": "",
-   "title": "대학별 HSK 요구 기준",
-   "desc": "주요 대학이 요구하는 HSK 급수·점수·쓰기 기준을 한 표로 봅니다.",
-   "meta": "사이트 도구",
-   "url": "modal:hsk#2",
-   "thumb": "",
-   "html": "",
    "date": "2026-12-04"
   }
  ],
@@ -2750,10 +2498,10 @@ window.SITE_CONTENT = {
   },
   {
    "enabled": true,
-   "label": "CSCA·HSK 준비",
+   "label": "CSCA 준비",
    "icon": "fa-pen-alt",
    "link": "page:studyOverlay",
-   "menu": "CSCA·HSK 준비",
+   "menu": "CSCA 준비",
    "highlight": false,
    "badge": ""
   },
@@ -2833,12 +2581,6 @@ window.SITE_CONTENT = {
   },
   {
    "enabled": true,
-   "label": "HSK\n준비\n가이드",
-   "link": "modal:hsk",
-   "color": ""
-  },
-  {
-   "enabled": true,
    "label": "서류준비\n가이드",
    "link": "modal:docs",
    "color": ""
@@ -2857,14 +2599,9 @@ window.SITE_CONTENT = {
    ]
   },
   {
-   "title": "CSCA·HSK 준비",
+   "title": "CSCA 준비",
    "icon": "fa-pen-alt",
    "links": [
-    {
-     "text": "학습센터 전체",
-     "link": "page:studyOverlay",
-     "wide": false
-    },
     {
      "text": "CSCA 강의·자료",
      "link": "page:studyOverlay#csca",
@@ -2878,21 +2615,6 @@ window.SITE_CONTENT = {
     {
      "text": "CSCA 시험 안내·과목 찾기",
      "link": "page:cscaOverlay",
-     "wide": false
-    },
-    {
-     "text": "HSK 강의·자료",
-     "link": "page:studyOverlay#hsk",
-     "wide": false
-    },
-    {
-     "text": "HSK 준비 가이드",
-     "link": "modal:hsk",
-     "wide": false
-    },
-    {
-     "text": "대학별 HSK 기준",
-     "link": "modal:hsk#2",
      "wide": false
     }
    ]

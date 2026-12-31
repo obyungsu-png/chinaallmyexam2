@@ -1,4 +1,4 @@
-/* CSCA·HSK 학습센터 AI 튜터 — Vercel 서버리스 함수 (POST /api/ai)
+/* CSCA 학습센터 AI 튜터 — Vercel 서버리스 함수 (POST /api/ai)
  *
  * - API 키는 Vercel 프로젝트 환경변수 ANTHROPIC_API_KEY 에만 둡니다. 페이지·저장소에는 절대 넣지 않습니다.
  *   (Vercel → 프로젝트 → Settings → Environment Variables 에 등록한 뒤 다시 배포)
@@ -14,7 +14,7 @@ const MAX_CONTEXT = 8000;         // 학습 자료 본문 최대 길이
 const RATE_LIMIT = 30;            // 한 사람(IP)이 10분 동안 보낼 수 있는 질문 수 (서버 인스턴스별 대략치)
 const RATE_WINDOW = 10 * 60 * 1000;
 
-const SYSTEM = `당신은 "중국대학 One Stop 서비스" CSCA·HSK 학습센터의 AI 튜터입니다. 중국 대학 학부 입학을 준비하는 한국 학생을 돕습니다.
+const SYSTEM = `당신은 "중국대학 One Stop 서비스" CSCA 학습센터의 AI 튜터입니다. 중국 대학 학부 입학을 준비하는 한국 학생을 돕습니다.
 
 - 학생이 쓴 언어로 답하세요. 기본은 한국어입니다. 중국어 단어·예문에는 병음과 한국어 뜻을 함께 적으세요.
 - 수학·물리·화학 문제는 한 단계씩 풀고, 마지막에 핵심을 한 줄로 정리하세요. 학생이 답만 원하지 않으면 풀이 과정을 생략하지 마세요.
