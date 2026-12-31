@@ -2342,6 +2342,26 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 .usage-acc-header:hover { background: #fafafa; }
 
 .warning-text { color: #e53935; font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+
+/* 상담 : FAQ 탭 틀 (참고 사이트와 같은 틀) */
+.qa-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 18px; border-bottom: 2px solid #e0e8e7; }
+.qa-tabs button { padding: 12px 18px; margin-bottom: -2px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 15px; font-weight: 700; color: #66757c; cursor: pointer; }
+.qa-tabs button.active { color: #17756c; border-bottom-color: #2db4a8; }
+.qa-count { margin: 0 0 10px; font-size: 13.5px; color: #66757c; }
+.qa-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0; padding: 20px 22px; background: #fff; border: 1px solid #cfe8e5; border-radius: 12px; }
+.qa-ask b { font-size: 16px; color: #222; }
+.qa-ask p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: #66757c; word-break: keep-all; }
+.qa-ask-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.qa-ask .ok-btn { margin-top: 0; }
+.ohs-faqs details { background: #fff; border: 1px solid #e6eeee; border-radius: 10px; margin-bottom: 8px; }
+.ohs-faqs summary { padding: 14px 18px; font-size: 14px; font-weight: 700; color: #333; cursor: pointer; word-break: keep-all; }
+.ohs-faqs p { margin: 0; padding: 0 18px 16px; font-size: 14px; line-height: 1.75; color: #555; word-break: keep-all; }
+.ok-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; background: #2db4a8; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.ok-btn:hover { background: #26a69a; }
+.ok-btn.line { background: #fff; color: #2db4a8; border: 1px solid #2db4a8; }
+.ok-note { font-size: 12px; color: #888; line-height: 1.7; margin-top: 10px; }
+.text-brand { color: #2db4a8; font-weight: 600; }
+@media (max-width: 600px) { .qa-tabs button { padding: 12px 10px; font-size: 14px; } }
 </style>
 
 <div class="info-overlay" id="admOverlay">
@@ -2920,40 +2940,46 @@ function scoreRecalc() {
     <span class="bc-sep">›</span><span class="bc-cur">온라인 유학상담</span>
     <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
   </div>
-  <div class="info-hero" data-cms-block="hero-consultOverlay" data-cms-label="온라인 유학상담 · 페이지 제목"><h1>온라인 유학상담</h1></div>
-  <div class="info-body">
-    <div class="info-filter">
-      <select class="consult-filter-select"><option>제목</option></select>
-      <div class="filter-input-row"><input type="text" placeholder="검색어를 입력해주세요."><button><i class="fas fa-search"></i></button></div>
-      <div style="display:flex;border:1px solid #e0e0e0;border-radius:6px;overflow:hidden;margin-bottom:12px;">
-        <button style="flex:1;padding:10px;border:none;background:#fff;font-size:13px;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;cursor:pointer;">전체</button>
-        <button style="flex:1;padding:10px;border:none;background:#2db4a8;color:#fff;font-size:13px;font-weight:600;font-family:'Noto Sans KR','Noto Sans SC',sans-serif;cursor:pointer;">내가 쓴 글</button>
-      </div>
-      <select class="consult-filter-select"><option>계열</option></select>
-      <div class="consult-filter-chevron">구분 <i class="fas fa-chevron-right"></i></div>
-      <select class="consult-filter-select"><option>처리상태</option></select>
-      <select class="consult-filter-select"><option>공개여부</option></select>
-      <button class="bookmark-btn">상담신청</button>
+  <div class="info-hero" data-cms-block="hero-consultOverlay" data-cms-label="온라인 유학상담 · 페이지 제목">
+    <h1>온라인 유학상담</h1>
+    <div class="hero-sub">자주 묻는 질문에서 먼저 찾아보고, 없으면 AI 튜터에게 바로 물어보세요.</div>
+  </div>
+  <div class="nw-wrap">
+    <div class="consult-stats">
+      <div class="consult-stat"><div class="stat-label">중국 현지 입시</div><div class="stat-value">전문 상담</div></div>
+      <div class="consult-stat"><div class="stat-label">상담 언어</div><div class="stat-value black">한국어·中文</div></div>
+      <div class="consult-stat"><div class="stat-label">상담 분야</div><div class="stat-value">자격·서류·비자</div></div>
+      <div class="consult-stat"><div class="stat-label">상담비용</div><div class="stat-value black">무료</div></div>
     </div>
-    <div class="info-table-area" data-cms-block="consult-body" data-cms-label="온라인 유학상담 · 본문">
-      <div class="consult-stats">
-        <div class="consult-stat"><div class="stat-label">중국 현지 입시</div><div class="stat-value">전문 상담</div></div>
-        <div class="consult-stat"><div class="stat-label">상담 언어</div><div class="stat-value black">한국어·中文</div></div>
-        <div class="consult-stat"><div class="stat-label">상담 분야</div><div class="stat-value">자격·서류·비자</div></div>
-        <div class="consult-stat"><div class="stat-label">상담비용</div><div class="stat-value black">무료</div></div>
+    <div class="consult-banner"><span>중국 대학 입시, 궁금한 점을 AI 튜터에게 바로 물어보세요!</span><a href="#" data-ai-open="1">AI 튜터에게 질문하기 ›</a></div>
+    <div class="qa-tabs" id="qaTabs" role="group" aria-label="상담 화면">
+      <button type="button" class="active" data-qa-tab="0" onclick="setConsultTab(0)">자주 묻는 질문</button>
+      <button type="button" data-qa-tab="1" onclick="setConsultTab(1)">내 질문</button>
+      <button type="button" data-qa-tab="2" onclick="setConsultTab(2)">공개 질문</button>
+    </div>
+    <section id="qaFaq" aria-label="자주 묻는 질문">
+      <div class="uc-toolbar">
+        <div class="uc-filter" id="faqCats" role="group" aria-label="질문 분류"></div>
+        <div class="uc-search">
+          <input type="search" id="faqKeyword" placeholder="질문 검색 (예: CSCA, HSK)" aria-label="자주 묻는 질문 검색" oninput="renderConsultFaq()">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </div>
       </div>
-      <div class="consult-banner"><span>중국 대학 입시 전문가의 유학상담을 받아보세요!</span><a href="#">온라인 유학상담 신청하기 ›</a></div>
-      <div class="warning-text">
-        ※ 원서접수가 몰리는 시기(12월~3월)에는 상담량 증가로 답변이 늦어질 수 있습니다.<br>
-        상담 신청 시 많은 질문을 한 번에 포함하기보다는 나눠 질문할 경우 빠른 답변을 받을 수 있으니 참고하여 작성 부탁 드립니다.
+      <p class="qa-count" id="faqCount" role="status"></p>
+      <div class="ohs-faqs" id="faqList"></div>
+      <div class="qa-ask">
+        <div><b>찾는 답이 없나요?</b><p>AI 튜터에게 바로 물어보거나, 서류·면접 상담 게시판을 확인해 보세요.</p></div>
+        <div class="qa-ask-btns">
+          <button type="button" class="ok-btn" data-ai-open="1">AI 튜터에게 묻기</button>
+          <button type="button" class="ok-btn line" data-link="page:compOverlay">서류·면접 상담</button>
+        </div>
       </div>
-      <div style="font-size:15px;font-weight:700;margin-bottom:20px;">검색결과 0건</div>
+    </section>
+    <section id="qaList" aria-label="질문 목록" hidden>
+      <p class="qa-count"><span id="consultScopeLabel">내 질문</span> <span id="consultCount">0</span>건</p>
       <div class="empty-state"><i class="fas fa-exclamation-circle"></i>작성하신 게시글이 없어요.</div>
-      <hr style="border:none;border-top:1px solid #eee;margin:30px 0;">
-      <div class="usage-accordion">
-        <div class="usage-acc-header">이용안내 <i class="fas fa-chevron-down"></i></div>
-      </div>
-    </div>
+    </section>
+    <p class="ok-note">※ 답변은 참고용이며, 지원자격의 최종 판단은 각 대학 모집요강과 입학처 안내를 기준으로 합니다.<br>원서접수가 몰리는 시기(12월~3월)에는 답변이 늦어질 수 있습니다.</p>
   </div>
 </div>
 
@@ -7828,6 +7854,7 @@ window.addEventListener('popstate', function() {
 function openPage(id) {
   showPage(id);
   if(id==='univOverlay') renderUnivCards();
+  if(id==='consultOverlay') renderConsultFaq();
   if(id==='deptOverlay') renderDeptTable(1);
   if(id==='cscaOverlay') updateCscaFinder();
   if(id==='gradeOverlay') renderScorePage();
@@ -8006,6 +8033,52 @@ function drawPopular(containerId) {
   const unique = [...new Set(list)].slice(0, 8);
   el.innerHTML = unique.map((a, i) => `<li${i < 3 ? ' class="top"' : ''}><a href="#" ${newsArticleAttr(a)}><b>${i + 1}</b><span>${esc(a.title)}</span></a></li>`).join('');
 }
+
+/* ====== 온라인 유학상담 : 자주 묻는 질문 ====== */
+const CONSULT_FAQ_DEFAULT = [
+  { cat: 'CSCA', q: 'CSCA는 어떤 시험인가요?', a: '来华留学本科入学学业水平测试으로, 중국 대학 학부에 입학하려는 외국인 유학생의 학업 능력을 평가하는 표준화 시험입니다. 수학은 모든 지원자가 응시하고, 전문 중국어는 중국어 授课 전공 지원자가, 물리·화학은 이공·농·의학 계열 지원자가 응시합니다.', link: 'page:cscaOverlay', label: 'CSCA 시험 안내 보기' },
+  { cat: 'CSCA', q: 'CSCA는 언제, 몇 번 시행하고 응시료는 얼마인가요?', a: '연 6회(1·3·4·6·11·12월) 시행하며, 응시료는 1과목 450위안, 2과목 이상 700위안입니다. 접수는 시험일 약 한 달 전에 시작됩니다.' },
+  { cat: 'CSCA', q: '2028년부터 모든 지원자가 CSCA를 봐야 하나요?', a: '중국정부장학금(CSC) 지원자는 2026년부터 CSCA가 필수이고, 2028년부터는 모든 학부 지원자로 확대될 예정입니다. 대학별 요구 여부와 과목은 각 대학 모집요강에서 확인하세요.', link: 'page:admOverlay', label: '대학별 CSCA 기준 보기' },
+  { cat: 'HSK', q: 'HSK 몇 급이 있어야 지원할 수 있나요?', a: '명문대는 보통 HSK 5급 180~210점 이상, 일부 학과는 6급을 요구합니다. 대학·학과마다 기준이 달라 대학정보의 HSK 최저 기준을 확인하는 것이 좋습니다.', link: 'page:univOverlay', label: '대학별 HSK 기준 보기' },
+  { cat: 'HSK', q: 'HSK 3.0은 언제부터 적용되나요?', a: '2026년 12월 13일 시험부터 3단계 9급 체계로 바뀌고, 3급부터 말하기 시험이 포함됩니다.' },
+  { cat: '지원 자격', q: '중국 대학 학부 지원 자격은 어떻게 되나요?', a: '고등학교 졸업(예정) 학력과 HSK 등 어학 기준을 갖춰야 하며, 일부 대학은 CSCA 성적을 요구합니다. 국적·거주 요건은 대학마다 달라 모집요강 확인이 필요합니다.' },
+  { cat: '서류·일정', q: '원서 접수 시기와 준비 서류는 무엇인가요?', a: '대부분 12월~3월에 접수하며, 고등학교 성적증명서·졸업증명서·HSK 성적표·여권 사본·자기소개서 등이 필요합니다. 대학별 일정과 서류는 전형정보에서 확인하세요.', link: 'page:admOverlay', label: '전형정보 보기' },
+  { cat: '장학금', q: '중국정부장학금(CSC)은 어떻게 신청하나요?', a: 'CSC 온라인 시스템 또는 대사관·대학 경유로 신청하며, 학부 지원자는 2026년부터 CSCA가 필수입니다. 장학금 종류와 조건은 입시가이드에서 확인하세요.', link: 'page:admGuideOverlay', label: '입시가이드 보기' },
+  { cat: '상담', q: '상담은 어떻게 받을 수 있나요?', a: '자주 묻는 질문에서 답을 찾지 못했다면 AI 튜터에게 바로 물어보거나, 서류·면접 상담 게시판을 확인해 보세요.' }
+];
+function consultFaqs() {
+  const cms = siteList('consultFaqs').filter(x => x && x.q);
+  return cms.length ? cms.map(x => ({ cat: x.cat || '상담', q: x.q, a: x.a || '', link: x.link || '', label: x.label || '' })) : CONSULT_FAQ_DEFAULT;
+}
+let CONSULT_FAQ_CAT = '전체';
+function setConsultTab(i) {
+  document.querySelectorAll('#qaTabs [data-qa-tab]').forEach(b => b.classList.toggle('active', +b.dataset.qaTab === i));
+  const faq = document.getElementById('qaFaq'), list = document.getElementById('qaList');
+  if (faq) faq.hidden = i !== 0;
+  if (list) list.hidden = i === 0;
+  const label = document.getElementById('consultScopeLabel');
+  if (label) label.textContent = i === 1 ? '내 질문' : '공개 질문';
+}
+function renderConsultFaq() {
+  const faqs = consultFaqs();
+  const cats = ['전체', ...new Set(faqs.map(x => x.cat).filter(Boolean))];
+  if (!cats.includes(CONSULT_FAQ_CAT)) CONSULT_FAQ_CAT = '전체';
+  const catsBox = document.getElementById('faqCats');
+  if (catsBox) catsBox.innerHTML = cats.map(c => `<button type="button" class="${c === CONSULT_FAQ_CAT ? 'active' : ''}" data-faq-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  const kw = ((document.getElementById('faqKeyword') || {}).value || '').trim().toLowerCase();
+  const list = faqs.filter(x => (CONSULT_FAQ_CAT === '전체' || x.cat === CONSULT_FAQ_CAT) && (!kw || (x.q + ' ' + x.a).toLowerCase().includes(kw)));
+  const count = document.getElementById('faqCount');
+  if (count) count.textContent = `${list.length}개 질문`;
+  const box = document.getElementById('faqList');
+  if (box) box.innerHTML = list.map((x, i) => {
+    const more = x.link ? ` <a class="text-brand" href="#" data-link="${esc(x.link)}">${esc(x.label || '자세히 보기')}</a>` : '';
+    return `<details${i === 0 ? ' open' : ''}><summary>${esc(x.q)}</summary><p>${esc(x.a)}${more}</p></details>`;
+  }).join('') || '<p class="nw-msg">비슷한 질문이 없습니다. AI 튜터에게 직접 물어보세요.</p>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#faqCats button');
+  if (b) { CONSULT_FAQ_CAT = b.dataset.faqCat; renderConsultFaq(); }
+});
 
 /* 홈 : 대표 기사 + 목록 + 추천 */
 let HOME_NEWS_CAT = 0;
