@@ -96,7 +96,7 @@
   ];
   const WIDGET_LINKS = [
     ['modal:csca', 'CSCA 가이드'], ['modal:csca#4', 'CSCA 가이드 · 내 과목 찾기'], ['modal:guide', '자격요건 가이드'], ['modal:guide#1', '자격요건 가이드 · 국적·거주 계산기'],
-    ['modal:novice', '초보자 가이드'], ['modal:novice#5', '초보자 가이드 · 입학도우미'], ['modal:hsk', 'HSK 준비 가이드'], ['modal:hsk#2', 'HSK 가이드 · 대학별 요구 수준'],
+    ['modal:novice', '초보자 가이드'], ['modal:novice#5', '초보자 가이드 · 입학도우미'],
     ['modal:docs', '서류준비 가이드'], ['modal:menu', '전체메뉴'], ['modal:cms', '콘텐츠 관리(CMS)'],
   ];
   function linkOptions() {
@@ -1033,7 +1033,7 @@
     $('#cmsInlineBar').classList.remove('show');
     document.body.classList.remove('cms-inline');
     if (save) commit(true); else window.setSiteContent(draft.content);
-    ['guideModalOverlay', 'noviceModalOverlay', 'docsModalOverlay', 'hskModalOverlay', 'cscaModalOverlay'].forEach(id => window.closeWidget(id));
+    ['guideModalOverlay', 'noviceModalOverlay', 'docsModalOverlay', 'cscaModalOverlay'].forEach(id => window.closeWidget(id));
     state.section = wasPage ? 'pages' : 'blocks';
     open();
     if (save) toast(n ? `${n}개 영역을 저장했습니다. 게시하기를 눌러야 방문자에게 보입니다.` : '바뀐 내용이 없습니다.');

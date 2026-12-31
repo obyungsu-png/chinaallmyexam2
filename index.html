@@ -4900,7 +4900,7 @@ function renderStudyLanding() {
     const open = studyCourseOpen(c);
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
     const mk = studyCourseMocks(c).length;
-    const meta = open ? [n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '열기' : '준비 중';
+    const meta = open ? [studyDemoOf(c) ? '학습 5종' : '', n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '열기' : '준비 중';
     return `<div class="lc-course${open ? ' open' : ''}" data-course-pick="${esc(c.id)}" tabindex="0" role="button"><span class="lc-course-no">${String(i + 1).padStart(2, '0')}</span><span class="lc-course-body"><span class="lc-course-name">${esc(c.name)}</span>${c.desc ? `<span class="lc-course-sub">${esc(c.desc)}</span>` : ''}</span><span class="lc-course-meta">${esc(meta)}</span><i class="fas fa-arrow-right lc-course-go"></i></div>`;
   }).join('') || '<div class="study-empty">등록된 과목이 없습니다.</div>';
   document.getElementById('studyMocks').innerHTML = mockListHtml(t => (studyCourse(t.cat) || {}).exam === st.exam, `${(STUDY_EXAMS[st.exam] || {}).name || ''} 실전 모의고사`);
@@ -7293,7 +7293,6 @@ function closeDocsGuide() { closeWidget('docsModalOverlay'); }
 .cg-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #eee; }
 .cg-actions-row .cg-btn { margin-top: 0; }
 .csca-modal-finder { max-width: 360px; }
-.hsk-univ-table { margin-top: 4px; }
 .res-calc { margin-top: 20px; border: 2px solid #2db4a8; border-radius: 12px; padding: 18px 20px; background: #fff; }
 .res-calc h3 { font-size: 16px; font-weight: 800; color: #00796b; margin-bottom: 12px; }
 .res-calc h3 span { font-size: 11px; background: #fff3e0; color: #e65100; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
@@ -7309,7 +7308,7 @@ function closeDocsGuide() { closeWidget('docsModalOverlay'); }
 .res-calc-result.no { background: #ffebee; color: #b71c1c; }
 </style>
 <script>
-const WIDGET_IDS = { guide: 'guideModalOverlay', novice: 'noviceModalOverlay', docs: 'docsModalOverlay', hsk: 'hskModalOverlay', csca: 'cscaModalOverlay' };
+const WIDGET_IDS = { guide: 'guideModalOverlay', novice: 'noviceModalOverlay', docs: 'docsModalOverlay', csca: 'cscaModalOverlay' };
 function switchWidgetTab(modalId, idx) {
   const m = document.getElementById(modalId);
   if (!m) return;
@@ -7319,7 +7318,6 @@ function switchWidgetTab(modalId, idx) {
   panes.forEach((pn, k) => pn.classList.toggle('active', k === idx));
   m.scrollTop = 0;
   if (modalId === 'guideModalOverlay' && idx === 1) updateResidenceCalc();
-  if (modalId === 'hskModalOverlay' && idx === 2) renderHskUnivTable();
   if (modalId === 'cscaModalOverlay' && idx === 4) updateCscaFinder('cscaM');
 }
 function openWidget(modalId, tab) {
@@ -7374,122 +7372,7 @@ function updateResidenceCalc() {
   res.innerHTML = `${natMsg}<br>${resMsg}<br><strong>${natV && filled === 4 ? (all ? '요건을 충족하는 것으로 보입니다.' : '요건을 충족하지 못할 수 있습니다.') : '모든 칸을 입력하면 최종 결과가 표시됩니다.'}</strong> <span style="font-size:11px;">※ 참고용 계산이며 최종 판단은 대학 심사와 출입국 기록 기준입니다.</span>`;
 }
 
-/* HSK 가이드 : 대학정보(모집요강)의 어학 기준으로 표 생성 */
-function renderHskUnivTable() {
-  const box = document.getElementById('hskUnivTable');
-  if (!box) return;
-  const rows = univList().filter(u => u.guide && u.guide.lang).map(u =>
-    `<tr><td class="name">${esc(u.ko)}<span class="cn">${esc(u.cn)}</span></td><td class="left">${escBr(u.guide.lang)}</td><td><button class="adm-result-btn" data-link="univ:${esc(u.cn)}">모집요강</button></td></tr>`).join('');
-  box.innerHTML = rows ? `<table class="cg-table"><thead><tr><th>대학</th><th>어학 기준</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
-    : '<div class="empty-state">등록된 어학 기준이 없습니다.</div>';
-}
 </script>
-
-<!-- ===== HSK 준비 가이드 창 ===== -->
-<div class="docs-modal-overlay" id="hskModalOverlay" onclick="if(event.target===this)closeWidget('hskModalOverlay')">
-  <div class="docs-modal-box">
-    <div class="docs-modal-header">
-      HSK 준비 가이드
-      <button class="docs-modal-close" onclick="closeWidget('hskModalOverlay')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="docs-top-tabs">
-      <button class="docs-tab active" data-tab-btn onclick="switchWidgetTab('hskModalOverlay', 0)">HSK 한눈에</button>
-      <button class="docs-tab" data-tab-btn onclick="switchWidgetTab('hskModalOverlay', 1)">HSK 3.0 변화</button>
-      <button class="docs-tab" data-tab-btn onclick="switchWidgetTab('hskModalOverlay', 2)">대학별 요구 수준</button>
-      <button class="docs-tab" data-tab-btn onclick="switchWidgetTab('hskModalOverlay', 3)">일정·접수</button>
-      <button class="docs-tab" data-tab-btn onclick="switchWidgetTab('hskModalOverlay', 4)">준비 전략</button>
-    </div>
-    <div class="docs-section">
-      <div class="w-pane active">
-      <div data-cms-block="hsk-tab-0" data-cms-label="HSK 가이드 · 한눈에">
-        <div class="docs-intro" style="margin:22px 0;">
-          HSK(汉语水平考试)는 중국어 授课 전공에 지원할 때 <strong>사실상 필수</strong>인 중국어 능력시험입니다.
-          대부분 대학이 <strong>HSK 4~6급과 급수별 점수</strong>를 요구하고, 입학에는 보통 <strong>응시일로부터 2년 이내</strong> 성적만 인정합니다.
-          <strong>2026년 12월 13일 시험부터 HSK 3.0</strong>(3단계 9급)으로 바뀌므로, 아래 표는 그 전까지 시행되는 현행 HSK(2.0) 기준입니다.
-        </div>
-        <table class="cg-table">
-          <thead><tr><th>급수</th><th>어휘</th><th>문항 · 시간</th><th>영역</th><th>만점 / 합격</th><th>대학 활용</th></tr></thead>
-          <tbody>
-            <tr><td class="name">1급</td><td>150</td><td>40문항 · 약 40분</td><td>듣기·읽기</td><td>200 / 120</td><td class="left">입문</td></tr>
-            <tr><td class="name">2급</td><td>300</td><td>60문항 · 약 55분</td><td>듣기·읽기</td><td>200 / 120</td><td class="left">입문</td></tr>
-            <tr><td class="name">3급</td><td>600</td><td>80문항 · 약 90분</td><td>듣기·읽기·쓰기</td><td>300 / 180</td><td class="left">예과·어학연수, 일부 중국어 전공</td></tr>
-            <tr><td class="name">4급</td><td>1,200</td><td>100문항 · 약 105분</td><td>듣기·읽기·쓰기</td><td>300 / 180</td><td class="left">중위권 대학 본과 최소 기준 (예: 우한대·난카이대 180점)</td></tr>
-            <tr><td class="name">5급</td><td>2,500</td><td>100문항 · 약 125분</td><td>듣기·읽기·쓰기</td><td>300 / 180</td><td class="left">상위권 대학 기본 (예: 푸단대 210점, 상하이자오퉁대 200점)</td></tr>
-            <tr><td class="name">6급</td><td>5,000+</td><td>101문항 · 약 140분</td><td>듣기·읽기·쓰기</td><td>300 / 180</td><td class="left">최상위·인문 계열 (예: 베이징대 필기 면제 210점, 런민대 인문 180점)</td></tr>
-          </tbody>
-        </table>
-        <div class="cg-note">※ 시간은 응시자 정보 작성 시간을 포함한 대략값입니다. 말하기 시험 HSKK(초급·중급·고급)는 별도 시험이며, 함께 요구하는 대학도 있습니다.</div>
-      </div>
-      </div>
-
-      <div class="w-pane">
-      <div data-cms-block="hsk-tab-1" data-cms-label="HSK 가이드 · HSK 3.0 변화">
-        <div class="docs-section-title"><i class="fas fa-sync-alt"></i> 2026년 12월 13일부터 HSK 3.0</div>
-        <div class="docs-tips">
-          <div class="docs-tip-card"><div class="docs-tip-icon"><i class="fas fa-layer-group"></i></div><div class="docs-tip-title">3단계 9급</div><div class="docs-tip-desc">1~6급 체계가 초급(1~3급)·중급(4~6급)·고급(7~9급)의 9급 체계로 바뀝니다.</div></div>
-          <div class="docs-tip-card"><div class="docs-tip-icon"><i class="fas fa-microphone"></i></div><div class="docs-tip-title">말하기 포함</div><div class="docs-tip-desc">3급부터 말하기가 필수로 들어갑니다. 쓰기·번역 등 실제 의사소통 과제가 늘어납니다.</div></div>
-          <div class="docs-tip-card"><div class="docs-tip-icon"><i class="fas fa-book"></i></div><div class="docs-tip-title">어휘 기준 변경</div><div class="docs-tip-desc">1급 어휘가 300개로 조정되는 등 급수별 어휘 기준이 새로 정해졌고, 7~9급은 한 시험으로 치릅니다.</div></div>
-        </div>
-        <div class="docs-timeline" style="margin-top:20px;">
-          <div class="docs-timeline-item"><div class="docs-timeline-period">2026년 1월 · 9월</div><div class="docs-timeline-title">시범 시험</div><div class="docs-timeline-desc">기존 HSK 2.0과 함께 HSK 3.0 시범 시험을 운영했습니다.</div></div>
-          <div class="docs-timeline-item"><div class="docs-timeline-period">2026년 12월 13일</div><div class="docs-timeline-title">전 세계 정식 시행</div><div class="docs-timeline-desc">이 날 시험부터 HSK 3.0으로 전면 개편됩니다 (HSK 한국사무국 공지).</div></div>
-          <div class="docs-timeline-item"><div class="docs-timeline-period">2027년 입시</div><div class="docs-timeline-title">대학 기준 확인</div><div class="docs-timeline-desc">2027년 모집요강에서 HSK 2.0 성적 인정 여부와 3.0 급수 기준을 확인하세요. 이미 딴 2.0 성적도 보통 응시일로부터 2년 동안 입학에 쓸 수 있습니다.</div></div>
-        </div>
-        <div class="docs-warning"><i class="fas fa-lightbulb"></i><div class="docs-warning-content"><div class="docs-warning-title">2027년 9월 입학이라면</div><div class="docs-warning-text">11월까지는 익숙한 HSK 2.0으로 목표 점수를 확보하고, 12월 이후 응시한다면 말하기가 포함된 HSK 3.0 형식에 맞춰 준비하세요.</div></div></div>
-      </div>
-      </div>
-
-      <div class="w-pane">
-      <div data-cms-block="hsk-tab-2" data-cms-label="HSK 가이드 · 대학별 요구 수준">
-        <div class="docs-section-title"><i class="fas fa-university"></i> 대학별 HSK 요구 수준 <span style="font-size:12px;color:#888;font-weight:500;">2026년 9월 입학 모집요강 기준</span></div>
-        <p style="font-size:13px;color:#555;line-height:1.7;margin-bottom:12px;">대학정보(모집요강)에 등록된 어학 기준을 그대로 보여 줍니다. 급수뿐 아니라 <strong>총점·쓰기 점수</strong> 기준이 따로 있는 대학이 많으니 꼭 함께 확인하세요.</p>
-      </div>
-      <div class="hsk-univ-table" id="hskUnivTable"></div>
-      </div>
-
-      <div class="w-pane">
-      <div data-cms-block="hsk-tab-3" data-cms-label="HSK 가이드 · 일정·접수">
-        <div class="docs-section-title"><i class="fas fa-calendar-alt"></i> 시험 방식과 접수</div>
-        <table class="cg-table">
-          <thead><tr><th>구분</th><th>내용</th></tr></thead>
-          <tbody>
-            <tr><td class="name">시험 방식</td><td class="left"><strong>IBT</strong>(컴퓨터 시험)와 <strong>PBT</strong>(지필 시험). 성적 발표는 IBT가 PBT보다 약 2주 빠릅니다.</td></tr>
-            <tr><td class="name">국내 접수</td><td class="left">HSK 한국사무국(hsk.or.kr) 등 국내 공식 접수처에서 IBT·PBT·HSKK를 접수합니다.</td></tr>
-            <tr><td class="name">접수 마감</td><td class="left">IBT는 시험 약 10일 전, PBT는 약 한 달 전 마감 (회차별 공지 확인)</td></tr>
-            <tr><td class="name">성적 조회</td><td class="left">中文考试服务网(chinesetest.cn)에서 조회하고 성적표를 확인합니다.</td></tr>
-            <tr><td class="name">유효기간</td><td class="left">자격 자체는 계속 유효하지만, 중국 대학 입학에는 보통 <strong>응시일로부터 2년 이내</strong> 성적만 인정</td></tr>
-          </tbody>
-        </table>
-        <div class="docs-section-title" style="margin-top:22px;"><i class="fas fa-flag-checkered"></i> 원서 마감에서 거꾸로 계산하기</div>
-        <div class="docs-timeline">
-          <div class="docs-timeline-item"><div class="docs-timeline-period">원서 마감 3~4개월 전</div><div class="docs-timeline-title">목표 급수 첫 응시</div><div class="docs-timeline-desc">상위권 대학 마감이 2~3월이므로 늦어도 전년 10~11월에 첫 응시하세요.</div></div>
-          <div class="docs-timeline-item"><div class="docs-timeline-period">원서 마감 1~2개월 전</div><div class="docs-timeline-title">재응시로 점수 올리기</div><div class="docs-timeline-desc">점수 기준(예: 5급 200·210점)을 못 넘었다면 IBT로 재응시해 빠르게 성적을 받습니다.</div></div>
-          <div class="docs-timeline-item"><div class="docs-timeline-period">원서 제출</div><div class="docs-timeline-title">성적표 업로드</div><div class="docs-timeline-desc">성적표 PDF를 올리고, 응시일이 2년 이내인지 다시 확인합니다.</div></div>
-        </div>
-      </div>
-      </div>
-
-      <div class="w-pane">
-      <div data-cms-block="hsk-tab-4" data-cms-label="HSK 가이드 · 준비 전략">
-        <div class="docs-section-title"><i class="fas fa-pencil-alt"></i> 영역별 준비 전략</div>
-        <div class="cg-cards">
-          <div class="cg-card"><div class="cg-card-title">어휘</div><div class="cg-card-desc">목표 급수 어휘(4급 1,200 · 5급 2,500 · 6급 5,000+)를 먼저 끝내세요. 한자어 뜻을 아는 한국 학생은 읽기에 유리하지만 성조·병음은 따로 익혀야 합니다.</div></div>
-          <div class="cg-card"><div class="cg-card-title">듣기</div><div class="cg-card-desc">기출 음원을 받아쓰기·섀도잉으로 반복합니다. 5·6급은 긴 대화와 강연이 나오니 메모 습관을 들이세요.</div></div>
-          <div class="cg-card"><div class="cg-card-title">읽기</div><div class="cg-card-desc">시간이 가장 부족한 영역입니다. 실제 시간을 재고 풀며, 모르는 문제는 표시하고 넘어가는 연습을 하세요.</div></div>
-          <div class="cg-card"><div class="cg-card-title">쓰기</div><div class="cg-card-desc">대학이 <strong>쓰기 60점 이상</strong>을 따로 요구하는 경우가 많습니다. 5·6급 작문은 자주 쓰는 문장 틀을 외워 두면 안정적입니다.</div></div>
-          <div class="cg-card"><div class="cg-card-title">말하기 (HSKK · 3.0)</div><div class="cg-card-desc">HSK 3.0은 3급부터 말하기가 포함되고, 대학 면접도 중국어로 진행됩니다. 자기소개·지원동기를 중국어로 말하는 연습을 일찍 시작하세요.</div></div>
-          <div class="cg-card"><div class="cg-card-title">CSCA와 함께</div><div class="cg-card-desc">CSCA 전문 중국어는 HSK 5급 수준입니다. HSK 5급 준비가 CSCA 대비로도 이어지도록 계획을 묶으세요.</div></div>
-        </div>
-      </div>
-      <div class="cg-actions-row">
-        <a class="cg-btn solid" href="https://www.hsk.or.kr" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> HSK 한국사무국</a>
-        <a class="cg-btn" href="https://www.chinesetest.cn" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> 中文考试服务网 (성적 조회)</a>
-        <a class="cg-btn" href="https://www.youtube.com/results?search_query=HSK+시험+준비" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> HSK 준비 영상</a>
-      </div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ===== CSCA 가이드 창 ===== -->
 <div class="docs-modal-overlay" id="cscaModalOverlay" onclick="if(event.target===this)closeWidget('cscaModalOverlay')">
@@ -8251,7 +8134,6 @@ function renderSite() {
   if (document.getElementById('gradeOverlay').classList.contains('open')) { renderScoreUnivs(); scoreRecalc(); }
   if (document.getElementById('studyOverlay').classList.contains('open')) renderStudyPage();
   renderStudyHome();
-  renderHskUnivTable();
   renderScholarFinder();
   updatePreviewBar();
 }
