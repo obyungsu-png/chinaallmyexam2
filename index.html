@@ -3641,44 +3641,49 @@ function scoreRecalc() {
 .lc-exam-tab:hover { background: #e2e8f0; }
 .lc-exam-tab.on { background: #0f172a; color: #fff; }
 .lc-blurb { font-size: 14px; color: #6b7280; margin: 10px 0 16px; }
-/* 과목 찾기 : 4과목 탭 + 과목 안내 보드 (활자 중심, 과목별 포인트 컬러) */
-.lc-board { border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; overflow: hidden; }
-.lc-board-tabs { display: flex; align-items: stretch; padding: 0 22px; border-bottom: 1px solid #eef0f2; overflow-x: auto; scrollbar-width: none; }
-.lc-board-tabs::-webkit-scrollbar { display: none; }
-.lc-board-tab { position: relative; display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 15px 24px 14px; border: 0; background: none; cursor: pointer; font-family: inherit; text-align: left; color: #6b7280; transition: color .18s; }
-.lc-board-tab:first-child { padding-left: 2px; }
-.lc-board-tab + .lc-board-tab::before { content: ''; position: absolute; left: 0; top: 17px; bottom: 17px; width: 1px; background: #eef0f2; }
-.lc-board-tab:hover { color: #111827; }
-.lc-board-tab:focus-visible { outline: 2px solid var(--sa); outline-offset: -4px; border-radius: 8px; }
-.lc-board-tab.on { color: #0f172a; }
-.lc-board-tab.on::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 0; height: 2px; background: var(--sa); }
-.lc-board-tab:first-child.on::after { left: 2px; right: 24px; }
-.lc-board-no { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #b0bec5; font-variant-numeric: tabular-nums; transition: color .18s; }
-.lc-board-tab.on .lc-board-no { color: var(--sa); }
-.lc-board-tab-t { display: flex; flex-direction: column; gap: 1px; }
-.lc-board-tab-t b { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
-.lc-board-tab-t em { font-style: normal; font-size: 11px; letter-spacing: .02em; color: #9ca3af; }
-.lc-board-panel { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 26px; padding: 26px 28px 26px 30px; animation: lcBoardIn .3s cubic-bezier(.22, .8, .3, 1) both; }
-@keyframes lcBoardIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.lc-board-main { min-width: 0; }
-.lc-board-kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--sa); }
-.lc-board-name { font-size: 32px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; line-height: 1.2; margin-top: 7px; }
-.lc-board-scope { font-size: 14px; color: #4b5563; line-height: 1.6; margin-top: 8px; }
-.lc-board-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #eef0f2; }
-.lc-board-meta dt { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: #9ca3af; }
-.lc-board-meta dd { font-size: 14px; font-weight: 700; color: #1f2937; margin-top: 4px; line-height: 1.45; }
-.lc-board-units { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; }
-.lc-board-units-k { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #9ca3af; margin-right: 4px; }
-.lc-board-unit { font-size: 12.5px; color: #475569; background: #f5f6f8; border-radius: 6px; padding: 4px 9px; line-height: 1.4; }
-.lc-board-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
-.lc-board-go { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: var(--sa); color: #fff; padding: 11px 18px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; font-family: inherit; transition: transform .16s, box-shadow .16s, filter .16s; }
-.lc-board-go i { font-size: 12px; transition: transform .16s; }
-.lc-board-go:hover { transform: translateY(-1px); filter: brightness(.94); box-shadow: 0 8px 18px -8px var(--sa); }
+/* 과목 찾기 : 과목 색 탭 + 안내 + 과목 그림 */
+.lc-board { border: 1px solid #dfe4e9; border-radius: 18px; background: #fff; overflow: hidden; }
+.lc-board-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); border-bottom: 1px solid #dfe4e9; }
+.lc-board-tab { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 15px 22px; border: 0; background: #fff; cursor: pointer; font-family: inherit; text-align: left; color: #1f2937; transition: background .18s, color .18s; }
+.lc-board-tab + .lc-board-tab { border-left: 1px solid #dfe4e9; }
+.lc-board-tab:hover { background: var(--ts); }
+.lc-board-tab:focus-visible { outline: 3px solid var(--tc); outline-offset: -5px; }
+.lc-board-tab.on { background: var(--tc); color: #fff; }
+.lc-board-tab.on:focus-visible { outline-color: #fff; }
+.lc-board-tile { flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--ts); color: var(--tc); font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif; font-size: 25px; font-weight: 700; line-height: 1; }
+.lc-board-tab.on .lc-board-tile { background: #fff; }
+.lc-board-tab-t { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lc-board-tab-t b { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.lc-board-tab-t em { font-style: normal; font-size: 13px; color: #6b7280; }
+.lc-board-tab.on em { color: inherit; }
+.lc-board-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36%); min-height: 432px; }
+.lc-board-main { min-width: 0; padding: 34px 36px 32px; display: flex; flex-direction: column; }
+.lc-board-name { font-size: 40px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; line-height: 1.15; }
+.lc-board-scope { font-size: 16px; color: #475569; line-height: 1.6; margin-top: 8px; }
+.lc-board-meta { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 24px; }
+.lc-board-meta dt { font-size: 13px; color: #64748b; }
+.lc-board-meta dd { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 2px; line-height: 1.35; letter-spacing: -0.01em; }
+.lc-board-units { margin-top: 26px; }
+.lc-board-units-k { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 9px; }
+.lc-board-units-l { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-board-unit { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 14px; border: 1px solid #cfd6dd; border-radius: 10px; background: #fff; color: #1f2937; font-family: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.lc-board-unit i { font-size: 11px; color: #94a3b8; transition: transform .15s, color .15s; }
+.lc-board-unit:hover { border-color: var(--sa); background: var(--ss); color: var(--sa); }
+.lc-board-unit:hover i { color: var(--sa); transform: translateX(2px); }
+.lc-board-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
+.lc-board-go { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border: 1px solid var(--sa); border-radius: 10px; background: var(--sa); color: #fff; padding: 11px 22px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; font-family: inherit; transition: filter .16s, background .16s; }
+.lc-board-go.line { background: #fff; color: var(--sa); }
+.lc-board-go i { font-size: 13px; transition: transform .16s; }
+.lc-board-go:hover { filter: brightness(.9); }
+.lc-board-go.line:hover { filter: none; background: var(--ss); }
 .lc-board-go:hover i { transform: translateX(3px); }
-.lc-board-count { font-size: 12.5px; color: #6b7280; }
-.lc-board-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--ss); border-radius: 14px; padding: 16px 10px; min-height: 196px; }
-.lc-board-zh { font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif; font-size: 112px; font-weight: 800; line-height: 1; color: var(--sa); letter-spacing: -0.02em; }
-.lc-board-art-cap { font-size: 10.5px; font-weight: 800; letter-spacing: .18em; color: var(--sa); opacity: .78; }
+.lc-board-go:focus-visible, .lc-board-unit:focus-visible, .lc-guide-row:focus-visible { outline: 3px solid var(--sa, #00838f); outline-offset: 2px; }
+.lc-board-art { position: relative; min-width: 0; background: var(--sa); color: #fff; overflow: hidden; animation: lcArtIn .35s ease-out both; }
+@keyframes lcArtIn { from { opacity: 0; } }
+.lc-board-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lc-board-art svg { overflow: visible; }
+.lc-board-art text { font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif; fill: currentColor; }
+.lc-board-art text.k { fill: #174a32; }
 .lc-guide-row { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 13px 18px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; cursor: pointer; font-family: inherit; text-align: left; transition: border-color .15s, background .15s; }
 .lc-guide-row:hover { border-color: #b2dfdb; background: #fbfefe; }
 .lc-guide-k { flex-shrink: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: #00838f; background: #e6f7f5; border-radius: 6px; padding: 3px 8px; }
@@ -3693,20 +3698,24 @@ function scoreRecalc() {
 #studyMocks:empty { display: none; }
 #studyMocks .mk-list-h { font-size: 20px; margin: 0 0 14px; }
 @media (max-width: 820px) {
-  .lc-board-panel { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px; }
-  .lc-board-art { display: none; }
-  .lc-board-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-  .lc-board-tabs { padding: 0 10px; }
-  .lc-board-tab { padding: 13px 15px 12px; }
-  .lc-board-tab.on::after { left: 15px; right: 15px; }
-  .lc-board-tab:first-child { padding-left: 2px; }
-  .lc-board-tab:first-child.on::after { left: 2px; right: 15px; }
-  .lc-board-name { font-size: 26px; }
+  .lc-board-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .lc-board-art { order: -1; height: 190px; }
+  .lc-board-main { padding: 22px 18px 20px; }
+  .lc-board-name { font-size: 30px; }
+  .lc-board-scope { font-size: 15px; }
+  .lc-board-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; margin-top: 18px; }
+  .lc-board-meta dd { font-size: 17px; }
+  .lc-board-tab { flex-direction: column; justify-content: center; gap: 6px; padding: 12px 4px 11px; text-align: center; }
+  .lc-board-tile { width: 38px; height: 38px; font-size: 21px; }
+  .lc-board-tab-t b { font-size: 14px; }
+  .lc-board-tab-t em { display: none; }
+  .lc-board-unit { min-height: 44px; }
+  .lc-board-go { flex: 1 1 auto; }
   .lc-guide-row { flex-wrap: wrap; }
   .lc-guide-sub { flex-basis: 100%; white-space: normal; order: 5; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lc-board-panel { animation: none; }
+  .lc-board-art { animation: none; }
 }
 .lc-bottom { height: 40px; }
 
@@ -5156,27 +5165,39 @@ function studySubjMeta(c) {
     units: (c.units || []).map(u => u.title).filter(Boolean),
   };
 }
+/* 과목 그림 : 과목 색 바탕에 흰 선 그림 (새 과목은 한자를 크게) */
+const STUDY_ART = {
+  // 포물선 y = x²/2 - 2 와 직선 y = x/2 + 1, 만나는 점 (-2, 0) · (3, 5/2)
+  'csca:math': '<path d="M20 250H344M180 20V390" stroke-width="2"/><path d="M344 250l-11-6v12zM180 14l-6 11h12z" fill="currentColor" stroke="none"/><path d="M100 250Q200 450 300 150Z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M20 10Q180 650 340 10" stroke-width="5"/><path d="M0 300L360 120" stroke-width="3.5"/><circle cx="100" cy="250" r="8" fill="#ffe08a" stroke="none"/><circle cx="300" cy="150" r="8" fill="#ffe08a" stroke="none"/><g stroke="none" font-size="17" font-weight="600"><text x="80" y="240" text-anchor="end">(−2, 0)</text><text x="222" y="146">(3, 5/2)</text><text x="349" y="274" text-anchor="end" font-style="italic">x</text><text x="192" y="32" font-style="italic">y</text></g>',
+  // 글씨 연습 칸에 쓴 语
+  'csca:chn': '<rect x="60" y="75" width="240" height="240" stroke-width="4"/><path d="M60 195H300M180 75V315M60 75L300 315M300 75L60 315" stroke-width="1.5" stroke-dasharray="7 7" opacity=".6"/><g stroke="none" text-anchor="middle"><text x="180" y="272" font-size="212" font-weight="700">语</text><text x="180" y="52" font-size="28" font-weight="600" fill="#ffe08a" style="fill:#ffe08a">yǔ</text><text x="180" y="356" font-size="19" font-weight="600">말, 언어</text></g>',
+  // 빗면 위 물체에 작용하는 세 힘
+  'csca:phys': '<path d="M30 340H335V150Z" fill="currentColor" fill-opacity=".2" stroke-width="4" stroke-linejoin="round"/><path d="M92 340A62 62 0 0 0 83 307" stroke-width="2.5"/><g transform="translate(190 240.3) rotate(-31.9)"><rect x="-44" y="-62" width="88" height="60" rx="3" fill="currentColor" stroke="none"/><path d="M0 -62V-148M44 -31H116" stroke="#ffe08a" stroke-width="5"/><path d="M0 -162l-9 17h18zM130 -31l-17 -9v18z" fill="#ffe08a" stroke="none"/></g><path d="M173.600 214V300" stroke="#ffe08a" stroke-width="5"/><path d="M173.600 316l-9-17h18z" fill="#ffe08a" stroke="none"/><g stroke="none" font-size="22" font-weight="700"><text x="66" y="84" font-style="italic">N</text><text x="284" y="126" font-style="italic">f</text><text x="186" y="314">mg</text><text x="100" y="331" font-size="19">θ</text></g>',
+  // 에탄올 C₂H₅OH 분자 모형
+  'csca:chem': '<g stroke-width="11" stroke-linecap="round" opacity=".7"><path d="M118 215L205 170L272 226M118 215L52 180M118 215L86 288M118 215L146 292M205 170L180 92M205 170L262 110M272 226L324 190"/></g><g stroke="none" text-anchor="middle" font-weight="700"><g fill="currentColor"><circle cx="118" cy="215" r="36"/><circle cx="205" cy="170" r="36"/><circle cx="52" cy="180" r="21"/><circle cx="86" cy="288" r="21"/><circle cx="146" cy="292" r="21"/><circle cx="180" cy="92" r="21"/><circle cx="262" cy="110" r="21"/><circle cx="324" cy="190" r="21"/></g><circle cx="272" cy="226" r="33" fill="#ffe08a"/><g style="--k:#1d5c3d" font-size="25"><text x="118" y="224" class="k">C</text><text x="205" y="179" class="k">C</text><text x="272" y="235" class="k">O</text></g><g font-size="17"><text x="52" y="186" class="k">H</text><text x="86" y="294" class="k">H</text><text x="146" y="298" class="k">H</text><text x="180" y="98" class="k">H</text><text x="262" y="116" class="k">H</text><text x="324" y="196" class="k">H</text></g><text x="180" y="366" font-size="22">C₂H₅OH 에탄올</text></g>',
+};
+function studyArtHtml(c, S) {
+  const pic = STUDY_ART[c.id] || `<text x="180" y="270" text-anchor="middle" font-size="210" font-weight="700" stroke="none">${esc(S.zh)}</text>`;
+  return `<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor"><defs><pattern id="lcGrid" width="40" height="40" patternUnits="userSpaceOnUse" x="20" y="10"><path d="M40 0H0V40" stroke="#fff" stroke-opacity=".13"/></pattern></defs><rect x="-800" y="-400" width="2000" height="1200" fill="url(#lcGrid)" stroke="none"/>${pic}</svg>`;
+}
 function studyBoardHtml(subjects, cur, items) {
-  const idx = subjects.indexOf(cur), info = studySubjMeta(cur), S = info.S;
+  const info = studySubjMeta(cur), S = info.S;
   const open = studyCourseOpen(cur);
   const n = items.filter(x => x.cat === cur.id && !studyIsLink(x)).length;
   const mk = studyCourseMocks(cur).length;
-  const meta = open ? [studyDemoOf(cur) ? '학습 5종' : '', n ? `자료 ${n}개` : '', mk ? `모의고사 ${mk}회` : ''].filter(Boolean).join(' · ') || '열기' : '준비 중';
-  const no = i => String(i + 1).padStart(2, '0');
-  const cells = [['응시 대상', info.audience], ['시험 시간', info.time], info.count ? ['문항 수', info.count] : null, ['언어·계열', info.track]].filter(Boolean);
+    const cells = [['시험 시간', info.time], info.count ? ['문항 수', info.count] : null, ['언어·계열', info.track], ['응시 대상', info.audience], n ? ['학습 자료', `${n}개`] : null].filter(Boolean);
   return `<div class="lc-board" style="--sa:${S.c};--ss:${S.s}">`
     + `<div class="lc-board-tabs" role="tablist" aria-label="과목 선택">${subjects.map((c, i) => {
       const si = studySubjMeta(c).S;
-      return `<button type="button" class="lc-board-tab${c.id === cur.id ? ' on' : ''}" role="tab" aria-selected="${c.id === cur.id}" data-subj-pick="${esc(c.id)}"><span class="lc-board-no">${no(i)}</span><span class="lc-board-tab-t"><b>${esc(c.name)}</b><em>${esc(si.en)}</em></span></button>`;
+      return `<button type="button" class="lc-board-tab${c.id === cur.id ? ' on' : ''}" style="--tc:${si.c};--ts:${si.s}" role="tab" aria-selected="${c.id === cur.id}" tabindex="${c.id === cur.id ? 0 : -1}" data-subj-pick="${esc(c.id)}"><span class="lc-board-tile" aria-hidden="true">${esc(si.zh)}</span><span class="lc-board-tab-t"><b>${esc(c.name)}</b><em>${esc(si.en)}</em></span></button>`;
     }).join('')}</div>`
     + `<div class="lc-board-panel" role="tabpanel"><div class="lc-board-main">`
-    + `<p class="lc-board-kicker">SUBJECT ${no(idx)} · ${esc(String(S.en).toUpperCase())}</p>`
     + `<h3 class="lc-board-name">${esc(cur.name)}</h3>`
     + (info.scope ? `<p class="lc-board-scope">${esc(info.scope)}</p>` : '')
     + `<dl class="lc-board-meta">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
-    + (info.units.length ? `<div class="lc-board-units"><span class="lc-board-units-k">학습 단원</span>${info.units.map(u => `<span class="lc-board-unit">${esc(u)}</span>`).join('')}</div>` : '')
-    + `<div class="lc-board-foot"><button type="button" class="lc-board-go" data-course-pick="${esc(cur.id)}">${esc(cur.name)} 학습 시작하기 <i class="fas fa-arrow-right"></i></button><span class="lc-board-count">${esc(meta)}</span></div>`
-    + `</div><div class="lc-board-art" aria-hidden="true"><span class="lc-board-zh">${esc(S.zh)}</span><span class="lc-board-art-cap">CSCA · ${no(idx)} / ${no(subjects.length - 1)}</span></div>`
+    + (info.units.length ? `<div class="lc-board-units"><p class="lc-board-units-k">${open ? '단원 골라 바로 공부하기' : '학습 단원'}</p><div class="lc-board-units-l">${info.units.map((u, i) => `<button type="button" class="lc-board-unit" data-course-pick="${esc(cur.id)}" data-course-unit="${i + 1}">${esc(u)} <i class="fas fa-chevron-right"></i></button>`).join('')}</div></div>` : '')
+    + `<div class="lc-board-foot"><button type="button" class="lc-board-go" data-course-pick="${esc(cur.id)}">${esc(cur.name)} 학습 시작하기 <i class="fas fa-arrow-right"></i></button>${mk ? `<button type="button" class="lc-board-go line" data-subj-mock="${esc(cur.id)}">모의고사 ${mk}회 풀기</button>` : ''}</div>`
+    + `</div><div class="lc-board-art" aria-hidden="true">${studyArtHtml(cur, S)}</div>`
     + `</div></div>`;
 }
 function renderStudyLanding() {
@@ -5328,8 +5349,8 @@ function openStudy(target) {
   openPage('studyOverlay');
   if (STUDY_EXAMS[target] || target === 'mock') setTimeout(() => scrollToSection(target === 'mock' ? 'studyMocks' : 'studySubjects'), 50);
 }
-function studyOpenCourse(id, part) {
-  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: null, topic: '', ins: '', q: '', diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {}, slFold: false, sideFold: false });
+function studyOpenCourse(id, part, unit) {
+  Object.assign(STUDY_STATE, { view: 'course', course: id, part: part || 'notes', unit: unit || null, topic: '', ins: '', q: '', diff: 'easy', qn: 0, pick: -1, shown: false, res: {}, seen: {}, slFold: false, sideFold: false });
   const c = studyCourse(id);
   if (c) STUDY_STATE.exam = c.exam;
   const s = document.getElementById('studySearch'); if (s) s.value = '';
@@ -5697,7 +5718,7 @@ function studyAiCourseContext() {
 function studyPick(el) {
   // 홈의 다섯 구성 카드 → 과목 찾기 화면으로 이동 (openStudy 가 과목 찾기 위치로 스크롤)
   if (el.dataset.partPick !== undefined) { openStudy('csca'); return; }
-  if (el.dataset.coursePick !== undefined) { studyOpenCourse(el.dataset.coursePick, 'notes'); return; }
+  if (el.dataset.coursePick !== undefined) { studyOpenCourse(el.dataset.coursePick, 'notes', +el.dataset.courseUnit || null); return; }
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#studyViewer [data-link]')) { closeStudyItem(); return; }   // 글 속 링크로 다른 화면을 열면 창을 닫음
@@ -5763,6 +5784,12 @@ document.addEventListener('click', e => {
   if (doc) { studyPickDoc(+doc.dataset.docPick); return; }
   const card = e.target.closest('[data-study]');
   if (card) { openStudyItem(+card.dataset.study); return; }
+  const sm = e.target.closest('[data-subj-mock]');
+  if (sm) {
+    STUDY_STATE.mockSub = sm.dataset.subjMock; renderStudyMocks();
+    document.getElementById('studyMocks').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
   const sp = e.target.closest('[data-subj-pick]');
   if (sp) { STUDY_STATE.subj = sp.dataset.subjPick; renderStudyLanding(); return; }
   const pick = e.target.closest('[data-part-pick], [data-course-pick]');
