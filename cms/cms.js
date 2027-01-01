@@ -311,7 +311,7 @@
         { path: 'test', label: '모의고사', type: 'select', options: () => (draft.content.tests || []).map(t => [t.id, t.title]) },
         { path: 'no', label: '문제 번호', type: 'text', hint: '이 순서대로 나옵니다' },
         { path: 'level', label: '난이도', type: 'select', options: [['easy', '기초'], ['mid', '중급'], ['hard', '실전']] },
-        { path: 'answer', label: '정답', type: 'select', options: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E']] },
+        { path: 'answer', label: '정답', type: 'select', options: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['F', 'F'], ['G', 'G'], ['H', 'H'], ['I', 'I'], ['J', 'J']] },
         { heading: '中文' },
         { path: 'stem', label: '문제 (中文)', type: 'html', rows: 4 },
         { path: 'choices', label: '보기 (中文 · 한 줄에 하나)', type: 'textarea', rows: 5 },
@@ -1137,7 +1137,7 @@
       const where = `모의고사 문제 "${(content.tests || []).find(t => t.id === q.test) ? (content.tests.find(t => t.id === q.test).title) : q.test} ${q.no}번"`;
       if (!testIds.has(q.test)) problems.push(`${where}의 시험을 찾을 수 없습니다.`);
       const n = Math.max(...['choices', 'choicesEn'].map(k => String(q[k] || '').split('\n').filter(x => x.trim()).length));
-      if ('ABCDE'.indexOf(q.answer) >= n) problems.push(`${where}: 정답 ${q.answer} 에 해당하는 보기가 없습니다.`);
+      if ('ABCDEFGHIJ'.indexOf(q.answer) >= n) problems.push(`${where}: 정답 ${q.answer} 에 해당하는 보기가 없습니다.`);
     });
     (content.study || []).forEach(x => { if (x.title && !courseIds.has(x.cat)) problems.push(`학습센터 자료 "${x.title}"의 과목(${x.cat || '없음'})을 찾을 수 없습니다.`); });
     const slugs = new Set();

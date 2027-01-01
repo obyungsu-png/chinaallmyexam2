@@ -3244,7 +3244,7 @@ function scoreRecalc() {
           <div class="cg-card">
             <div class="cg-card-icon"><i class="fas fa-language"></i></div>
             <div class="cg-card-title">전문 중국어</div>
-            <div class="cg-card-desc">난이도는 <strong>HSK 5급(180~230점) 수준</strong>입니다. 지원 계열에 맞춰 문과/이과 중국어 중 하나를 응시하므로, 전공 관련 어휘와 설명문 독해를 집중적으로 준비하세요.</div>
+            <div class="cg-card-desc">난이도는 <strong>HSK 5급(180~230점) 수준</strong>입니다. 지원 계열에 맞춰 문과/이과 중국어 중 하나를 봅니다. 문제는 <strong>한자 · 빈칸 채우기 · 단어 구별 · 지문 빈칸 · 문장 완성 · 독해</strong> 여섯 유형입니다.</div>
           </div>
           <div class="cg-card">
             <div class="cg-card-icon"><i class="fas fa-flask"></i></div>
@@ -3916,6 +3916,12 @@ function scoreRecalc() {
 .sv-body .sv-q details { margin-top: 6px; }
 .sv-body .sv-q summary { cursor: pointer; color: #00838f; font-weight: 700; font-size: 13px; }
 .sv-body .sv-q details p { background: #f0fbfc; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+.sv-body .sv-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 6px; margin: 6px 0 16px; }
+.sv-body .sv-words span { border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.5; color: #4b5563; background: #fff; }
+.sv-body .sv-words b { display: block; font-size: 16px; color: #111827; }
+.sv-body .sv-words i { font-style: normal; font-size: 12px; color: #00838f; margin-right: 6px; }
+.sv-body .sv-words .hit { background: #f0fbfc; border-color: #7ee8f5; }
+.sv-body .sv-words .hit b::after { content: '★'; color: #00a5bb; font-size: 11px; margin-left: 4px; vertical-align: 2px; }
 .sv-body .sv-tip { background: #f5f7fa; border-left: 3px solid #7ee8f5; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #4b5563; }
 .sv-desc { font-size: 13px; color: #607d8b; padding: 14px 22px 0; }
 .sv-desc:empty { display: none; }
@@ -4103,14 +4109,11 @@ function scoreRecalc() {
 .sl-pager button:hover { border-color: #00a5bb; color: #00838f; }
 .sl-pager button:disabled { opacity: 0.35; cursor: default; }
 /* Lectures */
-.sl-ins-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 1px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 6px; margin-bottom: 16px; }
-.sl-ins-switch button { text-align: left; border: 0; background: transparent; border-radius: 8px; padding: 10px 12px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
-.sl-ins-switch button:hover { background: #f9fafb; }
-.sl-ins-switch button b { display: block; font-size: 14px; font-weight: 600; color: #374151; }
-.sl-ins-switch button span { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
-.sl-ins-switch button.on { background: #0f172a; }
-.sl-ins-switch button.on b { color: #fff; }
-.sl-ins-switch button.on span { color: rgba(255,255,255,0.7); }
+/* 강사 고르기 : 제목 오른쪽 한 줄 */
+.sl-ins-switch { display: flex; gap: 16px; flex-shrink: 0; }
+.sl-ins-switch button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 4px 2px; font-size: 14px; font-weight: 600; color: #6b7280; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.sl-ins-switch button:hover { color: #00838f; }
+.sl-ins-switch button.on { color: #00838f; font-weight: 700; border-bottom-color: #00a5bb; }
 .sl-video { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #0f172a, #1b434d); color: #fff; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
 .sl-video > i { font-size: 48px; color: #fff; opacity: 0.6; }
 .sl-video b { font-size: 18px; font-weight: 600; margin-top: 12px; }
@@ -4179,6 +4182,13 @@ function scoreRecalc() {
 .sl-notice i { margin-top: 3px; }
 .sl-past-list { display: flex; flex-direction: column; gap: 8px; }
 .sl-past-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; }
+.sl-past-doc { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+.sl-past-doc > .sl-past-row { border: 0; border-radius: 0; cursor: pointer; list-style: none; }
+.sl-past-doc > summary::-webkit-details-marker { display: none; }
+.sl-past-doc .sl-past-row .sl-pill { display: inline-flex; margin-top: 0; color: inherit; flex-shrink: 0; }
+.sl-past-doc { contain: inline-size; }
+.sl-past-doc .sv-body { border-top: 1px solid #e5e7eb; overflow-x: auto; }
+.sl-past-doc .sv-body td:first-child { white-space: nowrap; }
 .sl-past-row b { display: block; font-size: 14px; font-weight: 800; color: #111827; }
 .sl-past-row span { display: block; font-size: 12px; color: #9ca3af; margin-top: 2px; }
 @media (min-width: 768px) {
@@ -4189,7 +4199,9 @@ function scoreRecalc() {
   #studyCourse.is-ref .lc-units { width: 100%; position: static; }
   #studyCourse.is-ref .lc-main { padding-left: 0; }
   .lc-side-toggle { top: 8px; }
-  .sl-past-cards, .sl-ins-switch { grid-template-columns: 1fr; }
+  .sl-past-cards { grid-template-columns: 1fr; }
+  .sl-head:has(.sl-ins-switch) { flex-direction: column; gap: 6px; }
+  .sv-body .sv-words { grid-template-columns: 1fr 1fr; }
   .sl-head h2 { font-size: 19px; }
 }
 </style>
@@ -4908,7 +4920,10 @@ const STUDY_PAST = {
   },
 };
 const STUDY_PAST_CARDS = {
-  'csca:chn': [['객관식 80문항', '90 min · 100점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
+  'csca:math': [['객관식 48문항', '60 min · 100점'], ['회차별 출제 분석', '2025년 ~ 2026년 11월 · 7회분']],
+  'csca:chn': [['객관식 80문항', '90 min · 100점'], ['회차별 출제 분석', '2025년 12월 ~ 2026년 11월']],
+  'csca:phys': [['객관식 48문항', '60 min · 100점'], ['회차별 출제 분석', '2025년 12월 ~ 2026년 11월 · 5회분']],
+  'csca:chem': [['객관식 48문항', '60 min · 100점'], ['회차별 출제 분석', '2025년 12월 ~ 2026년 11월 · 5회분']],
   'hsk:1-3': [['HSK 3급 기준 · 80문항', '약 90 min · 300점 (1~2급은 200점)'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
   'hsk:4': [['HSK 4급 · 100문항', '약 105 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
   'hsk:5': [['HSK 5급 · 100문항', '약 125 min · 300점'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
@@ -4917,6 +4932,10 @@ const STUDY_PAST_CARDS = {
   'hsk:hskk': [['HSKK 초급', '听后重复 · 听后回答 · 回答问题'], ['단원별 분석', 'Unit 1 관련 문항 · 준비 중']],
 };
 const STUDY_PAST_NOTICE = {
+  'csca:math': 'CSCA는 회차별 기출 문제를 공식 공개하지 않아요. 아래는 회차별 자료 7회분으로 정리한 출제 분석이며, 실제 시험과 다를 수 있어요.',
+  'csca:chn': 'CSCA는 회차별 기출 문제를 공식 공개하지 않아요. 아래는 수험생 복원 자료로 정리한 출제 분석이며, 실제 시험과 다를 수 있어요.',
+  'csca:phys': 'CSCA는 회차별 기출 문제를 공식 공개하지 않아요. 아래는 회차별 자료 5회분으로 정리한 출제 분석이며, 실제 시험과 다를 수 있어요.',
+  'csca:chem': 'CSCA는 회차별 기출 문제를 공식 공개하지 않아요. 아래는 회차별 자료 5회분으로 정리한 출제 분석이며, 실제 시험과 다를 수 있어요.',
   'hsk:3.0': 'HSK 3.0은 2026년 12월 13일 시험부터 적용되고 있어요. 아래에서 공식 사이트를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
   'hsk:hskk': 'HSKK는 말하기 시험이라 기출이 공개되지 않아요. 아래에서 공식 사이트를 열고, Unit 1과 관련된 문항 분석은 준비되는 대로 함께 볼 수 있어요.',
 };
@@ -4974,8 +4993,8 @@ function slLecturesHtml(demo, cmsMode, cmsList, topics, topicIdx, unitNo, p, sub
       + `<div class="sl-terms">${note.terms.map(([t, d]) => `<span class="sl-term"><b>${esc(t)}</b> — ${esc(d)}</span>`).join('')}</div>`
       + `<div class="sl-tip"><i class="fas fa-lightbulb"></i><span><b>Exam tip.</b> ${esc(note.tip)}</span></div></article>`
     : (x && x.desc ? `<article class="sl-card sl-lec-outline"><p class="sl-sum">${esc(x.desc)}</p></article>` : '');
-  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>`
-    + `<div class="sl-ins-switch">${['a', 'b'].map(k => { const i = studyInstructor(k); return `<button class="${k === ins ? 'on' : ''}" data-ins-pick="${k}"><b>${esc(i.label)}</b><span>${esc(i.language)} · ${esc(i.desc)}</span></button>`; }).join('')}</div>`
+  return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2>`
+    + `<div class="sl-ins-switch">${['a', 'b'].map(k => `<button class="${k === ins ? 'on' : ''}" aria-pressed="${k === ins}" data-ins-pick="${k}">${esc(studyInstructor(k).label)}</button>`).join('')}</div></div>`
     + `<div class="sl-video">${v && v.embed ? `<iframe src="${esc(v.embed)}" title="${esc(videoTitle)}" allowfullscreen></iframe>` : v && v.file ? `<video src="${esc(v.file)}" controls></video>` : `<i class="fas fa-video"></i><b>${esc(videoTitle)}</b><span>${esc(insInfo.label)} · 영상 준비 중</span>`}</div>`
     + `<div class="sl-lec-meta"><div><small>Topic ${unitNo}.${topicIdx + 1} · ${esc(insInfo.label)}</small><b>${esc(videoTitle)}</b></div>${slDoneBtn(key, ['다 봤어요', '봤어요'], seen)}</div>`
     + outline;
@@ -5031,12 +5050,12 @@ function slPastHtml(c, cmsMode, cmsList, unitNo, unit, p, subject) {
   const notice = STUDY_PAST_NOTICE[c.id] || base.notice;
   const title = `Unit ${unitNo}: ${unit.title}`;
   const rows = cmsMode
-    ? cmsList.map(x => ({ title: x.title, sub: x.desc || `Unit ${unitNo} 관련 문항 분석 준비 중`, url: x.url || '' }))
+    ? cmsList.map(x => ({ title: x.title, sub: x.desc || `Unit ${unitNo} 관련 문항 분석 준비 중`, url: x.url || '', html: x.html || '' }))
     : base.rows.map(r => ({ title: `${r} ${subject}`, sub: `Unit ${unitNo} 관련 문항 분석 준비 중`, url: base.official }));
   return `<div class="sl-head"><h2>${esc(title)} <span class="sl-head-sub">(${esc(subject)}): ${esc(p.title)}</span></h2></div>`
     + `<div class="sl-past-cards">${cards.map(([t, m]) => `<div class="sl-past-card"><b>${esc(t)}</b><span>${esc(m)}</span></div>`).join('')}</div>`
     + `<div class="sl-notice"><i class="fas fa-circle-info"></i><span>${esc(notice)}</span></div>`
-    + `<div class="sl-past-list">${rows.map(r => `<div class="sl-past-row"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div>${r.url ? `<a class="sl-pill" href="${esc(r.url)}" target="_blank" rel="noopener">공식 문제 <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">분석 준비 중</button>'}</div>`).join('')}</div>`;
+    + `<div class="sl-past-list">${rows.map(r => r.html ? `<details class="sl-past-doc"><summary class="sl-past-row"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div><span class="sl-pill">분석 보기 <i class="fas fa-chevron-down"></i></span></summary><div class="sv-body">${r.html}</div></details>` : `<div class="sl-past-row"><div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div>${r.url ? `<a class="sl-pill" href="${esc(r.url)}" target="_blank" rel="noopener">공식 문제 <i class="fas fa-arrow-up-right-from-square"></i></a>` : '<button class="sl-pill" data-pdf-pick="">분석 준비 중</button>'}</div>`).join('')}</div>`;
 }
 function renderStudySection() {
   const st = STUDY_STATE, c = studyCourse(st.course);
@@ -5046,7 +5065,8 @@ function renderStudySection() {
   const unit = units[unitNo - 1] || { n: unitNo, title: c.name, topics: [] };
   const part = st.part, p = studyPart(part), subject = studyCourseLabel(c);
   const all = studyItems().filter(x => x.cat === c.id && !studyIsLink(x) && (!studyHasLangs(c) || studyLangOk(x)));
-  const cmsAll = all.filter(x => studyPartOf(x) === part);
+  // 지금 단원의 자료만 (단원이 없는 자료는 모든 단원에, 회차 분석은 단원과 상관없이 모두)
+  const cmsAll = all.filter(x => studyPartOf(x) === part && (part === 'past' || !studyUnitOf(x) || studyUnitOf(x) === unitNo));
   const cmsMode = cmsAll.length > 0;
   // 주제 목록 : CMS 자료가 있으면 그 자료의 주제, 없으면 단원(또는 예시)의 주제
   let topics = [];
@@ -5073,7 +5093,7 @@ function renderStudySection() {
   const unitWord = { notes: 'Key Notes', lecture: 'Videos', class: 'Files', questions: 'Questions', past: 'Analyses' }[part] || p.title;
   let side = `<div class="sl-side-title">${esc(p.title)}</div>`;
   if (units.length) {
-    side += `<div class="sl-side-unit open${st.slFold ? ' folded' : ''}"><div class="sl-side-unit-head" data-fold-toggle role="button" tabindex="0" aria-expanded="${!st.slFold}" title="${st.slFold ? '펼치기' : '접기'}"><div><b><span class="sl-unit-no">Unit ${unitNo}.</span> ${esc(unit.title)}</b><span>${topics.length} Topics · ${studyPartCount(c, part)} ${unitWord}</span></div><i class="fas ${st.slFold ? 'fa-chevron-down' : 'fa-chevron-up'}"></i></div>`
+    side += `<div class="sl-side-unit open${st.slFold ? ' folded' : ''}"><div class="sl-side-unit-head" data-fold-toggle role="button" tabindex="0" aria-expanded="${!st.slFold}" title="${st.slFold ? '펼치기' : '접기'}"><div><b><span class="sl-unit-no">Unit ${unitNo}.</span> ${esc(unit.title)}</b><span>${topics.length} Topics · ${cmsMode ? cmsAll.length : studyPartCount(c, part)} ${unitWord}</span></div><i class="fas ${st.slFold ? 'fa-chevron-down' : 'fa-chevron-up'}"></i></div>`
       + (st.slFold ? '' : '<div class="sl-side-topics">'
       + (topicAll ? `<div class="sl-side-topic${topicIdx < 0 ? ' on' : ''}" data-topic-pick=""><span class="sl-dot"></span>All topics</div>` : '')
       + topics.map((t, i) => `<div class="sl-side-topic${topicIdx === i ? ' on' : ''}" data-topic-pick="${esc(t)}"><span class="sl-dot"></span>${unitNo}.${i + 1} ${esc(t)}</div>`).join('')
@@ -5838,6 +5858,11 @@ document.addEventListener('keydown', e => {
 .mk-flag.on { border-color: #ffb300; background: #fff8e1; color: #8d6e00; font-weight: 700; }
 .mk-stem { font-size: 17px; line-height: 1.8; color: #111827; margin: 16px 0 18px; }
 .mk-stem img { max-width: 100%; border-radius: 8px; }
+/* 여러 문항이 함께 쓰는 지문 */
+.mk-pass { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 15px; line-height: 1.9; }
+.mk-pass b { color: #00838f; padding: 0 3px; }
+.mk-pass mark { background: #b2ebf2; color: #006064; font-weight: 800; border-radius: 4px; padding: 1px 6px; }
+.mk-rev-stem .mk-pass { font-size: 13px; line-height: 1.7; max-height: 130px; overflow-y: auto; }
 .mk-choices { display: flex; flex-direction: column; gap: 10px; }
 .mk-choice { display: flex; align-items: flex-start; gap: 12px; text-align: left; border: 2px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.6; color: #1f2937; cursor: pointer; font-family: inherit; }
 .mk-choice:hover { border-color: #80deea; }
@@ -5920,7 +5945,7 @@ document.addEventListener('keydown', e => {
    시험 목록은 SITE.tests, 문항은 SITE.questions (메뉴편집 → CSCA 학습센터 → 모의고사 · 모의고사 문제).
    문항마다 中文 · English 문제와 보기를 함께 넣으면 학생이 시험 언어를 골라 풉니다. 기록은 이 브라우저에만 저장됩니다. */
 const MOCK_KEY = 'mock.records.v1';
-const MOCK_LETTERS = 'ABCDE';
+const MOCK_LETTERS = 'ABCDEFGHIJ';
 const MOCK_LEVELS = { easy: ['기초', ''], mid: ['중급', 'mid'], hard: ['실전', 'hard'] };
 const MOCK = { test: null, qs: [], lang: 'zh', i: 0, ans: {}, flag: {}, mode: 'exam', view: 'intro', start: 0, used: 0, timer: 0, result: null };
 
@@ -5933,7 +5958,7 @@ const MOCK_LANG_LABEL = { zh: '中文', en: 'English' };
 const mockStem = (q, lang) => (lang === 'en' && q.stemEn ? q.stemEn : q.stem) || q.stemEn || '';
 function mockChoices(q, lang) {
   const raw = (lang === 'en' && q.choicesEn ? q.choicesEn : q.choices) || q.choicesEn || '';
-  return String(raw).split('\n').map(s => s.trim()).filter(Boolean).map(s => s.replace(/^[A-Ea-e]\s*[.)、．:：]\s*/, '')).slice(0, 5);
+  return String(raw).split('\n').map(s => s.trim()).filter(Boolean).map(s => s.replace(/^[A-Ja-j]\s*[.)、．:：]\s*/, '')).slice(0, 10);
 }
 const mockText = html => { const d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
 const mockFmt = s => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
@@ -6037,7 +6062,7 @@ function mockIntroHtml() {
     + `<div class="mk-actions"><button class="mk-btn solid" data-mock-start="exam"${qs.length ? '' : ' disabled'}><i class="fas fa-play"></i> 시험 시작</button>`
     + `<button class="mk-btn" data-mock-start="practice"${qs.length ? '' : ' disabled'}>연습 모드 (시간 제한 없이 바로 채점)</button></div>`
     + (recs.length ? `<div class="mk-h">최근 기록</div><div class="mk-recs">${recs.map(r => `<div><b>${r.score}점</b><span>${r.right}/${r.total}문항</span><span>${mockFmt(r.secs)}</span><span>${MOCK_LANG_LABEL[r.lang] || ''}</span><span>${r.mode === 'practice' ? '연습' : '시험'}</span><span style="margin-left:auto;color:#9ca3af;">${esc(r.date)}</span></div>`).join('')}</div>` : '')
-    + `<div class="mk-note">시간이 끝나면 자동으로 제출됩니다. 문제를 풀다가 다른 언어로 바꿔 볼 수 있고, 키보드 1~5(또는 A~E)로 답을, ← → 로 문제를 옮길 수 있습니다. 기록은 이 브라우저에만 저장됩니다.</div></div>`;
+    + `<div class="mk-note">시간이 끝나면 자동으로 제출됩니다. 문제를 풀다가 다른 언어로 바꿔 볼 수 있고, 키보드 숫자(또는 알파벳)로 답을, ← → 로 문제를 옮길 수 있습니다. 기록은 이 브라우저에만 저장됩니다.</div></div>`;
 }
 function mockLevelHtml(q) {
   const lv = MOCK_LEVELS[q.level];
@@ -6149,7 +6174,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input, textarea, #aiPanel')) return;
   if (e.key === 'Escape') { closeMock(); return; }
   if (MOCK.view !== 'exam') { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-mock-open]')) openMock(e.target.dataset.mockOpen); return; }
-  const k = '12345'.indexOf(e.key) >= 0 ? '12345'.indexOf(e.key) : MOCK_LETTERS.indexOf(e.key.toUpperCase());
+  const k = '1234567890'.indexOf(e.key) >= 0 ? '1234567890'.indexOf(e.key) : MOCK_LETTERS.indexOf(e.key.toUpperCase());
   if (k >= 0 && k < mockChoices(MOCK.qs[MOCK.i], MOCK.lang).length && !(MOCK.mode === 'practice' && MOCK.ans[MOCK.i] !== undefined)) { MOCK.ans[MOCK.i] = k; renderMock(); }
   else if (e.key === 'ArrowRight' && MOCK.i < MOCK.qs.length - 1) { MOCK.i++; renderMock(); }
   else if (e.key === 'ArrowLeft' && MOCK.i > 0) { MOCK.i--; renderMock(); }
@@ -7992,7 +8017,7 @@ document.write('<script src="data/content.js?v=' + Math.floor(Date.now() / 60000
 /* ====== 사이트 콘텐츠 : data/content.js (CMS 임시저장본이 있으면 미리보기로 표시) ====== */
 const CMS_DRAFT_KEY = 'cms.draft.v1';
 const CMS_PREVIEW_KEY = 'cms.preview';
-const CMS_ASSET_VERSION = '20261229';
+const CMS_ASSET_VERSION = '20270101';
 
 function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
