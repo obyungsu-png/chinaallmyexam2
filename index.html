@@ -5851,16 +5851,27 @@ document.addEventListener('keydown', e => {
 .mk-close { background: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 16px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .mk-body { flex: 1; overflow-y: auto; }
 /* 시작 화면 */
-.mk-intro { max-width: 640px; margin: 0 auto; padding: 34px 24px; }
-.mk-intro h2 { font-size: 24px; font-weight: 800; color: #111827; }
-.mk-intro p { font-size: 14px; color: #6b7280; margin-top: 6px; line-height: 1.7; }
-.mk-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
-.mk-facts div { background: #f0fdff; border-radius: 12px; padding: 12px 14px; font-size: 12px; color: #6b7280; }
-.mk-facts b { display: block; font-size: 20px; color: #006d7a; margin-top: 2px; }
-.mk-pick { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 18px; }
-.mk-pick label { display: flex; align-items: center; gap: 8px; border: 2px solid #e5e7eb; border-radius: 12px; padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 700; color: #374151; }
-.mk-pick label.on { border-color: #00a5bb; background: #f0fdff; color: #006d7a; }
-.mk-pick input { accent-color: #00a5bb; }
+.mk-intro { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
+.mk-intro h2 { font-size: 28px; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.3; }
+.mk-intro p { font-size: 15px; color: #4b5563; margin-top: 8px; line-height: 1.7; }
+/* 시험 정보 : 시험지 머리의 표처럼 한 줄에 하나씩 */
+.mk-facts { margin: 26px 0 0; border-top: 2px solid #1f2937; }
+.mk-facts > div { display: flex; align-items: center; gap: 16px; min-height: 54px; padding: 8px 2px; border-bottom: 1px solid #dfe4e9; }
+.mk-facts dt { width: 120px; flex-shrink: 0; font-size: 15px; color: #4b5563; }
+.mk-facts dd { min-width: 0; font-size: 17px; font-weight: 700; color: #111827; }
+.mk-facts dd small { font-size: 14px; font-weight: 400; color: #64748b; margin-left: 6px; }
+/* 시험 언어 : 나란히 붙은 두 칸에서 고름 (라디오는 눈에만 안 보이고 키보드로 고를 수 있음) */
+.mk-pick { display: inline-flex; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; }
+.mk-pick label { position: relative; display: grid; place-items: center; min-width: 104px; min-height: 42px; padding: 6px 18px; cursor: pointer; font-size: 16px; font-weight: 600; color: #374151; background: #fff; }
+.mk-pick label + label { border-left: 1px solid #94a3b8; }
+.mk-pick label:hover { background: #f1f5f9; }
+.mk-pick label.on { background: #00838f; color: #fff; }
+.mk-pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.mk-pick label:has(input:focus-visible) { outline: 2px solid #111827; outline-offset: -4px; }
+.mk-pick label.on:has(input:focus-visible) { outline-color: #fff; }
+.mk-intro .mk-btn { border-radius: 6px; border-color: #00838f; min-height: 48px; padding: 10px 24px; font-size: 16px; justify-content: center; }
+.mk-intro .mk-btn.solid { background: #00838f; }
+.mk-intro .mk-btn.solid:hover { background: #006d7a; }
 .mk-h { font-size: 13px; font-weight: 800; color: #374151; margin-top: 18px; }
 .mk-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
 .mk-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #00a5bb; background: #fff; color: #00838f; border-radius: 22px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -5871,7 +5882,7 @@ document.addEventListener('keydown', e => {
 .mk-recs { margin-top: 8px; font-size: 13px; color: #4b5563; }
 .mk-recs div { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
 .mk-recs b { color: #006d7a; min-width: 48px; }
-.mk-note { font-size: 12px; color: #9ca3af; margin-top: 16px; line-height: 1.6; }
+.mk-note { font-size: 13px; color: #64748b; margin-top: 16px; line-height: 1.6; }
 /* 시험 화면 */
 .mk-exam { display: flex; height: 100%; padding-right: 68px; }
 @media (max-width: 1000px) { .mk-exam { padding-right: 0; } }
@@ -5951,7 +5962,12 @@ document.addEventListener('keydown', e => {
   .mk-exam { flex-direction: column; }
   .mk-side { width: auto; border-left: 0; border-top: 1px solid #eef2f6; }
   .mk-grid { grid-template-columns: repeat(10, 1fr); }
-  .mk-facts { grid-template-columns: 1fr 1fr; }
+  .mk-intro { padding: 24px 18px; }
+  .mk-intro h2 { font-size: 23px; }
+  .mk-facts dt { width: 84px; }
+  .mk-facts dd small { display: block; margin: 2px 0 0; }
+  .mk-intro .mk-btn { flex: 1 1 100%; }
+  .mk-recs div { flex-wrap: wrap; }
 }
 </style>
 
@@ -5960,8 +5976,11 @@ document.addEventListener('keydown', e => {
 html:has(#mockOverlay.open), html:has(#mockOverlay.open) body, html:has(#mockOverlay.open) #studyOverlay { overflow: hidden; }
 /* 시험 중에는 해설 · 분석 · AI 튜터를 감추고 펜(연습용 메모판)만 남김 */
 body.mk-testing #aiFab, body.mk-testing [data-study-tool="exp"], body.mk-testing [data-study-tool="ana"] { display: none !important; }
-body.mk-testing #studyTools { bottom: 84px; }
-body.mk-testing:not(:has(.mk-exam)) #studyTools, body:has(.mk-exam.sheet) #studyTools, body:has(#mkAsk) #studyTools { display: none; }
+body:has(#mockOverlay.open) #studyTools { bottom: 84px; }
+/* 단어는 연습 모드에서, AI 튜터는 연습 모드와 채점 결과에서만 (실전 시험에는 둘 다 없음) */
+.st-mock { display: none; }
+body.mk-practice .st-mock, body.mk-done [data-study-tool="ai"] { display: flex; }
+body.mk-testing:not(:has(.mk-exam)) #studyTools, body:has(.mk-exam.sheet) #studyTools, body:has(#mkAsk) #studyTools, body:has(#mockOverlay.open .mk-intro) #studyTools { display: none; }
 .mk-box.testing .mk-head { background: #1f3b57; padding: 9px 18px; }
 .mk-box.testing .mk-sub { color: #b9cbdc; font-weight: 600; }
 .mk-box.testing .mk-head h3 { font-size: 15px; font-weight: 700; }
@@ -6043,7 +6062,7 @@ body.mk-testing:not(:has(.mk-exam)) #studyTools, body:has(.mk-exam.sheet) #study
 .mk-ask p { font-size: 14px; line-height: 1.7; color: #44566a; margin-bottom: 8px; }
 .mk-ask .mk-actions { justify-content: flex-end; margin-top: 18px; }
 
-@media (min-width: 901px) { body.mk-testing .mk-q { margin-right: 84px; } .mk-box:not(.testing) .mk-q { margin-right: 84px; } }
+@media (min-width: 901px) { .mk-exam .mk-q { margin-right: 84px; } }
 @media (max-width: 900px) {
   .mk-head { flex-wrap: wrap; gap: 6px 10px; }
   .mk-box.testing .mk-head { padding: 8px 12px; }
@@ -6064,7 +6083,11 @@ body.mk-testing:not(:has(.mk-exam)) #studyTools, body:has(.mk-exam.sheet) #study
   .mk-exam .mk-choice { min-height: 46px; padding: 9px 8px; }
   .mk-nav { background: #fff; border-top: 1px solid #d5dce4; gap: 8px; padding: 9px 12px; }
   .mk-nav .mk-btn, .mk-exam .mk-btn.mk-sheet { display: inline-flex; flex: 1; min-width: 0; padding: 11px 6px; white-space: nowrap; }
-  body.mk-testing #studyTools { bottom: 74px; }
+  /* 도구는 아래 이동 단추 바로 위에 가로로 */
+  body:has(#mockOverlay.open .mk-exam) #studyTools { bottom: 72px; right: 10px; flex-direction: row; gap: 6px; }
+  body:has(#mockOverlay.open .mk-exam) #penBar { right: auto; left: 0; bottom: calc(100% + 8px); }
+  body.mk-testing:has(.mk-exam) #penBar { left: auto; right: 0; }
+  .mk-exam .mk-qbody { padding-bottom: 84px; }
   .mk-count b { font-size: 76px; }
 }
 </style>
@@ -6194,6 +6217,8 @@ function mockTesting() {
   const on = MOCK.view === 'exam' || MOCK.view === 'count' || MOCK.view === 'rules';
   document.querySelector('#mockOverlay .mk-box').classList.toggle('testing', on);
   document.body.classList.toggle('mk-testing', on && MOCK.mode === 'exam');
+  document.body.classList.toggle('mk-practice', MOCK.view === 'exam' && MOCK.mode === 'practice');
+  document.body.classList.toggle('mk-done', MOCK.view === 'result');
 }
 /* 브라우저 확인 창은 전체 화면을 풀어 버리므로 화면 안에서 묻는다 */
 let mockAskOk = null;
@@ -6288,12 +6313,13 @@ function mockIntroHtml() {
   const t = MOCK.test, qs = mockQuestions(t.id), langs = mockLangs(t);
   const recs = (mockRecords()[t.id] || []).slice(0, 5);
   return `<div class="mk-intro"><h2>${esc(t.title)}</h2>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}`
-    + `<div class="mk-facts"><div>문항 수<b>${qs.length}</b></div><div>제한 시간<b>${Number(t.minutes) || '-'}분</b></div><div>최고 점수<b>${mockBest(t.id) >= 0 ? mockBest(t.id) + '점' : '-'}</b></div></div>`
-    + (langs.length > 1 ? `<div class="mk-h">시험 언어</div><div class="mk-pick">${langs.map(l => `<label class="${MOCK.lang === l ? 'on' : ''}"><input type="radio" name="mkLang" value="${l}" data-mock-lang="${l}"${MOCK.lang === l ? ' checked' : ''}> ${MOCK_LANG_LABEL[l]}</label>`).join('')}</div>` : '')
-    + `<div class="mk-actions"><button class="mk-btn solid" data-mock-start="exam"${qs.length ? '' : ' disabled'}><i class="fas fa-play"></i> 시험 시작</button>`
-    + `<button class="mk-btn" data-mock-start="practice"${qs.length ? '' : ' disabled'}>연습 모드 (시간 제한 없이 바로 채점)</button></div>`
+    + `<dl class="mk-facts"><div><dt>문항 수</dt><dd>${qs.length}문항</dd></div><div><dt>제한 시간</dt><dd>${Number(t.minutes) ? Number(t.minutes) + '분' : '없음'}</dd></div>`
+    + `<div><dt>최고 점수</dt><dd>${mockBest(t.id) >= 0 ? mockBest(t.id) + '점' : '<small style="margin-left:0">아직 기록이 없습니다</small>'}</dd></div>`
+    + `<div><dt>시험 언어</dt><dd>${langs.length > 1 ? `<div class="mk-pick" role="radiogroup" aria-label="시험 언어">${langs.map(l => `<label lang="${l}" class="${MOCK.lang === l ? 'on' : ''}"><input type="radio" name="mkLang" value="${l}" data-mock-lang="${l}"${MOCK.lang === l ? ' checked' : ''}>${MOCK_LANG_LABEL[l]}</label>`).join('')}</div>` : MOCK_LANG_LABEL[langs[0]]}</dd></div></dl>`
+    + `<div class="mk-actions"><button class="mk-btn solid" data-mock-start="exam"${qs.length ? '' : ' disabled'}>시험 시작</button>`
+    + `<button class="mk-btn" data-mock-start="practice"${qs.length ? '' : ' disabled'}>연습 모드</button></div><p style="font-size:14px;">연습 모드는 시간 제한이 없고, 답을 고르면 바로 채점됩니다.</p>`
     + (recs.length ? `<div class="mk-h">최근 기록</div><div class="mk-recs">${recs.map(r => `<div><b>${r.score}점</b><span>${r.right}/${r.total}문항</span><span>${mockFmt(r.secs)}</span><span>${MOCK_LANG_LABEL[r.lang] || ''}</span><span>${r.mode === 'practice' ? '연습' : '시험'}</span><span style="margin-left:auto;color:#9ca3af;">${esc(r.date)}</span></div>`).join('')}</div>` : '')
-    + `<div class="mk-note">시간이 끝나면 자동으로 제출됩니다. 문제를 풀다가 다른 언어로 바꿔 볼 수 있고, 키보드 숫자(또는 알파벳)로 답을, ← → 로 문제를 옮길 수 있습니다. 기록은 이 브라우저에만 저장됩니다.</div></div>`;
+    + `<div class="mk-note">시간이 끝나면 자동으로 제출됩니다. ${langs.length > 1 ? '문제를 풀다가 다른 언어로 바꿔 볼 수 있습니다. ' : ''}키보드 숫자(또는 알파벳)로 답을, ← → 로 문제를 옮길 수 있습니다. 기록은 이 브라우저에만 저장됩니다.</div></div>`;
 }
 function mockLevelHtml(q) {
   const lv = MOCK_LEVELS[q.level];
@@ -6407,7 +6433,7 @@ document.addEventListener('click', e => {
   else if (d.mockBack) { MOCK.view = 'intro'; renderMock(); }
   else if (d.mockCount) { if (document.getElementById('mkAgree').checked) mockCountdown(); }
   else if (d.mockSheet) document.querySelector('#mkBody .mk-exam').classList.toggle('sheet');
-  else if (d.mockLang) { MOCK.lang = d.mockLang; renderMock(); }
+  else if (d.mockLang) { MOCK.lang = d.mockLang; renderMock(); const r = document.querySelector('.mk-pick input:checked'); if (r) r.focus(); }
   else if (d.mockStart) mockBegin(d.mockStart);
   else if (d.mockAns !== undefined) {
     if (MOCK.mode === 'practice' && MOCK.ans[MOCK.i] !== undefined) return;
@@ -9488,6 +9514,15 @@ body.pen-on #penCanvas { display: block; }
 .stp-order li.on { background: #e0f7fa; border-color: #b2ebf2; color: #006d7a; font-weight: 700; }
 .stp-order li i { width: 16px; text-align: center; color: #94a3b8; }
 .stp-order li.on i { color: #00838f; }
+.stp-words { list-style: none; margin: 0; padding: 0; }
+.stp-words li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.5fr) 44px; align-items: center; gap: 10px; min-height: 46px; padding: 5px 0; border-bottom: 1px solid #e8ecf0; }
+.stp-words li:last-child { border-bottom: 0; }
+.stp-words b { font-size: 17px; font-weight: 700; color: #0f172a; }
+.stp-words li > i { font-style: normal; font-size: 14px; color: #00737e; }
+.stp-words li > span { font-size: 15px; color: #334155; }
+.stp-words button { width: 44px; height: 40px; border: 0; background: none; color: #64748b; font-size: 15px; cursor: pointer; border-radius: 6px; }
+.stp-words button:hover { background: #eef3f6; color: #00838f; }
+.stp-word-note { margin: 0 0 8px; font-size: 14px; color: #64748b; }
 .stp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid #f1f5f9; }
 .stp-foot:empty { display: none; }
 @media (max-width: 640px) { .stp-stats { grid-template-columns: repeat(2, 1fr); } }
@@ -9501,6 +9536,8 @@ body.pen-on #penCanvas { display: block; }
     pen: svg('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>'),
     exp: svg('<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>'),
     ana: svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+    word: svg('<path d="M12 6.5C10 5 7 4.5 3 4.5V18c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2z"/><path d="M12 6.5V20"/>'),
+    ai: svg('<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M2 13v2M22 13v2M9 12.5v2M15 12.5v2"/><circle cx="12" cy="3" r="1"/>'),
   };
   const tools = document.createElement('div');
   tools.id = 'studyTools';
@@ -9510,7 +9547,9 @@ body.pen-on #penCanvas { display: block; }
       <div id="penBar" role="toolbar" aria-label="필기 도구"></div>
     </div>
     <button type="button" class="st-tool" data-study-tool="exp" title="해설">${CARD_ICON.exp}<span>해설</span></button>
-    <button type="button" class="st-tool" data-study-tool="ana" title="분석">${CARD_ICON.ana}<span>분석</span></button>`;
+    <button type="button" class="st-tool" data-study-tool="ana" title="분석">${CARD_ICON.ana}<span>분석</span></button>
+    <button type="button" class="st-tool st-mock" data-study-tool="word" title="단어">${CARD_ICON.word}<span>단어</span></button>
+    <button type="button" class="st-tool st-mock" data-study-tool="ai" title="AI 튜터">${CARD_ICON.ai}<span>AI 튜터</span></button>`;
   document.body.appendChild(tools);
 
   const canvas = document.createElement('canvas');
@@ -9912,12 +9951,101 @@ body.pen-on #penCanvas { display: block; }
       + blockHtml('출제 포인트', `<p>${esc2(tipText)}</p>`, 'stp-tip')
       + blockHtml('추천 학습 순서', `<ol class="stp-order">${parts}</ol>`);
   }
+  /* ---------- 단어 : 지금 문제에 나온 단어의 병음과 뜻 ----------
+     학습 자료의 핵심 단어·용어표 + data/words.js 를 합친 단어장에서 찾는다 */
+  let wordBook = null, wordLoad = null;
+  function loadWords() {
+    if (!wordLoad) wordLoad = new Promise(done => {
+      const el = document.createElement('script');
+      el.src = 'data/words.js'; el.onload = done;
+      el.onerror = () => { wordLoad = null; done(); };   // 못 받으면 학습 자료의 단어만 쓰고 다음에 다시 받음
+      document.head.appendChild(el);
+    });
+    return wordLoad;
+  }
+  function buildWords() {
+    const book = new Map(), han = /^[\u4e00-\u9fff]+$/, txt = el => el.textContent.replace(/\s+/g, ' ').trim();
+    const add = (zh, py, ko, en) => {
+      zh = String(zh || '').trim();
+      if (!han.test(zh) || !ko || /的是?$/.test(zh)) return;
+      const old = book.get(zh);
+      if (!old) book.set(zh, { zh, py: py || '', ko: ko.trim(), en: en || '' });
+      else { old.py = old.py || py || ''; old.en = old.en || en || ''; }
+    };
+    const docs = studyItems().filter(x => /sv-words|<table/.test(x.html || '')).map(x => new DOMParser().parseFromString(x.html, 'text/html'));
+    docs.forEach(d => d.querySelectorAll('.sv-words > span').forEach(sp => {
+      const b = sp.querySelector('b'), i = sp.querySelector('i');
+      if (b && i) add(txt(b), txt(i), Array.from(sp.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(' '));
+    }));
+    String(window.MOCK_WORDS || '').trim().split('\n').forEach(l => { const p = l.split('|'); if (p.length === 3) add(p[0], p[1], p[2]); });
+    docs.forEach(d => d.querySelectorAll('table').forEach(tb => {
+      const rows = Array.from(tb.rows).map(r => Array.from(r.cells).map(txt)), head = rows[0] || [];
+      const zi = head.findIndex(c => /^(中文|중국어)$/.test(c)), ki = head.indexOf('한국어'), ei = head.findIndex(c => /^(English|영어)$/.test(c));
+      if (zi < 0 || ki < 0) return;
+      rows.slice(1).forEach(r => {
+        const zs = (r[zi] || '').split(/ \/ | · /), ks = (r[ki] || '').split(' / '), es = ei < 0 ? [] : (r[ei] || '').split(' / ');
+        zs.forEach((z, k) => add(z, '', ks.length === zs.length ? ks[k] : r[ki], es.length === zs.length ? es[k] : zs.length === 1 ? r[ei] : ''));
+      });
+    }));
+    return book;
+  }
+  /* 앞에서부터 가장 긴 단어를 찾아 나온 순서대로. 한 글자 단어는 보기가 그 글자 하나일 때만 */
+  function wordsIn(q, lang) {
+    const choices = mockChoices(q, lang).map(mockText), text = [mockText(mockStem(q, lang)), ...choices].join('\n'), out = new Map();
+    if (lang === 'en') {
+      const low = text.toLowerCase(), hit = [];
+      wordBook.forEach(w => {
+        const en = w.en.toLowerCase().replace(/\s*\(.*?\)/g, '').trim();
+        if (en.length < 3) return;
+        const m = low.match(new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b'));
+        if (m) hit.push([m.index, w]);
+      });
+      hit.sort((a, b) => a[0] - b[0]).forEach(([, w]) => out.set(w.zh, w));
+      return Array.from(out.values());
+    }
+    for (let i = 0; i < text.length; i++) {
+      for (let n = Math.min(10, text.length - i); n > 1; n--) {
+        const w = wordBook.get(text.slice(i, i + n));
+        if (w) { out.set(w.zh, w); i += n - 1; break; }
+      }
+    }
+    choices.forEach(c => { if (c.length === 1 && wordBook.has(c)) out.set(c, wordBook.get(c)); });
+    return Array.from(out.values());
+  }
+  async function renderWords() {
+    const body = document.getElementById('stpBody'), k = MOCK.i, q = MOCK.qs[k];
+    if (!wordBook) {
+      body.innerHTML = blockHtml('', '<p>단어를 찾는 중입니다…</p>');
+      await loadWords();
+      const book = buildWords();
+      if (window.MOCK_WORDS) wordBook = book;
+      if (!modal.classList.contains('open') || document.getElementById('stpKicker').textContent !== '단어') return;
+      if (!wordBook) { wordBook = book; body.innerHTML = wordsHtml(q, k); wordBook = null; return; }
+    }
+    body.innerHTML = wordsHtml(q, k);
+  }
+  function wordsHtml(q, k) {
+    const list = wordsIn(q, MOCK.lang), en = MOCK.lang === 'en';
+    if (!list.length) return blockHtml('', '<p>이 문제에는 단어장에 있는 단어가 없습니다. 모르는 말은 아래 AI 튜터에게 물어보세요.</p>');
+    // 발음을 묻는 문제는 답하기 전에 병음을 보여 주지 않음
+    const hide = MOCK.ans[k] === undefined && /读音|拼音|注音|读作/.test(mockText(q.stem));
+    const say = 'speechSynthesis' in window && !hide;
+    return (hide ? '<p class="stp-word-note">발음을 묻는 문제라 병음은 답을 고른 뒤에 나옵니다.</p>' : '')
+      + `<ul class="stp-words">${list.map(w => `<li><b lang="${en ? 'en' : 'zh-CN'}">${esc2(en ? w.en : w.zh)}</b><i>${esc2(en ? w.zh : hide ? '' : w.py)}</i><span>${esc2(w.ko)}</span>${say ? `<button type="button" data-word-say="${esc2(en ? w.en : w.zh)}" aria-label="${esc2(en ? w.en : w.zh)} 발음 듣기"><i class="fas fa-volume-up"></i></button>` : ''}</li>`).join('')}</ul>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-word-say]');
+    if (!b) return;
+    const u = new SpeechSynthesisUtterance(b.dataset.wordSay);
+    u.lang = MOCK.lang === 'en' ? 'en-US' : 'zh-CN'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
   function openPanel(kind) {
     const info = curInfo();
     const src = mockOn() ? mockCtx() : (slCur.note || slCur.question || slCur.lecture);
-    document.getElementById('stpKicker').textContent = kind === 'exp' ? '해설' : '분석';
+    document.getElementById('stpKicker').textContent = { exp: '해설', word: '단어' }[kind] || '분석';
     document.getElementById('stpTitle').textContent = (src && src.title) || info.title || '학습 자료';
-    if (kind === 'exp') renderExplain(); else renderAnalysis();
+    if (kind === 'exp') renderExplain(); else if (kind === 'word') renderWords(); else renderAnalysis();
     document.getElementById('stpFoot').innerHTML = studyAiOn() ? `<button type="button" class="study-btn solid" data-stp-ai="${kind}"><i class="fas fa-robot"></i> AI 튜터에게 더 묻기</button>` : '';
     shade.classList.add('open');
     modal.classList.add('open');
@@ -9936,6 +10064,12 @@ body.pen-on #penCanvas { display: block; }
       if (kind === 'pen') {
         closePanel();
         if (penOn()) penOff(); else penOpen();
+        return;
+      }
+      if (kind === 'ai') {
+        closePanel();
+        if (penOn()) penOff();
+        openAiTutor(mockOn() ? mockAiContext(MOCK.i) : undefined);
         return;
       }
       if (modal.classList.contains('open') && t.classList.contains('on')) { closePanel(); return; }
@@ -9983,7 +10117,7 @@ body.pen-on #penCanvas { display: block; }
       closePanel();
       openAiTutor(ctx2 || undefined);
       const inp = document.getElementById('aiInput');
-      if (inp) { inp.value = kind === 'exp' ? '지금 보고 있는 자료를 이해하기 쉽게 해설해줘.' : '지금 단원의 출제 포인트와 학습 우선순위를 분석해줘.'; inp.focus(); }
+      if (inp) { inp.value = kind === 'word' ? '이 문제에 나온 어려운 단어의 뜻과 쓰임을 예문과 함께 알려줘.' : kind === 'exp' ? '지금 보고 있는 자료를 이해하기 쉽게 해설해줘.' : '지금 단원의 출제 포인트와 학습 우선순위를 분석해줘.'; inp.focus(); }
       return;
     }
   });
