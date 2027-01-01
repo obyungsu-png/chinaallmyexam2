@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>중국대학 One Stop 서비스</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="vocab/vocab.css?v=1" rel="stylesheet">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800&display=swap');
 
@@ -5223,6 +5224,7 @@ function renderStudyLanding() {
     const n = items.filter(x => x.cat === c.id && !studyIsLink(x)).length;
     gridHtml += `<button type="button" class="lc-guide-row" data-course-pick="${esc(c.id)}"><span class="lc-guide-k">처음 준비하신다면</span><b>${esc(c.name)}</b><span class="lc-guide-sub">${esc(c.desc || '')}</span><span class="lc-guide-meta">${n ? `자료 ${n}개` : '열기'}</span><i class="fas fa-arrow-right"></i></button>`;
   });
+  if (st.exam === 'csca') gridHtml += `<button type="button" class="lc-guide-row" data-vocab-open="1"><span class="lc-guide-k">단어부터 외우려면</span><b>단어 출제하기</b><span class="lc-guide-sub">영역별·모의고사별 단어로 시험 보기, 시험지 인쇄, 한자 따라 쓰기</span><span class="lc-guide-meta">中文 · English</span><i class="fas fa-arrow-right"></i></button>`;
   document.getElementById('studyCourseGrid').innerHTML = gridHtml || '<div class="study-empty">등록된 과목이 없습니다.</div>';
   renderStudyMocks();
   if (document.getElementById('studyOverlay').classList.contains('open')) aiStartPreviewTyping();
@@ -9514,15 +9516,6 @@ body.pen-on #penCanvas { display: block; }
 .stp-order li.on { background: #e0f7fa; border-color: #b2ebf2; color: #006d7a; font-weight: 700; }
 .stp-order li i { width: 16px; text-align: center; color: #94a3b8; }
 .stp-order li.on i { color: #00838f; }
-.stp-words { list-style: none; margin: 0; padding: 0; }
-.stp-words li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.5fr) 44px; align-items: center; gap: 10px; min-height: 46px; padding: 5px 0; border-bottom: 1px solid #e8ecf0; }
-.stp-words li:last-child { border-bottom: 0; }
-.stp-words b { font-size: 17px; font-weight: 700; color: #0f172a; }
-.stp-words li > i { font-style: normal; font-size: 14px; color: #00737e; }
-.stp-words li > span { font-size: 15px; color: #334155; }
-.stp-words button { width: 44px; height: 40px; border: 0; background: none; color: #64748b; font-size: 15px; cursor: pointer; border-radius: 6px; }
-.stp-words button:hover { background: #eef3f6; color: #00838f; }
-.stp-word-note { margin: 0 0 8px; font-size: 14px; color: #64748b; }
 .stp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid #f1f5f9; }
 .stp-foot:empty { display: none; }
 @media (max-width: 640px) { .stp-stats { grid-template-columns: repeat(2, 1fr); } }
@@ -9951,101 +9944,12 @@ body.pen-on #penCanvas { display: block; }
       + blockHtml('출제 포인트', `<p>${esc2(tipText)}</p>`, 'stp-tip')
       + blockHtml('추천 학습 순서', `<ol class="stp-order">${parts}</ol>`);
   }
-  /* ---------- 단어 : 지금 문제에 나온 단어의 병음과 뜻 ----------
-     학습 자료의 핵심 단어·용어표 + data/words.js 를 합친 단어장에서 찾는다 */
-  let wordBook = null, wordLoad = null;
-  function loadWords() {
-    if (!wordLoad) wordLoad = new Promise(done => {
-      const el = document.createElement('script');
-      el.src = 'data/words.js'; el.onload = done;
-      el.onerror = () => { wordLoad = null; done(); };   // 못 받으면 학습 자료의 단어만 쓰고 다음에 다시 받음
-      document.head.appendChild(el);
-    });
-    return wordLoad;
-  }
-  function buildWords() {
-    const book = new Map(), han = /^[\u4e00-\u9fff]+$/, txt = el => el.textContent.replace(/\s+/g, ' ').trim();
-    const add = (zh, py, ko, en) => {
-      zh = String(zh || '').trim();
-      if (!han.test(zh) || !ko || /的是?$/.test(zh)) return;
-      const old = book.get(zh);
-      if (!old) book.set(zh, { zh, py: py || '', ko: ko.trim(), en: en || '' });
-      else { old.py = old.py || py || ''; old.en = old.en || en || ''; }
-    };
-    const docs = studyItems().filter(x => /sv-words|<table/.test(x.html || '')).map(x => new DOMParser().parseFromString(x.html, 'text/html'));
-    docs.forEach(d => d.querySelectorAll('.sv-words > span').forEach(sp => {
-      const b = sp.querySelector('b'), i = sp.querySelector('i');
-      if (b && i) add(txt(b), txt(i), Array.from(sp.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(' '));
-    }));
-    String(window.MOCK_WORDS || '').trim().split('\n').forEach(l => { const p = l.split('|'); if (p.length === 3) add(p[0], p[1], p[2]); });
-    docs.forEach(d => d.querySelectorAll('table').forEach(tb => {
-      const rows = Array.from(tb.rows).map(r => Array.from(r.cells).map(txt)), head = rows[0] || [];
-      const zi = head.findIndex(c => /^(中文|중국어)$/.test(c)), ki = head.indexOf('한국어'), ei = head.findIndex(c => /^(English|영어)$/.test(c));
-      if (zi < 0 || ki < 0) return;
-      rows.slice(1).forEach(r => {
-        const zs = (r[zi] || '').split(/ \/ | · /), ks = (r[ki] || '').split(' / '), es = ei < 0 ? [] : (r[ei] || '').split(' / ');
-        zs.forEach((z, k) => add(z, '', ks.length === zs.length ? ks[k] : r[ki], es.length === zs.length ? es[k] : zs.length === 1 ? r[ei] : ''));
-      });
-    }));
-    return book;
-  }
-  /* 앞에서부터 가장 긴 단어를 찾아 나온 순서대로. 한 글자 단어는 보기가 그 글자 하나일 때만 */
-  function wordsIn(q, lang) {
-    const choices = mockChoices(q, lang).map(mockText), text = [mockText(mockStem(q, lang)), ...choices].join('\n'), out = new Map();
-    if (lang === 'en') {
-      const low = text.toLowerCase(), hit = [];
-      wordBook.forEach(w => {
-        const en = w.en.toLowerCase().replace(/\s*\(.*?\)/g, '').trim();
-        if (en.length < 3) return;
-        const m = low.match(new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?\\b'));
-        if (m) hit.push([m.index, w]);
-      });
-      hit.sort((a, b) => a[0] - b[0]).forEach(([, w]) => out.set(w.zh, w));
-      return Array.from(out.values());
-    }
-    for (let i = 0; i < text.length; i++) {
-      for (let n = Math.min(10, text.length - i); n > 1; n--) {
-        const w = wordBook.get(text.slice(i, i + n));
-        if (w) { out.set(w.zh, w); i += n - 1; break; }
-      }
-    }
-    choices.forEach(c => { if (c.length === 1 && wordBook.has(c)) out.set(c, wordBook.get(c)); });
-    return Array.from(out.values());
-  }
-  async function renderWords() {
-    const body = document.getElementById('stpBody'), k = MOCK.i, q = MOCK.qs[k];
-    if (!wordBook) {
-      body.innerHTML = blockHtml('', '<p>단어를 찾는 중입니다…</p>');
-      await loadWords();
-      const book = buildWords();
-      if (window.MOCK_WORDS) wordBook = book;
-      if (!modal.classList.contains('open') || document.getElementById('stpKicker').textContent !== '단어') return;
-      if (!wordBook) { wordBook = book; body.innerHTML = wordsHtml(q, k); wordBook = null; return; }
-    }
-    body.innerHTML = wordsHtml(q, k);
-  }
-  function wordsHtml(q, k) {
-    const list = wordsIn(q, MOCK.lang), en = MOCK.lang === 'en';
-    if (!list.length) return blockHtml('', '<p>이 문제에는 단어장에 있는 단어가 없습니다. 모르는 말은 아래 AI 튜터에게 물어보세요.</p>');
-    // 발음을 묻는 문제는 답하기 전에 병음을 보여 주지 않음
-    const hide = MOCK.ans[k] === undefined && /读音|拼音|注音|读作/.test(mockText(q.stem));
-    const say = 'speechSynthesis' in window && !hide;
-    return (hide ? '<p class="stp-word-note">발음을 묻는 문제라 병음은 답을 고른 뒤에 나옵니다.</p>' : '')
-      + `<ul class="stp-words">${list.map(w => `<li><b lang="${en ? 'en' : 'zh-CN'}">${esc2(en ? w.en : w.zh)}</b><i>${esc2(en ? w.zh : hide ? '' : w.py)}</i><span>${esc2(w.ko)}</span>${say ? `<button type="button" data-word-say="${esc2(en ? w.en : w.zh)}" aria-label="${esc2(en ? w.en : w.zh)} 발음 듣기"><i class="fas fa-volume-up"></i></button>` : ''}</li>`).join('')}</ul>`;
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-word-say]');
-    if (!b) return;
-    const u = new SpeechSynthesisUtterance(b.dataset.wordSay);
-    u.lang = MOCK.lang === 'en' ? 'en-US' : 'zh-CN'; u.rate = 0.9;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  });
   function openPanel(kind) {
     const info = curInfo();
     const src = mockOn() ? mockCtx() : (slCur.note || slCur.question || slCur.lecture);
-    document.getElementById('stpKicker').textContent = { exp: '해설', word: '단어' }[kind] || '분석';
+    document.getElementById('stpKicker').textContent = kind === 'exp' ? '해설' : '분석';
     document.getElementById('stpTitle').textContent = (src && src.title) || info.title || '학습 자료';
-    if (kind === 'exp') renderExplain(); else if (kind === 'word') renderWords(); else renderAnalysis();
+    if (kind === 'exp') renderExplain(); else renderAnalysis();
     document.getElementById('stpFoot').innerHTML = studyAiOn() ? `<button type="button" class="study-btn solid" data-stp-ai="${kind}"><i class="fas fa-robot"></i> AI 튜터에게 더 묻기</button>` : '';
     shade.classList.add('open');
     modal.classList.add('open');
@@ -10064,6 +9968,12 @@ body.pen-on #penCanvas { display: block; }
       if (kind === 'pen') {
         closePanel();
         if (penOn()) penOff(); else penOpen();
+        return;
+      }
+      if (kind === 'word') {   // 모의고사 연습 모드의 단어장 (vocab/vocab.js)
+        closePanel();
+        if (penOn()) penOff();
+        openMockVocab();
         return;
       }
       if (kind === 'ai') {
@@ -10117,7 +10027,7 @@ body.pen-on #penCanvas { display: block; }
       closePanel();
       openAiTutor(ctx2 || undefined);
       const inp = document.getElementById('aiInput');
-      if (inp) { inp.value = kind === 'word' ? '이 문제에 나온 어려운 단어의 뜻과 쓰임을 예문과 함께 알려줘.' : kind === 'exp' ? '지금 보고 있는 자료를 이해하기 쉽게 해설해줘.' : '지금 단원의 출제 포인트와 학습 우선순위를 분석해줘.'; inp.focus(); }
+      if (inp) { inp.value = kind === 'exp' ? '지금 보고 있는 자료를 이해하기 쉽게 해설해줘.' : '지금 단원의 출제 포인트와 학습 우선순위를 분석해줘.'; inp.focus(); }
       return;
     }
   });
@@ -10137,6 +10047,7 @@ function openCmsFromHash() { if (/^#cms$/i.test(location.hash)) openCms(); }
 window.addEventListener('hashchange', openCmsFromHash);
 openCmsFromHash();
 </script>
+<script src="vocab/vocab.js?v=1"></script>
 
 </body>
 </html>

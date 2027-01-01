@@ -84,7 +84,7 @@ window.MOCK_WORDS = `
 粗糙|cūcāo|거칠다
 斜面|xiémiàn|빗면
 倾角|qīngjiǎo|경사각
-劲度系数|jìngdù xìshù|용수철 상수
+劲度系数|jìndù xìshù|용수철 상수
 动量|dòngliàng|운동량
 冲量|chōngliàng|충격량
 重力势能|zhònglì shìnéng|중력 위치 에너지
