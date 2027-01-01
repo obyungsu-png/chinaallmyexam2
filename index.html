@@ -3678,12 +3678,12 @@ function scoreRecalc() {
 .lc-board-go.line:hover { filter: none; background: var(--ss); }
 .lc-board-go:hover i { transform: translateX(3px); }
 .lc-board-go:focus-visible, .lc-board-unit:focus-visible, .lc-guide-row:focus-visible { outline: 3px solid var(--sa, #00838f); outline-offset: 2px; }
-.lc-board-art { position: relative; min-width: 0; background: var(--sa); color: #fff; overflow: hidden; animation: lcArtIn .35s ease-out both; }
+.lc-board-art { position: relative; min-width: 0; background: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85); color: #fff; overflow: hidden; animation: lcArtIn .35s ease-out both; }
 @keyframes lcArtIn { from { opacity: 0; } }
 .lc-board-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .lc-board-art svg { overflow: visible; }
 .lc-board-art text { font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif; fill: currentColor; }
-.lc-board-art text.k { fill: #174a32; }
+.lc-board-art text.k { fill: #163f4d; }
 .lc-guide-row { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 13px 18px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; cursor: pointer; font-family: inherit; text-align: left; transition: border-color .15s, background .15s; }
 .lc-guide-row:hover { border-color: #b2dfdb; background: #fbfefe; }
 .lc-guide-k { flex-shrink: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: #00838f; background: #e6f7f5; border-radius: 6px; padding: 3px 8px; }
@@ -5142,14 +5142,14 @@ function renderStudyPage() {
   document.getElementById('studyAiPreview').style.display = studyAiOn() ? '' : 'none';
   if (course) renderStudyCourse(); else renderStudyLanding();
 }
-/* 과목 찾기 보드 : 과목별 영문명 · 한자 · 포인트 컬러 (과목이 늘어나면 여기에 추가) */
+/* 과목 찾기 보드 : 과목별 영문명 · 한자 · 색 (색은 사이트 청록색으로 모두 같게. 과목이 늘어나면 여기에 추가) */
 const STUDY_SUBJ = {
-  'csca:math': { en: 'Mathematics', zh: '数', c: '#0e8f9e', s: '#e8f5f6' },
-  'csca:chn': { en: 'Chinese Language', zh: '语', c: '#b8442a', s: '#f9ede9' },
-  'csca:phys': { en: 'Physics', zh: '理', c: '#34519e', s: '#eceff8' },
-  'csca:chem': { en: 'Chemistry', zh: '化', c: '#2b7d54', s: '#e9f3ee' },
+  'csca:math': { en: 'Mathematics', zh: '数', c: '#00838f', s: '#e6f5f7' },
+  'csca:chn': { en: 'Chinese Language', zh: '语', c: '#00838f', s: '#e6f5f7' },
+  'csca:phys': { en: 'Physics', zh: '理', c: '#00838f', s: '#e6f5f7' },
+  'csca:chem': { en: 'Chemistry', zh: '化', c: '#00838f', s: '#e6f5f7' },
 };
-const STUDY_SUBJ_FALLBACK = { en: 'Subject', zh: '学', c: '#0e8f9e', s: '#e8f5f6' };
+const STUDY_SUBJ_FALLBACK = { en: 'Subject', zh: '学', c: '#00838f', s: '#e6f5f7' };
 /* 과목 설명("응시 대상 · 시간 문항 · 언어·계열 · 출제 범위")을 시험 정보 칸으로 나눠 줌 */
 function studySubjMeta(c) {
   const segs = String(c.desc || '').split(' · ').map(s => s.trim()).filter(Boolean);
@@ -5165,16 +5165,16 @@ function studySubjMeta(c) {
     units: (c.units || []).map(u => u.title).filter(Boolean),
   };
 }
-/* 과목 그림 : 과목 색 바탕에 흰 선 그림 (새 과목은 한자를 크게) */
+/* 과목 그림 : 위쪽 안내 영역과 같은 청록 바탕에 흰 선 그림 (새 과목은 한자를 크게) */
 const STUDY_ART = {
   // 포물선 y = x²/2 - 2 와 직선 y = x/2 + 1, 만나는 점 (-2, 0) · (3, 5/2)
-  'csca:math': '<path d="M20 250H344M180 20V390" stroke-width="2"/><path d="M344 250l-11-6v12zM180 14l-6 11h12z" fill="currentColor" stroke="none"/><path d="M100 250Q200 450 300 150Z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M20 10Q180 650 340 10" stroke-width="5"/><path d="M0 300L360 120" stroke-width="3.5"/><circle cx="100" cy="250" r="8" fill="#ffe08a" stroke="none"/><circle cx="300" cy="150" r="8" fill="#ffe08a" stroke="none"/><g stroke="none" font-size="17" font-weight="600"><text x="80" y="240" text-anchor="end">(−2, 0)</text><text x="222" y="146">(3, 5/2)</text><text x="349" y="274" text-anchor="end" font-style="italic">x</text><text x="192" y="32" font-style="italic">y</text></g>',
+  'csca:math': '<path d="M20 250H344M180 20V390" stroke-width="2"/><path d="M344 250l-11-6v12zM180 14l-6 11h12z" fill="currentColor" stroke="none"/><path d="M100 250Q200 450 300 150Z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M20 10Q180 650 340 10" stroke-width="5"/><path d="M0 300L360 120" stroke-width="3.5"/><circle cx="100" cy="250" r="8" fill="#7ee8f5" stroke="none"/><circle cx="300" cy="150" r="8" fill="#7ee8f5" stroke="none"/><g stroke="none" font-size="17" font-weight="600"><text x="80" y="240" text-anchor="end">(−2, 0)</text><text x="222" y="146">(3, 5/2)</text><text x="349" y="274" text-anchor="end" font-style="italic">x</text><text x="192" y="32" font-style="italic">y</text></g>',
   // 글씨 연습 칸에 쓴 语
-  'csca:chn': '<rect x="60" y="75" width="240" height="240" stroke-width="4"/><path d="M60 195H300M180 75V315M60 75L300 315M300 75L60 315" stroke-width="1.5" stroke-dasharray="7 7" opacity=".6"/><g stroke="none" text-anchor="middle"><text x="180" y="272" font-size="212" font-weight="700">语</text><text x="180" y="52" font-size="28" font-weight="600" fill="#ffe08a" style="fill:#ffe08a">yǔ</text><text x="180" y="356" font-size="19" font-weight="600">말, 언어</text></g>',
+  'csca:chn': '<rect x="60" y="75" width="240" height="240" stroke-width="4"/><path d="M60 195H300M180 75V315M60 75L300 315M300 75L60 315" stroke-width="1.5" stroke-dasharray="7 7" opacity=".6"/><g stroke="none" text-anchor="middle"><text x="180" y="272" font-size="212" font-weight="700">语</text><text x="180" y="52" font-size="28" font-weight="600" fill="#7ee8f5" style="fill:#7ee8f5">yǔ</text><text x="180" y="356" font-size="19" font-weight="600">말, 언어</text></g>',
   // 빗면 위 물체에 작용하는 세 힘
-  'csca:phys': '<path d="M30 340H335V150Z" fill="currentColor" fill-opacity=".2" stroke-width="4" stroke-linejoin="round"/><path d="M92 340A62 62 0 0 0 83 307" stroke-width="2.5"/><g transform="translate(190 240.3) rotate(-31.9)"><rect x="-44" y="-62" width="88" height="60" rx="3" fill="currentColor" stroke="none"/><path d="M0 -62V-148M44 -31H116" stroke="#ffe08a" stroke-width="5"/><path d="M0 -162l-9 17h18zM130 -31l-17 -9v18z" fill="#ffe08a" stroke="none"/></g><path d="M173.600 214V300" stroke="#ffe08a" stroke-width="5"/><path d="M173.600 316l-9-17h18z" fill="#ffe08a" stroke="none"/><g stroke="none" font-size="22" font-weight="700"><text x="66" y="84" font-style="italic">N</text><text x="284" y="126" font-style="italic">f</text><text x="186" y="314">mg</text><text x="100" y="331" font-size="19">θ</text></g>',
+  'csca:phys': '<path d="M30 340H335V150Z" fill="currentColor" fill-opacity=".2" stroke-width="4" stroke-linejoin="round"/><path d="M92 340A62 62 0 0 0 83 307" stroke-width="2.5"/><g transform="translate(190 240.3) rotate(-31.9)"><rect x="-44" y="-62" width="88" height="60" rx="3" fill="currentColor" stroke="none"/><path d="M0 -62V-148M44 -31H116" stroke="#7ee8f5" stroke-width="5"/><path d="M0 -162l-9 17h18zM130 -31l-17 -9v18z" fill="#7ee8f5" stroke="none"/></g><path d="M173.600 214V300" stroke="#7ee8f5" stroke-width="5"/><path d="M173.600 316l-9-17h18z" fill="#7ee8f5" stroke="none"/><g stroke="none" font-size="22" font-weight="700"><text x="66" y="84" font-style="italic">N</text><text x="284" y="126" font-style="italic">f</text><text x="186" y="314">mg</text><text x="100" y="331" font-size="19">θ</text></g>',
   // 에탄올 C₂H₅OH 분자 모형
-  'csca:chem': '<g stroke-width="11" stroke-linecap="round" opacity=".7"><path d="M118 215L205 170L272 226M118 215L52 180M118 215L86 288M118 215L146 292M205 170L180 92M205 170L262 110M272 226L324 190"/></g><g stroke="none" text-anchor="middle" font-weight="700"><g fill="currentColor"><circle cx="118" cy="215" r="36"/><circle cx="205" cy="170" r="36"/><circle cx="52" cy="180" r="21"/><circle cx="86" cy="288" r="21"/><circle cx="146" cy="292" r="21"/><circle cx="180" cy="92" r="21"/><circle cx="262" cy="110" r="21"/><circle cx="324" cy="190" r="21"/></g><circle cx="272" cy="226" r="33" fill="#ffe08a"/><g style="--k:#1d5c3d" font-size="25"><text x="118" y="224" class="k">C</text><text x="205" y="179" class="k">C</text><text x="272" y="235" class="k">O</text></g><g font-size="17"><text x="52" y="186" class="k">H</text><text x="86" y="294" class="k">H</text><text x="146" y="298" class="k">H</text><text x="180" y="98" class="k">H</text><text x="262" y="116" class="k">H</text><text x="324" y="196" class="k">H</text></g><text x="180" y="366" font-size="22">C₂H₅OH 에탄올</text></g>',
+  'csca:chem': '<g stroke-width="11" stroke-linecap="round" opacity=".7"><path d="M118 215L205 170L272 226M118 215L52 180M118 215L86 288M118 215L146 292M205 170L180 92M205 170L262 110M272 226L324 190"/></g><g stroke="none" text-anchor="middle" font-weight="700"><g fill="currentColor"><circle cx="118" cy="215" r="36"/><circle cx="205" cy="170" r="36"/><circle cx="52" cy="180" r="21"/><circle cx="86" cy="288" r="21"/><circle cx="146" cy="292" r="21"/><circle cx="180" cy="92" r="21"/><circle cx="262" cy="110" r="21"/><circle cx="324" cy="190" r="21"/></g><circle cx="272" cy="226" r="33" fill="#7ee8f5"/><g font-size="25"><text x="118" y="224" class="k">C</text><text x="205" y="179" class="k">C</text><text x="272" y="235" class="k">O</text></g><g font-size="17"><text x="52" y="186" class="k">H</text><text x="86" y="294" class="k">H</text><text x="146" y="298" class="k">H</text><text x="180" y="98" class="k">H</text><text x="262" y="116" class="k">H</text><text x="324" y="196" class="k">H</text></g><text x="180" y="366" font-size="22">C₂H₅OH 에탄올</text></g>',
 };
 function studyArtHtml(c, S) {
   const pic = STUDY_ART[c.id] || `<text x="180" y="270" text-anchor="middle" font-size="210" font-weight="700" stroke="none">${esc(S.zh)}</text>`;
