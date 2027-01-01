@@ -5809,7 +5809,7 @@ document.addEventListener('keydown', e => {
 <style>
 .mk-overlay { display: none; position: fixed; inset: 0; z-index: 900; background: #fff; }
 .mk-overlay.open { display: flex; }
-.mk-box { background: #fff; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.mk-box { position: relative; background: #fff; width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .mk-head { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: linear-gradient(135deg, #163f4d, #175d6a 55%, #0f7e85); color: #fff; flex-shrink: 0; }
 .mk-head h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
 .mk-sub { font-size: 12px; color: #7ee8f5; font-weight: 700; }
@@ -5928,13 +5928,128 @@ document.addEventListener('keydown', e => {
 }
 </style>
 
+<style>
+/* ===== 시험 화면 틀 : 실제 CSCA 답안 화면처럼 (전체 화면 · 왼쪽 문제 번호 · 답한 문제는 초록색) ===== */
+html:has(#mockOverlay.open), html:has(#mockOverlay.open) body, html:has(#mockOverlay.open) #studyOverlay { overflow: hidden; }
+/* 시험 중에는 해설 · 분석 · AI 튜터를 감추고 펜(연습용 메모판)만 남김 */
+body.mk-testing #aiFab, body.mk-testing [data-study-tool="exp"], body.mk-testing [data-study-tool="ana"] { display: none !important; }
+body.mk-testing #studyTools { bottom: 84px; }
+body.mk-testing:not(:has(.mk-exam)) #studyTools, body:has(.mk-exam.sheet) #studyTools, body:has(#mkAsk) #studyTools { display: none; }
+.mk-box.testing .mk-head { background: #1f3b57; padding: 9px 18px; }
+.mk-box.testing .mk-sub { color: #b9cbdc; font-weight: 600; }
+.mk-box.testing .mk-head h3 { font-size: 15px; font-weight: 700; }
+.mk-box.testing .mk-timer { background: none; border-radius: 0; padding: 0 4px; font-size: 22px; gap: 10px; }
+.mk-box.testing .mk-timer small { font-size: 12px; font-weight: 600; color: #b9cbdc; }
+.mk-box.testing .mk-timer.warn { color: #ffb4a8; }
+.mk-box.testing .mk-timer.warn small { color: #ffb4a8; }
+.mk-box.testing .mk-close, .mk-box.testing .mk-langs, .mk-box.testing .mk-langs button { border-radius: 4px; }
+.mk-head .mk-close { flex-shrink: 0; white-space: nowrap; }
+#mkFull { display: none; }
+.mk-box.testing #mkFull { display: inline-block; }
+
+.mk-exam { display: grid; grid-template-columns: 268px minmax(0, 1fr); height: 100%; padding-right: 0; background: #eef1f5; }
+.mk-side { order: 0; width: auto; min-height: 0; border-left: 0; border-right: 1px solid #cfd7e0; background: #fff; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.mk-side-h { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 13px 16px 11px; border-bottom: 1px solid #e2e7ed; font-size: 15px; font-weight: 700; color: #1f2d3d; }
+.mk-side-h small, .mk-qno small, .mk-exam .mk-btn small, .mk-flag small { font-size: 12px; font-weight: 500; opacity: .75; }
+.mk-side-x { display: none; margin-left: auto; border: 0; background: none; font-size: 18px; padding: 4px 8px; color: #5b6b7c; cursor: pointer; }
+.mk-grid { flex: 1; min-height: 0; overflow-y: auto; align-content: start; grid-template-columns: repeat(5, 1fr); gap: 7px; padding: 14px 16px; }
+.mk-cell { aspect-ratio: auto; height: 36px; border: 1px solid #b9c4d0; border-radius: 3px; color: #33475b; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mk-cell:hover { border-color: #1f5f99; }
+.mk-cell.done { background: #2e9e5b; border-color: #2e9e5b; color: #fff; }
+.mk-cell.cur { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1f5f99; }
+.mk-cell.flag::after { top: -1px; right: -1px; width: 0; height: 0; border-radius: 0; background: none; border-top: 12px solid #f08c00; border-left: 12px solid transparent; }
+.mk-cell.right { background: #e8f5e9; border-color: #a5d6a7; color: #2e7d32; }
+.mk-cell.wrong { background: #ffebee; border-color: #ef9a9a; color: #c62828; }
+.mk-legend { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px; padding: 11px 16px; border-top: 1px solid #e2e7ed; font-size: 12px; color: #44566a; }
+.mk-legend span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mk-legend i { position: relative; width: 14px; height: 14px; border: 1px solid #b9c4d0; border-radius: 2px; background: #fff; overflow: hidden; }
+.mk-legend i.d { background: #2e9e5b; border-color: #2e9e5b; }
+.mk-legend i.f::after { content: ''; position: absolute; top: 0; right: 0; border-top: 9px solid #f08c00; border-left: 9px solid transparent; }
+.mk-legend b { font-variant-numeric: tabular-nums; }
+.mk-side-foot { padding: 0 16px 14px; }
+.mk-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.mk-q { flex: 1; min-height: 0; margin: 14px 14px 0; padding: 0; background: #fff; border: 1px solid #d5dce4; display: block; overflow-y: auto; }
+.mk-qtop { position: sticky; top: 0; z-index: 1; padding: 11px 24px; background: #f6f8fa; border-bottom: 1px solid #e2e7ed; color: #5b6b7c; }
+.mk-qno { font-size: 16px; font-weight: 700; color: #1f2d3d; }
+.mk-flag { border-color: #b9c4d0; border-radius: 4px; padding: 6px 12px; font-size: 13px; color: #33475b; }
+.mk-flag.on { border-color: #f08c00; background: #fff4e0; color: #8a5200; }
+.mk-qbody { max-width: 980px; padding: 22px 24px 30px; }
+.mk-exam .mk-stem { font-size: 18px; line-height: 1.9; margin: 0 0 20px; }
+.mk-exam .mk-pass { background: #fff; border: 1px solid #d5dce4; border-radius: 0; font-size: 17px; line-height: 2; padding: 14px 18px; margin-bottom: 18px; }
+.mk-exam .mk-choices { gap: 4px; }
+.mk-exam .mk-choice { align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 4px; padding: 9px 12px; font-size: 17px; }
+.mk-exam .mk-choice::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #8496a9; background: #fff; }
+.mk-exam .mk-choice b, .mk-exam .mk-choice.on b, .mk-exam .mk-choice.right b, .mk-exam .mk-choice.wrong b { width: auto; height: auto; background: none; color: inherit; font-size: 17px; font-weight: 600; }
+.mk-exam .mk-choice b::after { content: '.'; }
+.mk-exam .mk-choice:hover:not(:disabled) { background: #f3f6f9; border-color: transparent; }
+.mk-exam .mk-choice.on { background: #e9f1f9; border-color: #a9c5e0; }
+.mk-exam .mk-choice.on::before { border: 6px solid #1f5f99; }
+.mk-exam .mk-choice.right { background: #e8f5e9; border-color: #2e7d32; }
+.mk-exam .mk-choice.right::before { border: 6px solid #2e7d32; }
+.mk-exam .mk-choice.wrong { background: #ffebee; border-color: #c62828; }
+.mk-exam .mk-choice.wrong::before { border: 6px solid #c62828; }
+.mk-nav { align-items: center; justify-content: center; gap: 14px; margin: 0; padding: 12px 14px; }
+.mk-nav .mk-btn:last-child { margin-left: 0; }
+.mk-exam .mk-btn, .mk-rules .mk-btn, .mk-ask .mk-btn { border-radius: 4px; border-color: #1f5f99; color: #1f5f99; justify-content: center; min-width: 128px; }
+.mk-exam .mk-btn:hover:not(:disabled), .mk-rules .mk-btn:hover, .mk-ask .mk-btn:hover { background: #f0f5fa; }
+.mk-exam .mk-btn.solid, .mk-rules .mk-btn.solid, .mk-ask .mk-btn.solid { background: #1f5f99; color: #fff; }
+.mk-exam .mk-btn.solid:hover, .mk-rules .mk-btn.solid:hover:not(:disabled), .mk-ask .mk-btn.solid:hover { background: #174a78; }
+.mk-exam .mk-btn.mk-sheet { display: none; }
+
+/* 시작 전 안내 · 카운트다운 · 확인 창 */
+.mk-rules { max-width: 720px; margin: 0 auto; padding: 32px 24px 40px; }
+.mk-rules h2 { font-size: 22px; font-weight: 700; color: #1f2d3d; text-align: center; }
+.mk-rules h2 small { display: block; font-size: 14px; font-weight: 500; color: #5b6b7c; margin-top: 4px; }
+.mk-rules table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+.mk-rules th, .mk-rules td { border: 1px solid #d5dce4; padding: 9px 12px; text-align: left; }
+.mk-rules th { width: 110px; background: #f6f8fa; font-weight: 600; color: #44566a; }
+.mk-rules ol { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.75; color: #27384a; }
+.mk-rules li { margin-bottom: 7px; }
+.mk-agree { display: flex; align-items: center; gap: 10px; margin: 20px 0; padding: 13px 14px; border: 1px solid #b9c4d0; border-radius: 4px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.mk-agree input { width: 18px; height: 18px; accent-color: #1f5f99; flex-shrink: 0; }
+.mk-rules .mk-actions { justify-content: center; }
+.mk-count { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 17px; color: #44566a; text-align: center; }
+.mk-count b { font-size: 96px; line-height: 1.1; font-weight: 700; color: #1f5f99; font-variant-numeric: tabular-nums; }
+.mk-ask { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20,32,45,.5); }
+.mk-ask > div { width: 100%; max-width: 440px; background: #fff; border-radius: 6px; padding: 22px; }
+.mk-ask h4 { font-size: 18px; font-weight: 700; color: #1f2d3d; margin-bottom: 10px; }
+.mk-ask p { font-size: 14px; line-height: 1.7; color: #44566a; margin-bottom: 8px; }
+.mk-ask .mk-actions { justify-content: flex-end; margin-top: 18px; }
+
+@media (min-width: 901px) { body.mk-testing .mk-q { margin-right: 84px; } .mk-box:not(.testing) .mk-q { margin-right: 84px; } }
+@media (max-width: 900px) {
+  .mk-head { flex-wrap: wrap; gap: 6px 10px; }
+  .mk-box.testing .mk-head { padding: 8px 12px; }
+  .mk-box.testing #mkFull, .mk-box.testing .mk-sub { display: none; }
+  .mk-head > div:first-child { flex: 1 1 100%; }
+  .mk-box.testing .mk-timer { margin-right: auto; font-size: 18px; }
+  .mk-exam { grid-template-columns: minmax(0, 1fr); }
+  /* 좁은 화면 : 문제 번호는 아래 단추를 눌러 펼침 */
+  .mk-side { display: none; }
+  .mk-exam.sheet .mk-side { display: flex; position: absolute; inset: 0; z-index: 4; border: 0; }
+  .mk-side-x { display: block; }
+  .mk-grid { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+  .mk-cell { height: 44px; }
+  .mk-q { margin: 0; border: 0; }
+  .mk-qtop { padding: 9px 14px; flex-wrap: wrap; }
+  .mk-qbody { padding: 16px 14px 24px; }
+  .mk-exam .mk-stem { font-size: 17px; }
+  .mk-exam .mk-choice { min-height: 46px; padding: 9px 8px; }
+  .mk-nav { background: #fff; border-top: 1px solid #d5dce4; gap: 8px; padding: 9px 12px; }
+  .mk-nav .mk-btn, .mk-exam .mk-btn.mk-sheet { display: inline-flex; flex: 1; min-width: 0; padding: 11px 6px; white-space: nowrap; }
+  body.mk-testing #studyTools { bottom: 74px; }
+  .mk-count b { font-size: 76px; }
+}
+</style>
+
 <div class="mk-overlay" id="mockOverlay" role="dialog" aria-modal="true" aria-labelledby="mkTitle">
   <div class="mk-box">
     <div class="mk-head">
       <div><div class="mk-sub" id="mkSub"></div><h3 id="mkTitle"></h3></div>
       <div class="mk-timer" id="mkTimer"></div>
       <div class="mk-langs" id="mkLangs"></div>
-      <button class="mk-close" onclick="closeMock()"><i class="fas fa-times"></i> 닫기</button>
+      <button class="mk-close" id="mkFull" onclick="mockFull(!document.fullscreenElement)"><i class="fas fa-expand"></i> 전체 화면</button>
+      <button class="mk-close" id="mkClose" onclick="closeMock()"><i class="fas fa-times"></i> 닫기</button>
     </div>
     <div class="mk-body" id="mkBody"></div>
   </div>
@@ -6005,12 +6120,70 @@ function openMock(id) {
   if (window.aiSyncFab) window.aiSyncFab();
 }
 function closeMock(force) {
-  if (!force && MOCK.view === 'exam' && MOCK.mode === 'exam' && Object.keys(MOCK.ans).length && !confirm('시험을 그만둘까요? 이번 기록은 저장되지 않습니다.')) return;
+  if (!force && MOCK.view === 'exam' && MOCK.mode === 'exam' && Object.keys(MOCK.ans).length) {
+    mockAsk('시험을 그만둘까요?', '<p>지금 나가면 이번 기록은 저장되지 않습니다.</p>', '그만두기', '계속 풀기', () => closeMock(true));
+    return;
+  }
   clearInterval(MOCK.timer);
+  MOCK.view = 'intro';
+  mockAskClose();
+  mockFull(false);
+  mockTesting();
   document.getElementById('mockOverlay').classList.remove('open');
   if (window.aiSyncFab) window.aiSyncFab();
   if (document.getElementById('studyOverlay').classList.contains('open')) renderStudyPage();
 }
+/* 시험 모드는 실제 시험처럼 안내 확인 → 카운트다운 → 답안 화면, 연습 모드는 바로 시작 */
+function mockBegin(mode, only) {
+  if (mode !== 'exam') { mockStart(mode, only); return; }
+  clearInterval(MOCK.timer);
+  MOCK.mode = 'exam';
+  MOCK.view = 'rules';
+  renderMock();
+}
+function mockCountdown() {
+  const end = Date.now() + 5000;
+  mockFull(true);
+  if (typeof closeAiTutor === 'function') closeAiTutor();
+  MOCK.view = 'count';
+  renderMock();
+  clearInterval(MOCK.timer);
+  MOCK.timer = setInterval(() => {
+    const left = Math.ceil((end - Date.now()) / 1000), el = document.getElementById('mkCount');
+    if (left <= 0) mockStart('exam'); else if (el) el.textContent = left;
+  }, 200);
+}
+function mockFull(on) {
+  try {
+    const p = on ? (document.fullscreenElement || !document.documentElement.requestFullscreen ? null : document.documentElement.requestFullscreen())
+      : (document.fullscreenElement ? document.exitFullscreen() : null);
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) { /* 전체 화면을 지원하지 않는 기기에서는 그대로 진행 */ }
+}
+document.addEventListener('fullscreenchange', () => {
+  document.getElementById('mkFull').innerHTML = document.fullscreenElement ? '<i class="fas fa-compress"></i> 창 화면' : '<i class="fas fa-expand"></i> 전체 화면';
+});
+function mockTesting() {
+  const on = MOCK.view === 'exam' || MOCK.view === 'count' || MOCK.view === 'rules';
+  document.querySelector('#mockOverlay .mk-box').classList.toggle('testing', on);
+  document.body.classList.toggle('mk-testing', on && MOCK.mode === 'exam');
+}
+/* 브라우저 확인 창은 전체 화면을 풀어 버리므로 화면 안에서 묻는다 */
+let mockAskOk = null;
+function mockAsk(title, html, ok, cancel, fn) {
+  mockAskClose();
+  mockAskOk = fn;
+  const d = document.createElement('div');
+  d.className = 'mk-ask'; d.id = 'mkAsk';
+  d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mkAskT');
+  d.innerHTML = `<div><h4 id="mkAskT">${title}</h4>${html}<div class="mk-actions"><button class="mk-btn" data-mock-ask="no">${cancel}</button><button class="mk-btn solid" data-mock-ask="yes">${ok}</button></div></div>`;
+  document.querySelector('#mockOverlay .mk-box').appendChild(d);
+  d.querySelector('[data-mock-ask="no"]').focus();
+}
+function mockAskClose() { const d = document.getElementById('mkAsk'); if (d) d.remove(); mockAskOk = null; }
+window.addEventListener('beforeunload', e => {
+  if (MOCK.view === 'exam' && MOCK.mode === 'exam' && Object.keys(MOCK.ans).length) e.preventDefault();
+});
 function mockStart(mode, only) {
   MOCK.mode = mode;
   MOCK.qs = only || mockQuestions(MOCK.test.id);
@@ -6025,15 +6198,18 @@ function mockTick() {
   if (MOCK.mode === 'exam' && Number(MOCK.test.minutes) && mockLeft() <= 0) { mockSubmit(true); return; }
   renderMockTimer();
 }
+/* 시험 화면 글자는 시험 언어로, 옆에 한국어를 작게 붙임 */
+const mockL = (zh, en) => MOCK.lang === 'en' ? en : zh;
+const mockClock = s => { s = Math.max(0, Math.floor(s)); return [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'); };
 function renderMockTimer() {
   const el = document.getElementById('mkTimer');
   if (MOCK.view !== 'exam') { el.innerHTML = ''; el.className = 'mk-timer'; return; }
   if (MOCK.mode === 'exam' && Number(MOCK.test.minutes)) {
     const left = mockLeft();
-    el.innerHTML = `<i class="far fa-clock"></i> ${mockFmt(left)}`;
+    el.innerHTML = `<small>${mockL('剩余时间', 'Time left')}</small> ${mockClock(left)}`;
     el.className = 'mk-timer' + (left <= 60 * Math.min(5, Number(MOCK.test.minutes) / 4) ? ' warn' : '');
   } else {
-    el.innerHTML = `<i class="fas fa-stopwatch"></i> ${mockFmt((Date.now() - MOCK.start) / 1000)}`;
+    el.innerHTML = `<small>${mockL('已用时间', 'Time used')}</small> ${mockClock((Date.now() - MOCK.start) / 1000)}`;
     el.className = 'mk-timer';
   }
 }
@@ -6047,11 +6223,39 @@ function renderMock() {
   document.getElementById('mkLangs').innerHTML = langs.length > 1 && MOCK.view !== 'intro'
     ? langs.map(l => `<button class="${MOCK.lang === l ? 'on' : ''}" data-mock-lang="${l}">${MOCK_LANG_LABEL[l]}</button>`).join('') : '';
   renderMockTimer();
+  mockTesting();
+  document.getElementById('mkClose').innerHTML = MOCK.view === 'exam' ? '<i class="fas fa-sign-out-alt"></i> 나가기' : '<i class="fas fa-times"></i> 닫기';
   const body = document.getElementById('mkBody');
-  if (MOCK.view === 'intro') body.innerHTML = mockIntroHtml();
+  // 같은 문제에서 답만 고른 경우 보던 자리를 지키고, 문제 번호판은 늘 보던 자리를 지킨다
+  const at = MOCK.view + MOCK.i, oldQ = body.querySelector('.mk-q'), oldG = body.querySelector('.mk-grid');
+  const keepQ = oldQ && MOCK.at === at ? oldQ.scrollTop : 0, keepG = oldG ? oldG.scrollTop : 0;
+  MOCK.at = at;
+  if (MOCK.view === 'rules') body.innerHTML = mockRulesHtml();
+  else if (MOCK.view === 'count') body.innerHTML = `<div class="mk-count" role="status">${mockL('考试即将开始', 'The test is about to begin')}<b id="mkCount">5</b>곧 시험이 시작됩니다</div>`;
+  else if (MOCK.view === 'intro') body.innerHTML = mockIntroHtml();
   else if (MOCK.view === 'exam') body.innerHTML = mockExamHtml();
   else body.innerHTML = mockResultHtml();
   body.scrollTop = 0;
+  const q = body.querySelector('.mk-q'), g = body.querySelector('.mk-grid'), cur = g && g.querySelector('.cur');
+  if (q) q.scrollTop = keepQ;
+  if (cur) {
+    g.scrollTop = keepG;
+    const a = cur.getBoundingClientRect(), b = g.getBoundingClientRect();
+    if (a.top < b.top + 8) g.scrollTop -= b.top + 8 - a.top; else if (a.bottom > b.bottom - 8) g.scrollTop += a.bottom - b.bottom + 8;
+  }
+}
+/* 시작 전 안내 : 공개된 CSCA 응시 안내(전체 화면 · 왼쪽 번호판 · 초록색 표시 · 자동 제출 · 지우는 메모판)를 따름 */
+function mockRulesHtml() {
+  const t = MOCK.test, c = studyCourse(t.cat), n = mockQuestions(t.id).length, min = Number(t.minutes) || 0;
+  return `<div class="mk-rules"><h2>${mockL('考试须知', 'Test instructions')}<small>시험 안내</small></h2>`
+    + `<table><tr><th>시험</th><td>${esc(t.title)}</td></tr><tr><th>과목</th><td>${esc(c ? studyCourseLabel(c) : '')}</td></tr><tr><th>문항 · 시간</th><td>객관식 ${n}문항 · ${min ? min + '분' : '시간 제한 없음'}</td></tr><tr><th>시험 언어</th><td>${MOCK_LANG_LABEL[MOCK.lang]}</td></tr></table>`
+    + `<ol><li>아래에 동의하고 시작하면 카운트다운 뒤 전체 화면으로 바뀌고, 동시에 시험 시간이 흐릅니다.</li>`
+    + `<li>문제 번호는 왼쪽에 있습니다. 답한 문제는 초록색으로 바뀌고, 번호를 눌러 다시 돌아가 답을 고칠 수 있습니다.</li>`
+    + (min ? '<li>시간이 끝나면 자동으로 제출됩니다.</li>' : '')
+    + `<li>책, 노트, 휴대전화는 볼 수 없습니다. 실제 집 응시에서는 메모에 지울 수 있는 작은 화이트보드를 씁니다. 여기서는 펜 도구를 쓰면 됩니다.</li>`
+    + `<li>시험 중에는 해설, 분석, AI 튜터가 나오지 않습니다. 제출한 뒤에 볼 수 있습니다.</li></ol>`
+    + `<label class="mk-agree"><input type="checkbox" id="mkAgree"> ${mockL('我已阅读并同意遵守考试规则', 'I have read and agree to follow the test rules')} (안내를 읽었고 따르겠습니다)</label>`
+    + `<div class="mk-actions"><button class="mk-btn" data-mock-back="1">뒤로</button><button class="mk-btn solid" id="mkGo" data-mock-count="1" disabled>${mockL('开始考试', 'Start test')} 시험 시작</button></div></div>`;
 }
 function mockIntroHtml() {
   const t = MOCK.test, qs = mockQuestions(t.id), langs = mockLangs(t);
@@ -6083,23 +6287,36 @@ function mockExamHtml() {
     if (MOCK.mode === 'practice' && MOCK.ans[k] !== undefined) cls = MOCK.ans[k] === MOCK_LETTERS.indexOf(x.answer) ? ' right' : ' wrong';
     return `<button class="mk-cell${cls}${k === MOCK.i ? ' cur' : ''}${MOCK.flag[k] ? ' flag' : ''}" data-mock-go="${k}">${k + 1}</button>`;
   }).join('');
-  return `<div class="mk-exam"><div class="mk-q">`
-    + `<div class="mk-qtop"><span class="mk-qno">문제 ${MOCK.i + 1}</span><span>/ ${n}</span>${mockLevelHtml(q)}<button class="mk-flag${MOCK.flag[MOCK.i] ? ' on' : ''}" data-mock-flag="1"><i class="fas fa-flag"></i> 나중에 다시 보기</button></div>`
-    + `<div class="mk-stem">${mockStem(q, lang)}</div><div class="mk-choices">${choices}</div>${exp}`
-    + `<div class="mk-nav"><button class="mk-btn" data-mock-go="${MOCK.i - 1}"${MOCK.i ? '' : ' disabled'}><i class="fas fa-arrow-left"></i> 이전</button>`
-    + (MOCK.i < n - 1 ? `<button class="mk-btn solid" data-mock-go="${MOCK.i + 1}">다음 <i class="fas fa-arrow-right"></i></button>` : `<button class="mk-btn solid" data-mock-submit="1">제출하고 채점</button>`)
-    + `</div></div><aside class="mk-side"><div class="mk-side-h">문제 목록</div><div class="mk-grid">${cells}</div>`
-    + `<div class="mk-side-sum">답한 문제 ${answered} / ${n}<br>${Object.values(MOCK.flag).filter(Boolean).length ? `다시 볼 문제 ${Object.values(MOCK.flag).filter(Boolean).length}개` : ''}</div>`
-    + `<button class="mk-btn solid" data-mock-submit="1">제출하고 채점</button></aside></div>`;
+  const flags = Object.values(MOCK.flag).filter(Boolean).length, flagged = !!MOCK.flag[MOCK.i], practice = MOCK.mode === 'practice';
+  const submit = `<button class="mk-btn solid" data-mock-submit="1">${mockL('交卷', 'Submit')} <small>제출</small></button>`;
+  return `<div class="mk-exam"><aside class="mk-side"><div class="mk-side-h">${mockL('题号', 'Questions')} <small>문제 번호</small><button class="mk-side-x" data-mock-sheet="1" aria-label="문제 번호 닫기"><i class="fas fa-times"></i></button></div>`
+    + `<div class="mk-grid">${cells}</div>`
+    + `<div class="mk-legend"><span><i class="d"${practice ? ' style="background:#e8f5e9;border-color:#a5d6a7"' : ''}></i>답함 <b>${answered}</b></span><span><i></i>안 답함 <b>${n - answered}</b></span><span><i class="f"></i>표시 <b>${flags}</b></span></div>`
+    + `<div class="mk-side-foot">${submit}</div></aside>`
+    + `<div class="mk-main"><div class="mk-q"><div class="mk-qtop"><span class="mk-qno">${mockL(`第 ${MOCK.i + 1} 题`, `Question ${MOCK.i + 1}`)}</span><span>${mockL(`共 ${n} 题 · 单项选择题`, `of ${n} · Single choice`)}</span>${practice ? mockLevelHtml(q) : ''}`
+    + `<button class="mk-flag${flagged ? ' on' : ''}" data-mock-flag="1" aria-pressed="${flagged}"><i class="${flagged ? 'fas' : 'far'} fa-flag"></i> ${mockL('标记', 'Mark')} <small>다시 보기</small></button></div>`
+    + `<div class="mk-qbody"><div class="mk-stem">${mockStem(q, lang)}</div><div class="mk-choices">${choices}</div>${exp}</div></div>`
+    + `<div class="mk-nav"><button class="mk-btn" data-mock-go="${MOCK.i - 1}"${MOCK.i ? '' : ' disabled'}>${mockL('上一题', 'Back')} <small>이전</small></button>`
+    + `<button class="mk-btn mk-sheet" data-mock-sheet="1">${mockL('题号', 'List')} ${answered}/${n}</button>`
+    + (MOCK.i < n - 1 ? `<button class="mk-btn solid" data-mock-go="${MOCK.i + 1}">${mockL('下一题', 'Next')} <small>다음</small></button>` : submit)
+    + `</div></div></div>`;
 }
 function mockExplainHtml(q, mine) {
   const right = MOCK_LETTERS.indexOf(q.answer), ok = mine === right;
   return `<div class="mk-exp"><div class="mk-exp-h ${ok ? 'ok' : 'no'}">${mine === undefined ? '' : ok ? '정답입니다!' : `오답입니다. 정답은 ${q.answer}`}</div>${q.explain || '<span style="color:#9ca3af;">해설이 아직 없습니다.</span>'}`
     + (studyAiOn() ? `<div style="margin-top:10px;"><button class="mk-mini" style="margin-left:0;" data-mock-ai="${MOCK.qs.indexOf(q)}"><i class="fas fa-robot"></i> AI 튜터에게 이 문제 물어보기</button></div>` : '') + '</div>';
 }
-function mockSubmit(auto) {
+function mockSubmit(auto, sure) {
   const n = MOCK.qs.length, answered = Object.keys(MOCK.ans).length;
-  if (!auto && answered < n && !confirm(`아직 ${n - answered}문제를 풀지 않았습니다. 제출할까요?`)) return;
+  if (!auto && !sure && (MOCK.mode === 'exam' || answered < n)) {
+    const flags = Object.values(MOCK.flag).filter(Boolean).length;
+    mockAsk(`${mockL('确定交卷吗？', 'Submit your test?')} 제출할까요?`,
+      `<p>${answered < n ? `아직 <b>${n - answered}문제</b>를 풀지 않았습니다.` : '모든 문제에 답했습니다.'}${flags ? ` 다시 볼 문제가 <b>${flags}개</b> 있습니다.` : ''}</p>`
+        + (MOCK.mode === 'exam' ? '<p>실제 시험은 미리 제출할 수 없고, 시간이 끝나면 자동으로 제출됩니다. 연습이므로 지금 제출해도 됩니다.</p>' : ''),
+      '제출', '계속 풀기', () => mockSubmit(false, true));
+    return;
+  }
+  mockAskClose();
   clearInterval(MOCK.timer);
   const secs = Math.round((Date.now() - MOCK.start) / 1000);
   const rows = MOCK.qs.map((q, k) => ({ q, k, mine: MOCK.ans[k], ok: MOCK.ans[k] === MOCK_LETTERS.indexOf(q.answer) }));
@@ -6109,7 +6326,9 @@ function mockSubmit(auto) {
   const d = new Date();
   mockSaveRecord(MOCK.test.id, { score, right, total: n, secs, lang: MOCK.lang, mode: MOCK.mode, date: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` });
   MOCK.view = 'result';
+  mockFull(false);
   renderMock();
+  if (window.aiSyncFab) window.aiSyncFab();
 }
 function mockResultHtml() {
   const r = MOCK.result, n = MOCK.qs.length, lang = MOCK.lang;
@@ -6154,11 +6373,15 @@ document.addEventListener('click', e => {
   const open = e.target.closest('[data-mock-open]');
   if (open) { openMock(open.dataset.mockOpen); return; }
   if (!e.target.closest('#mockOverlay')) return;
-  const el = e.target.closest('[data-mock-lang], [data-mock-start], [data-mock-ans], [data-mock-go], [data-mock-flag], [data-mock-submit], [data-mock-retry], [data-mock-ai]');
+  const el = e.target.closest('[data-mock-lang], [data-mock-start], [data-mock-ans], [data-mock-go], [data-mock-flag], [data-mock-submit], [data-mock-retry], [data-mock-ai], [data-mock-ask], [data-mock-back], [data-mock-count], [data-mock-sheet]');
   if (!el) return;
   const d = el.dataset;
-  if (d.mockLang) { MOCK.lang = d.mockLang; renderMock(); }
-  else if (d.mockStart) mockStart(d.mockStart);
+  if (d.mockAsk) { const fn = mockAskOk; mockAskClose(); if (d.mockAsk === 'yes' && fn) fn(); }
+  else if (d.mockBack) { MOCK.view = 'intro'; renderMock(); }
+  else if (d.mockCount) { if (document.getElementById('mkAgree').checked) mockCountdown(); }
+  else if (d.mockSheet) document.querySelector('#mkBody .mk-exam').classList.toggle('sheet');
+  else if (d.mockLang) { MOCK.lang = d.mockLang; renderMock(); }
+  else if (d.mockStart) mockBegin(d.mockStart);
   else if (d.mockAns !== undefined) {
     if (MOCK.mode === 'practice' && MOCK.ans[MOCK.i] !== undefined) return;
     MOCK.ans[MOCK.i] = +d.mockAns; renderMock();
@@ -6166,11 +6389,14 @@ document.addEventListener('click', e => {
   else if (d.mockGo !== undefined) { const k = +d.mockGo; if (k >= 0 && k < MOCK.qs.length) { MOCK.i = k; renderMock(); } }
   else if (d.mockFlag) { MOCK.flag[MOCK.i] = !MOCK.flag[MOCK.i]; renderMock(); }
   else if (d.mockSubmit) mockSubmit(false);
-  else if (d.mockRetry) mockStart(d.mockRetry === 'wrong' ? 'practice' : MOCK.mode, d.mockRetry === 'wrong' ? MOCK.result.rows.filter(x => !x.ok).map(x => x.q) : null);
+  else if (d.mockRetry) mockBegin(d.mockRetry === 'wrong' ? 'practice' : MOCK.mode, d.mockRetry === 'wrong' ? MOCK.result.rows.filter(x => !x.ok).map(x => x.q) : null);
   else if (d.mockAi !== undefined) openAiTutor(mockAiContext(+d.mockAi));
 });
+document.addEventListener('change', e => { if (e.target.id === 'mkAgree') document.getElementById('mkGo').disabled = !e.target.checked; });
 document.addEventListener('keydown', e => {
   if (!document.getElementById('mockOverlay').classList.contains('open')) return;
+  if (document.getElementById('mkAsk')) { if (e.key === 'Escape') mockAskClose(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest && e.target.closest('input, textarea, #aiPanel')) return;
   if (e.key === 'Escape') { closeMock(); return; }
   if (MOCK.view !== 'exam') { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-mock-open]')) openMock(e.target.dataset.mockOpen); return; }
