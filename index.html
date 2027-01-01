@@ -6195,6 +6195,64 @@ document.addEventListener('keydown', e => {
 .custom-page-body img { max-width: 100%; border-radius: 8px; }
 .custom-page-body a { color: #00796b; text-decoration: underline; }
 .nav-items { display: flex; flex: 1; justify-content: center; align-items: center; gap: 6px; }
+/* 상단 머리글·메뉴 : 좁은 화면에서 밖으로 넘치지 않게 */
+.menu-close { display: none; }
+@media (max-width: 1280px) {
+  .nav-items { flex-wrap: wrap; min-width: 0; }
+  .top-header { gap: 12px; }
+  .footer-links { flex-wrap: wrap; gap: 12px 24px; }
+  .info-overlay .info-table-area { min-width: 0; overflow-x: auto; }
+}
+@media (max-width: 900px) {
+  .top-header { flex-wrap: wrap; gap: 10px 12px; padding: 12px 16px; }
+  .logo { font-size: 19px; }
+  .top-links { order: 1; flex-wrap: wrap; gap: 4px 8px; margin-left: 0; font-size: 12px; }
+  .search-box { order: 2; flex: 1 1 100%; }
+  .icon-nav { flex-wrap: nowrap; gap: 6px; padding: 8px 16px; }
+  .icon-nav .nav-hamburger { width: 40px; height: 40px; font-size: 16px; margin-right: 0; }
+  .nav-util { display: none; }
+  /* 묶음 메뉴는 옆으로 밀어 보고, 하위 메뉴는 ☰ 전체 메뉴에서 고름 */
+  .nav-items { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 2px; }
+  .nav-items::-webkit-scrollbar { display: none; }
+  .nav-items .gnb-link { padding: 9px 12px; font-size: 14px; gap: 6px; }
+  .nav-items .gnb-caret, .nav-items .gnb-item .gnb-drop { display: none; }
+  /* 홈 : 옆으로 나란한 묶음을 세로로 쌓음 */
+  .main-wrap { padding: 16px 16px 32px; }
+  .banner-row, .section-row, .eval-row, .search-section-row, .keycheck-row { flex-direction: column; }
+  .banner-row > *, .section-row > *, .eval-row > *, .search-section-row > *, .keycheck-row > * { min-width: 0; }
+  .banner-slider { flex: none; min-height: 320px; }
+  .banner-content { max-width: 100%; }
+  .banner-illustration, .banner-arrow, .banner-dots .counter { display: none; }
+  .banner-slide { padding: 20px 20px 44px; }
+  .banner-slide .banner-title { font-size: 20px; }
+  .banner-slide .banner-title em { font-size: 25px; }
+  .banner-slide .banner-btns { flex-wrap: wrap; margin-top: 14px; }
+  .login-sidebar, .section-side, .eval-side, .notices-side, .official-side { width: 100%; }
+  .section-main, .keycheck-main { padding: 20px 16px; }
+  .steps-grid, .keycheck-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .color-cards { grid-template-columns: 1fr; }
+  .study-home { padding: 18px 16px; }
+  .study-parts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lc-hero .lc-wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 28px; padding-bottom: 28px; }
+  /* 바닥글 */
+  .footer-links { flex-wrap: wrap; gap: 10px 18px; padding: 16px; }
+  .footer-selects { margin-left: 0; width: 100%; }
+  .footer-selects select { flex: 1 1 0; min-width: 0; }
+  .footer-body { flex-direction: column; gap: 22px; padding: 20px 16px 28px; }
+  .footer-org + .footer-org { border-left: 0; padding-left: 0; margin-left: 0; }
+  .footer-org-info { min-width: 0; }
+  /* 정보 페이지 : 왼쪽 필터를 위로 */
+  .info-overlay .info-body { flex-direction: column; padding: 16px; gap: 16px; }
+  .info-overlay .info-filter { width: 100%; }
+  .info-overlay .info-table-area { width: 100%; min-width: 0; overflow-x: auto; }
+  /* 전체 메뉴 */
+  .menu-overlay { overflow-y: auto; }
+  .menu-modal { top: 0; width: 100%; padding: 20px 16px 24px; }
+  .menu-modal-header .menu-login-link { margin-left: auto; }
+  .menu-close { display: block; margin-left: 14px; width: 40px; height: 40px; border: 0; background: none; font-size: 20px; color: #666; cursor: pointer; }
+  .menu-grid { grid-template-columns: 1fr; gap: 12px; }
+  .menu-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
 .footer-link-list { display: contents; }
 .menu-links .menu-link-off { color: #aaa; cursor: default; }
 .cms-hidden { display: none !important; }
@@ -7961,6 +8019,7 @@ body.hsk-embed-open .side-floating, body.hsk-embed-open .scroll-top { display: n
     <div class="menu-modal-header">
       <span class="menu-title">전체메뉴보기</span>
       <span class="menu-login-link" onclick="closeMenu();openPage('loginOverlay')">로그인해주세요 &rsaquo;</span>
+      <button type="button" class="menu-close" onclick="closeMenu()" aria-label="메뉴 닫기"><i class="fas fa-times"></i></button>
     </div>
 
     <div class="menu-grid" id="menuGrid"></div>
